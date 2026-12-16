@@ -4,6 +4,11 @@ on:
   schedule:
     - cron: '*/15 * * * *'
   workflow_dispatch:
+  push:
+    branches:
+      - main
+    paths:
+      - 'config.js'
   repository_dispatch:
     types: [sync-gems-data]
 
@@ -21,18 +26,53 @@ jobs:
         env:
           SECRET_API_URL: ${{ secrets.GEMS_API_URL }}
         run: |
-          API_URL="$SECRET_API_URL"
-          if [ -z "$API_URL" ] && [ -f "config.js" ]; then
-            API_URL=$(grep -oE 'https://script\.google\.com/macros/s/[^"''']+/exec' config.js | head -n 1 || true)
-          fi
-          if [ -z "$API_URL" ]; then
-            echo "Chưa cấu hình GEMS_API_URL trong Secrets hoặc config.js. Bỏ qua đồng bộ."
-            exit 0
-          fi
-          mkdir -p data
-          curl -fsSL "${API_URL}?action=publicSnapshot" -o data/public_snapshot.tmp.json
-          python3 -c "import json; d=json.load(open('data/public_snapshot.tmp.json', encoding='utf-8')); assert d.get('status')=='ok'; print('Snapshot OK:', d.get('generatedAt'), 'Ambassadors:', len(d.get('ambassadors', [])))"
-          mv data/public_snapshot.tmp.json data/public_snapshot.json
+          python3 - << 'PY'
+          import os, re, json, sys, urllib.request, urllib.error
+
+          api_url = (os.environ.get("SECRET_API_URL") or "").strip()
+          if not api_url and os.path.exists("config.js"):
+              cfg = open("config.js", encoding="utf-8").read()
+              m = re.search(r'https://script\.google\.com/macros/s/[A-Za-z0-9_-]+/exec', cfg)
+              if m:
+                  api_url = m.group(0)
+
+          if not api_url:
+              print("ERROR: Không tìm thấy link /exec trong Secrets (GEMS_API_URL) hoặc config.js")
+              sys.exit(1)
+
+          target = api_url + ("&" if "?" in api_url else "?") + "action=publicSnapshot"
+          print("Syncing from:", target)
+          req = urllib.request.Request(target, headers={"User-Agent": "GEMS-AutoSync-Bot/13.0"})
+          try:
+              with urllib.request.urlopen(req, timeout=45) as resp:
+                  raw = resp.read().decode("utf-8", errors="replace")
+          except Exception as e:
+              print("ERROR fetching Apps Script:", e)
+              sys.exit(1)
+
+          try:
+              data = json.loads(raw)
+          except Exception:
+              print("ERROR: Apps Script trả về nội dung không phải JSON (hãy kiểm tra quyền triển khai Web App = Bất kỳ ai / Anyone):")
+              print(raw[:500])
+              sys.exit(1)
+
+          if data.get("status") != "ok":
+              print("ERROR từ Apps Script:", data)
+              sys.exit(1)
+
+          os.makedirs("data", exist_ok=True)
+          with open("data/public_snapshot.json", "w", encoding="utf-8") as f:
+              json.dump(data, f, ensure_ascii=False, indent=2)
+
+          print(
+              "Snapshot OK:", data.get("generatedAt"),
+              "| Ambassadors:", len(data.get("ambassadors", [])),
+              "| Prizes:", len(data.get("prizes", [])),
+              "| VIP Guests:", len(data.get("vipGuests", [])),
+              "| Real Registrations:", data.get("totalRegistrations", 0)
+          )
+          PY
 
       - name: Commit and Push Updated Snapshot if Changed
         run: |
