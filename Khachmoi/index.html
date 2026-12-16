@@ -1,9 +1,8 @@
 <!DOCTYPE html>
 <html lang="vi">
 <head>
+  <script>window.GEMS_DEFAULT_ROUTE_MODE = "guest";</script>
   <script src="../config.js"></script>
-  <script>window.GEMS_PORTAL_MODE = "guest";</script>
-
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Tập Đoàn GEMS - Viện Nghiên Cứu Y Học Sự Sống | Tổng Kết Năm</title>
@@ -643,6 +642,50 @@
 
     <!-- ==================== TAB 3 (ADMIN ONLY): TỔNG QUAN CHƯƠNG TRÌNH BTC ==================== -->
     <section id="panel-overview" class="hidden space-y-6">
+      <!-- HỆ THỐNG CẢNH BÁO LỖI & KIỂM TRA DỮ LIỆU TỰ ĐỘNG (v6) -->
+      <div id="adminHealthCard" class="card-3d p-5 sm:p-6 space-y-4 border-2 border-sky-200">
+        <div class="flex flex-wrap items-center justify-between gap-3">
+          <div>
+            <p class="text-xs font-extrabold uppercase tracking-wider text-[#0284C7]">Trung tâm Cảnh báo &amp; Kiểm tra Sức khỏe Hệ thống</p>
+            <p id="healthSummaryLine" class="text-xs text-slate-600 mt-0.5">Tự động phát hiện thông tin thiếu trên Google Sheet &amp; Drive trước giờ lên sóng Zoom.</p>
+          </div>
+          <div class="flex flex-wrap items-center gap-2">
+            <button id="btnSyncMasterAmb" type="button" class="btn-3d-light px-3.5 py-2 rounded-xl text-xs font-extrabold">Đồng bộ Dữ liệu gốc Đại sứ</button>
+            <button id="btnRecheckHealth" type="button" class="btn-3d-ocean px-3.5 py-2 rounded-xl text-xs font-extrabold">Kiểm tra lại hệ thống</button>
+          </div>
+        </div>
+        <div id="healthAlertsList" class="grid grid-cols-1 md:grid-cols-2 gap-3 text-xs">
+          <div class="p-3 rounded-xl bg-sky-50 border border-sky-200 text-[#0369A1] font-semibold">Đang chờ kết nối Google Sheet CMS để quét cảnh báo tự động...</div>
+        </div>
+      </div>
+
+      <!-- BẢNG KIỂM THỬ TRƯỚC SỰ KIỆN (TÍCH XANH PASS) & CÔNG CỤ RESET CHẠY THỬ (v6.1) -->
+      <div id="adminQaResetCard" class="card-3d p-5 sm:p-6 space-y-5 border-2 border-emerald-200">
+        <div class="flex flex-wrap items-center justify-between gap-3 border-b border-sky-100 pb-4">
+          <div>
+            <p class="text-xs font-extrabold uppercase tracking-wider text-emerald-700">Kiểm thử Hệ thống Trước Sự kiện &amp; Reset Dữ liệu Chạy thử</p>
+            <p id="qaProgressSummary" class="text-xs text-slate-600 mt-0.5">Kiểm tra từng tính năng và đánh dấu tích xanh Đạt (Pass) trước khi lên sóng Zoom chính thức.</p>
+          </div>
+          <span id="qaReadyBadge" class="px-3 py-1.5 rounded-full text-xs font-black bg-amber-100 text-amber-800">Đang kiểm thử: 0 / 10</span>
+        </div>
+
+        <!-- Thanh Công cụ Chạy thử & Reset An toàn -->
+        <div class="p-4 rounded-2xl bg-sky-50/80 border border-sky-200 flex flex-wrap items-center justify-between gap-3">
+          <div class="text-xs text-[#0C4A6E]">
+            <p class="font-extrabold">Bộ công cụ Chạy thử &amp; Reset Sạch Kết quả Quay thưởng</p>
+            <p class="text-slate-600 mt-0.5">Cho phép tạo khách mẫu [TEST] để quay thử, sau đó Reset toàn bộ kết quả chốt giải về 0 (giữ nguyên toàn bộ khách mời thật).</p>
+          </div>
+          <div class="flex flex-wrap items-center gap-2">
+            <button id="btnSeedTestGuests" type="button" class="btn-3d-light px-3.5 py-2 rounded-xl text-xs font-extrabold">Tạo 3 khách mẫu [TEST]</button>
+            <button id="btnResetWinnersOnly" type="button" class="btn-3d-danger px-3.5 py-2 rounded-xl text-xs font-extrabold">Reset Kết quả Chốt giải</button>
+            <button id="btnResetWinnersAndTest" type="button" class="btn-3d-ocean px-3.5 py-2 rounded-xl text-xs font-extrabold">Reset Giải &amp; Xóa khách [TEST]</button>
+          </div>
+        </div>
+
+        <!-- Danh sách 10 hạng mục Kiểm thử (Tích xanh Pass) -->
+        <div id="qaChecklistGrid" class="grid grid-cols-1 md:grid-cols-2 gap-3 text-xs"></div>
+      </div>
+
       <div class="grid grid-cols-2 lg:grid-cols-4 gap-4">
         <div class="card-3d p-4">
           <p class="text-xs font-bold text-slate-500 uppercase">Tổng đăng ký</p>
@@ -679,49 +722,24 @@
       </div>
     </section>
 
-    <!-- ==================== TAB 4 (ADMIN ONLY): SÂN KHẤU QUAY THƯỞNG 3D ==================== -->
-    <section id="panel-draw" class="hidden space-y-6">
-      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
-        <div class="lg:col-span-8 spinner-3d-stage p-6 sm:p-8 text-center space-y-6">
-          <div class="flex flex-wrap items-center justify-center gap-3">
-            <select id="batchSelect" class="input-3d px-4 py-2.5 text-xs sm:text-sm font-bold"></select>
-            <select id="prizeSelect" class="input-3d px-4 py-2.5 text-xs sm:text-sm font-bold"></select>
-          </div>
-
-          <div class="bg-white rounded-2xl border-2 border-sky-200 p-6 sm:p-8 shadow-inner space-y-2">
-            <p id="spinStatusLabel" class="text-xs font-extrabold uppercase tracking-widest text-[#0284C7]">Sẵn sàng quay số may mắn</p>
-            <div id="spinCodeDisplay" class="text-4xl sm:text-5xl font-black tracking-widest text-[#0369A1]">GEMS26-????</div>
-            <div id="spinNameDisplay" class="text-lg sm:text-2xl font-extrabold text-slate-700 min-h-[32px]">Chọn giải thưởng và bấm Quay Ngay</div>
-            <div id="spinSubDisplay" class="text-xs sm:text-sm font-medium text-slate-500 min-h-[20px]"></div>
-          </div>
-
-          <div class="flex flex-wrap items-center justify-center gap-3">
-            <button id="btnSpinNow" type="button" class="btn-3d-ocean px-8 py-4 rounded-2xl text-base sm:text-lg font-black inline-flex items-center gap-2">
-              <i data-lucide="play" class="w-5 h-5"></i> QUAY THƯỞNG NGAY
-            </button>
-          </div>
-
-          <!-- Attendance Verification Actions (Shown after spin stops) -->
-          <div id="winnerVerifyBar" class="hidden flex-wrap items-center justify-center gap-3 pt-2 border-t border-sky-100">
-            <button id="btnConfirmPresent" type="button" class="btn-3d-success px-6 py-3 rounded-xl text-sm font-extrabold inline-flex items-center gap-2">
-              <i data-lucide="check-circle-2" class="w-4 h-4"></i> Có mặt – Chốt trao giải
-            </button>
-            <button id="btnMarkAbsent" type="button" class="btn-3d-danger px-6 py-3 rounded-xl text-sm font-extrabold inline-flex items-center gap-2">
-              <i data-lucide="rotate-ccw" class="w-4 h-4"></i> Vắng mặt – Quay lại ngay
-            </button>
-          </div>
+    <!-- ==================== TAB 4 (ADMIN ONLY): SÂN KHẤU QUAY THƯỞNG ĐỒNG BỘ ==================== -->
+    <section id="panel-draw" class="hidden space-y-4">
+      <div class="card-3d p-4 sm:p-5 flex flex-wrap items-center justify-between gap-3">
+        <div>
+          <p class="text-xs font-extrabold uppercase tracking-wider text-[#0284C7]">Sân khấu Quay thưởng Đồng bộ (Phiên bản mới nhất)</p>
+          <p class="text-xs text-slate-600 mt-0.5">Hiển thị đồng nhất 100% cùng giao diện Sân khấu Quay thưởng trực tiếp trên Zoom (vòng quay 16 giây, popup 3D có logo GEMS).</p>
         </div>
-
-        <div class="lg:col-span-4 space-y-4">
-          <div class="card-3d p-5 space-y-3">
-            <p class="text-xs font-extrabold uppercase tracking-wider text-[#0284C7]">Giải thưởng đang quay</p>
-            <div id="selectedPrizePreview" class="space-y-2"></div>
-          </div>
-          <div class="card-3d p-5 space-y-3">
-            <p class="text-xs font-extrabold uppercase tracking-wider text-[#0284C7]">Vừa chốt gần nhất</p>
-            <div id="recentWinnersBox" class="space-y-2 text-xs"></div>
-          </div>
+        <div class="flex flex-wrap items-center gap-2">
+          <button id="btnReloadDrawFrame" type="button" class="btn-3d-light px-4 py-2 rounded-xl text-xs font-extrabold">
+            Làm mới Sân khấu
+          </button>
+          <a href="../QuayThuong/index.html" target="_blank" rel="noopener" class="btn-3d-ocean px-4 py-2 rounded-xl text-xs font-extrabold">
+            Mở Toàn Màn Hình Chiếu Zoom
+          </a>
         </div>
+      </div>
+      <div class="rounded-2xl overflow-hidden border-2 border-sky-200 shadow-lg bg-white">
+        <iframe id="unifiedDrawIframe" src="../QuayThuong/index.html?embed=1" title="Sân khấu Quay thưởng Đồng bộ Tập Đoàn GEMS - Viện Nghiên Cứu Y Học Sự Sống" class="w-full min-h-[860px] border-0" allow="autoplay"></iframe>
       </div>
     </section>
 
@@ -730,9 +748,9 @@
       <div class="card-3d p-5 sm:p-6 space-y-4">
         <div class="flex flex-wrap items-center justify-between gap-3">
           <h3 class="text-lg font-black text-[#0369A1]">Danh sách Chốt giải (<span id="adminWinnersCount">0</span>)</h3>
-          <button id="btnExportWinnersCsv" type="button" class="btn-3d-ocean px-4 py-2 rounded-xl text-xs font-extrabold inline-flex items-center gap-1.5">
+          <div class="flex flex-wrap items-center gap-2"><button id="btnResetWinnersFromList" type="button" class="btn-3d-danger px-4 py-2 rounded-xl text-xs font-extrabold">Reset Kết quả Chốt giải</button><button id="btnExportWinnersCsv" type="button" class="btn-3d-ocean px-4 py-2 rounded-xl text-xs font-extrabold inline-flex items-center gap-1.5">
             <i data-lucide="download" class="w-4 h-4"></i> Xuất CSV Chốt giải
-          </button>
+          </button></div>
         </div>
         <div class="overflow-x-auto">
           <table class="w-full text-left text-xs border-collapse">
@@ -960,6 +978,152 @@
       const s = String(p || '').trim();
       if (s.length < 7) return s;
       return s.slice(0, 3) + '****' + s.slice(-3);
+    }
+
+    
+    
+    const FALLBACK_QA_CHECKLIST = [
+      { id: 'qa_khachmoi_reg', title: 'Cổng Khách mời (/Khachmoi/)', guide: 'Đăng ký thử 1 khách mời có chữ [TEST], xác nhận lưu đúng vào Sheet Dang_Ky_Khach_Moi', route: '../Khachmoi/', passed: false, checkedAt: '' },
+      { id: 'qa_khachmoi_archive', title: 'Kho Video các năm trước (/Khachmoi/)', guide: 'Mở mục xem lại năm 2025, kiểm tra phát mượt Playlist YouTube và ẩn các năm chưa có dữ liệu', route: '../Khachmoi/', passed: false, checkedAt: '' },
+      { id: 'qa_daisu_form', title: 'Cổng Đại sứ (/DaiSu/) & Google Form', guide: 'Thử chọn 63 tỉnh thành cũ + Hoàng Sa/Trường Sa, tải ảnh kiểm tra tự đổi tên <MaSo>_<HO_TEN>.jpg', route: '../DaiSu/', passed: false, checkedAt: '' },
+      { id: 'qa_bando', title: 'Bản đồ Đại sứ (/BanDoDaiSu/)', guide: 'Kiểm tra hiển thị đúng điểm Đại sứ trên bản đồ Việt Nam và lọc nhanh theo cụm/tỉnh', route: '../BanDoDaiSu/', passed: false, checkedAt: '' },
+      { id: 'qa_quay_16s', title: 'Sân khấu Quay thưởng 16 giây (/QuayThuong/)', guide: 'Quay thử 1 lượt, kiểm tra vòng quay mượt khớp đếm ngược 16 giây, âm thanh & popup 3D logo GEMS', route: '../QuayThuong/', passed: false, checkedAt: '' },
+      { id: 'qa_quay_absent', title: 'Loại trừ khách vắng mặt trên Zoom', guide: 'Thử bấm Vắng mặt – Loại & Quay lại, xác nhận người vắng bị loại vĩnh viễn khỏi các lượt sau', route: '../QuayThuong/', passed: false, checkedAt: '' },
+      { id: 'qa_quay_reset', title: 'Reset sạch dữ liệu chạy thử trước giờ G', guide: 'Bấm Reset Kết quả Chốt giải & Xóa khách [TEST], xác nhận danh sách trúng thưởng về 0', route: '#reset', passed: false, checkedAt: '' },
+      { id: 'qa_video_btc', title: 'Bàn Điều phối Chiếu Video (/DieuPhoiVideo/)', guide: 'Phát thử các video theo khung giờ kịch bản và kiểm tra chia sẻ âm thanh trên Zoom', route: '../DieuPhoiVideo/', passed: false, checkedAt: '' },
+      { id: 'qa_zoom_info', title: 'Thông tin Zoom & Mã PIN Ban Tổ Chức', guide: 'Xác nhận đúng ID/Pass Zoom chính thức ở Cau_Hinh_Su_Kien và mã PIN ở Bao_Mat_BTC', route: '#settings', passed: false, checkedAt: '' },
+      { id: 'qa_public_lock', title: 'Khóa công bố kết quả trước giờ quay', guide: 'Xác nhận công tắc Public Danh sách Trúng thưởng đang TẮT cho đến khi BTC chủ động bật', route: '#settings', passed: false, checkedAt: '' }
+    ];
+    let currentQaList = JSON.parse(localStorage.getItem('gems_yep_qa_v61') || 'null') || FALLBACK_QA_CHECKLIST;
+
+    function renderQaChecklist(items) {
+      if (Array.isArray(items) && items.length > 0) {
+        currentQaList = items;
+        try { localStorage.setItem('gems_yep_qa_v61', JSON.stringify(currentQaList)); } catch (e) {}
+      }
+      const grid = document.getElementById('qaChecklistGrid');
+      const badge = document.getElementById('qaReadyBadge');
+      if (!grid) return;
+      const total = currentQaList.length;
+      const passedCount = currentQaList.filter(i => i.passed).length;
+      if (badge) {
+        if (passedCount === total && total > 0) {
+          badge.className = 'px-3.5 py-1.5 rounded-full text-xs font-black bg-emerald-600 text-white shadow-sm';
+          badge.textContent = 'SẴN SÀNG LÊN SÓNG ZOOM (' + passedCount + '/' + total + ' ĐẠT)';
+        } else {
+          badge.className = 'px-3 py-1.5 rounded-full text-xs font-black bg-amber-100 text-amber-800';
+          badge.textContent = 'Đang kiểm thử: ' + passedCount + ' / ' + total + ' Đạt';
+        }
+      }
+      grid.innerHTML = currentQaList.map((item, idx) => {
+        const cardCls = item.passed ? 'bg-emerald-50 border-emerald-300' : 'bg-white border-sky-100';
+        const btnCls = item.passed
+          ? 'bg-emerald-600 text-white hover:bg-emerald-700'
+          : 'bg-slate-100 text-slate-700 hover:bg-emerald-50 hover:text-emerald-700 border border-slate-300';
+        const checkSvg = item.passed
+          ? '<svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>'
+          : '<svg class="w-4 h-4 shrink-0 opacity-40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><circle cx="12" cy="12" r="9"></circle></svg>';
+        const openLink = (item.route && item.route.startsWith('..'))
+          ? `<a href="${item.route}" target="_blank" rel="noopener" class="text-[11px] font-extrabold text-[#0284C7] hover:underline">Mở trang test</a>`
+          : '';
+        return `<div class="p-3.5 rounded-xl border ${cardCls} flex flex-col justify-between gap-2.5 transition">
+          <div class="space-y-1">
+            <div class="flex items-start justify-between gap-2">
+              <p class="font-extrabold text-[#0C4A6E]">${idx + 1}. ${item.title}</p>
+              ${openLink}
+            </div>
+            <p class="text-slate-600 leading-relaxed">${item.guide}</p>
+          </div>
+          <div class="flex items-center justify-between gap-2 pt-1 border-t border-slate-200/60">
+            <span class="text-[11px] font-semibold ${item.passed ? 'text-emerald-700' : 'text-slate-400'}">${item.passed ? ('Đã đạt lúc ' + (item.checkedAt || 'vừa xong')) : 'Chưa xác nhận'}</span>
+            <button type="button" onclick="toggleQaPass('${item.id}')" class="px-3 py-1.5 rounded-lg text-[11px] font-extrabold inline-flex items-center gap-1.5 transition ${btnCls}">
+              ${checkSvg} ${item.passed ? 'Đã đạt (Pass)' : 'Đánh dấu Đạt'}
+            </button>
+          </div>
+        </div>`;
+      }).join('');
+    }
+
+    async function toggleQaPass(itemId) {
+      const target = currentQaList.find(i => i.id === itemId);
+      if (!target) return;
+      target.passed = !target.passed;
+      target.checkedAt = target.passed ? new Date().toLocaleTimeString('vi-VN', { hour: '2-digit', minute: '2-digit' }) : '';
+      renderQaChecklist(currentQaList);
+      const api = (typeof getApiUrl === 'function' ? getApiUrl() : '') || (window.GEMS_YEP_CONFIG && window.GEMS_YEP_CONFIG.API_URL) || '';
+      if (api && api.startsWith('https://')) {
+        try {
+          const res = await fetch(api, {
+            method: 'POST',
+            headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+            body: JSON.stringify({ action: 'saveQaItem', year: appState.activeYear, pin: appState.adminPin, itemId: itemId, passed: target.passed })
+          });
+          const d = await res.json();
+          if (d.status === 'ok' && Array.isArray(d.qaChecklist)) renderQaChecklist(d.qaChecklist);
+        } catch (e) {}
+      }
+    }
+
+    async function executeResetWinners(deleteTestGuests) {
+      const msg = deleteTestGuests
+        ? 'XÁC NHẬN RESET SẠCH: Xóa toàn bộ danh sách Kết quả Chốt giải năm ' + appState.activeYear + ', khôi phục khách thật về Chờ quay và XÓA các khách mời mẫu [TEST]?'
+        : 'XÁC NHẬN RESET: Xóa toàn bộ danh sách Kết quả Chốt giải năm ' + appState.activeYear + ' và mở lại trạng thái Chờ quay cho tất cả khách mời?';
+      if (!confirm(msg)) return;
+      const yr = getYr();
+      yr.winners = [];
+      yr.guests.forEach(g => { g.status = 'Chờ quay'; });
+      if (deleteTestGuests) {
+        yr.guests = yr.guests.filter(g => !String(g.name || '').toUpperCase().includes('[TEST]'));
+      }
+      saveState();
+      renderAll();
+
+      const api = (typeof getApiUrl === 'function' ? getApiUrl() : '') || (window.GEMS_YEP_CONFIG && window.GEMS_YEP_CONFIG.API_URL) || '';
+      if (api && api.startsWith('https://')) {
+        try {
+          const res = await fetch(api, {
+            method: 'POST',
+            headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+            body: JSON.stringify({ action: 'resetWinners', year: appState.activeYear, pin: appState.adminPin, deleteTestGuests: Boolean(deleteTestGuests) })
+          });
+          const d = await res.json();
+          if (d.status !== 'ok') throw new Error(d.message || 'Lỗi reset trên Sheet');
+          if (d.health) renderHealthAlerts(d.health);
+          showToast(d.message || 'Đã reset sạch kết quả chốt giải trên Google Sheet!');
+          const frame = document.getElementById('unifiedDrawIframe');
+          if (frame) frame.src = '../QuayThuong/index.html?embed=1&t=' + Date.now();
+          if (typeof syncFromCms === 'function') await syncFromCms(true);
+        } catch (e) {
+          showToast('Lỗi đồng bộ Reset: ' + e.message, 'error');
+        }
+      } else {
+        showToast('Đã reset sạch danh sách chốt giải trên trình duyệt!');
+      }
+    }
+
+    function renderHealthAlerts(health) {
+      const box = document.getElementById('healthAlertsList');
+      const sumEl = document.getElementById('healthSummaryLine');
+      if (!box || !health || !Array.isArray(health.alerts)) return;
+      const s = health.summary || { ok: 0, warning: 0, error: 0, checkedAt: '' };
+      if (sumEl) {
+        sumEl.innerHTML = `<span class="inline-block px-2 py-0.5 rounded-md bg-emerald-100 text-emerald-800 font-extrabold mr-1.5">Đạt: ${s.ok}</span><span class="inline-block px-2 py-0.5 rounded-md bg-amber-100 text-amber-800 font-extrabold mr-1.5">Cảnh báo: ${s.warning}</span><span class="inline-block px-2 py-0.5 rounded-md bg-rose-100 text-rose-800 font-extrabold mr-2">Thiếu bắt buộc: ${s.error}</span><span class="text-slate-500">Quét lúc ${s.checkedAt || ''}</span>`;
+      }
+      box.innerHTML = health.alerts.map(a => {
+        const cls = a.level === 'ERROR'
+          ? 'bg-rose-50 border-rose-300 text-rose-900'
+          : (a.level === 'WARNING' ? 'bg-amber-50 border-amber-300 text-amber-900' : 'bg-emerald-50 border-emerald-200 text-emerald-900');
+        const badge = a.level === 'ERROR' ? 'THIẾU BẮT BUỘC' : (a.level === 'WARNING' ? 'CẢNH BÁO' : 'ĐẠT CHUẨN');
+        return `<div class="p-3 rounded-xl border ${cls} space-y-1">
+          <div class="flex items-center justify-between gap-2">
+            <span class="font-black uppercase text-[11px]">${a.module}</span>
+            <span class="text-[10px] font-black px-2 py-0.5 rounded-full bg-white/80">${badge}</span>
+          </div>
+          <p class="font-bold">${a.title}</p>
+          <p class="opacity-90">${a.detail}</p>
+          <p class="text-[11px] font-semibold opacity-80">Vị trí xử lý: ${a.fixLocation}</p>
+        </div>`;
+      }).join('');
     }
 
     function switchTab(tabId) {
@@ -1320,6 +1484,7 @@
 
       // Draw selectors
       const batchSel = document.getElementById('batchSelect');
+      if (!batchSel) return;
       const prevBatch = batchSel.value;
       batchSel.innerHTML = batches.map(b => `<option value="${b}">${b}</option>`).join('');
       if (batches.includes(prevBatch)) batchSel.value = prevBatch;
@@ -1356,7 +1521,8 @@
 
     function renderPrizeSelect() {
       const yr = getYr();
-      const batch = document.getElementById('batchSelect').value;
+      const _bEl = document.getElementById('batchSelect'); if (!_bEl) return;
+      const batch = _bEl.value;
       const prizeSel = document.getElementById('prizeSelect');
       const prev = prizeSel.value;
       const list = yr.prizes.filter(p => p.batch === batch);
@@ -1519,6 +1685,8 @@
             appState.publicSettings = { ...appState.publicSettings, ...data.eventConfig.publicSettings };
           }
         }
+        if (data.health) { renderHealthAlerts(data.health); }
+        if (Array.isArray(data.qaChecklist)) { renderQaChecklist(data.qaChecklist); }
         if (Array.isArray(data.archives)) {
           activeArchives = data.archives;
         }
@@ -1849,11 +2017,50 @@
       });
 
       // Draw controls
-      document.getElementById('batchSelect').addEventListener('change', renderPrizeSelect);
-      document.getElementById('prizeSelect').addEventListener('change', renderPrizeSelect);
-      document.getElementById('btnSpinNow').addEventListener('click', startSpin);
-      document.getElementById('btnConfirmPresent').addEventListener('click', confirmWinner);
-      document.getElementById('btnMarkAbsent').addEventListener('click', markAbsentAndRetry);
+      const _btnSyncAmb = document.getElementById('btnSyncMasterAmb');
+      if (_btnSyncAmb) _btnSyncAmb.addEventListener('click', async () => {
+        const api = (typeof getApiUrl === 'function' ? getApiUrl() : '') || (window.GEMS_YEP_CONFIG && window.GEMS_YEP_CONFIG.API_URL) || '';
+        if (!api || !api.startsWith('https://')) { showToast('Chưa gắn link /exec vào config.js', 'error'); return; }
+        _btnSyncAmb.disabled = true; _btnSyncAmb.textContent = 'Đang đồng bộ...';
+        try {
+          const res = await fetch(api, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify({ action: 'syncMasterAmbassadors', year: appState.activeYear, pin: appState.adminPin }) });
+          const d = await res.json();
+          if (d.health) renderHealthAlerts(d.health);
+          showToast(d.message || 'Đã đồng bộ dữ liệu gốc Đại sứ!');
+          if (typeof syncFromCms === 'function') await syncFromCms(true);
+        } catch (e) { showToast('Lỗi đồng bộ: ' + e.message, 'error'); }
+        finally { _btnSyncAmb.disabled = false; _btnSyncAmb.textContent = 'Đồng bộ Dữ liệu gốc Đại sứ'; }
+      });
+      renderQaChecklist();
+      const _btnSeedTest = document.getElementById('btnSeedTestGuests');
+      if (_btnSeedTest) _btnSeedTest.addEventListener('click', async () => {
+        const api = (typeof getApiUrl === 'function' ? getApiUrl() : '') || (window.GEMS_YEP_CONFIG && window.GEMS_YEP_CONFIG.API_URL) || '';
+        if (api && api.startsWith('https://')) {
+          _btnSeedTest.disabled = true; _btnSeedTest.textContent = 'Đang tạo...';
+          try {
+            const res = await fetch(api, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify({ action: 'seedTestGuests', year: appState.activeYear, pin: appState.adminPin }) });
+            const d = await res.json();
+            if (d.health) renderHealthAlerts(d.health);
+            showToast(d.message || 'Đã tạo 3 khách mẫu [TEST]!');
+            if (typeof syncFromCms === 'function') await syncFromCms(true);
+          } catch (e) { showToast('Lỗi tạo khách mẫu: ' + e.message, 'error'); }
+          finally { _btnSeedTest.disabled = false; _btnSeedTest.textContent = 'Tạo 3 khách mẫu [TEST]'; }
+        } else {
+          showToast('Cần gắn link /exec vào config.js để lưu khách mẫu lên Google Sheet', 'error');
+        }
+      });
+      const _btnReset1 = document.getElementById('btnResetWinnersOnly');
+      if (_btnReset1) _btnReset1.addEventListener('click', () => executeResetWinners(false));
+      const _btnReset2 = document.getElementById('btnResetWinnersAndTest');
+      if (_btnReset2) _btnReset2.addEventListener('click', () => executeResetWinners(true));
+      const _btnResetList = document.getElementById('btnResetWinnersFromList');
+      if (_btnResetList) _btnResetList.addEventListener('click', () => executeResetWinners(false));
+      const _btnRecheck = document.getElementById('btnRecheckHealth');
+      if (_btnRecheck) _btnRecheck.addEventListener('click', async () => {
+        if (typeof syncFromCms === 'function') { await syncFromCms(true); showToast('Đã quét lại toàn bộ cảnh báo hệ thống!'); }
+      });
+      const _reloadBtn = document.getElementById('btnReloadDrawFrame');
+      if (_reloadBtn) _reloadBtn.addEventListener('click', () => { const f = document.getElementById('unifiedDrawIframe'); if (f) f.src = '../QuayThuong/index.html?embed=1&t=' + Date.now(); });
       document.getElementById('guestSearchInput').addEventListener('input', renderAdminGuestsTable);
 
       // Export CSVs

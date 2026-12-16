@@ -1,9 +1,10 @@
 <!DOCTYPE html>
 <html lang="vi">
 <head>
+  <script src="../config.js"></script>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Bản Đồ Đại Sứ GEMS Việt Nam – 64 Tỉnh Thành &amp; Hoàng Sa, Trường Sa</title>
+  <title>Bản Đồ Đại Sứ Tập Đoàn GEMS - Viện Nghiên Cứu Y Học Sự Sống (63 Tỉnh Thành Cũ &amp; Hoàng Sa, Trường Sa)</title>
   <script src="https://cdn.tailwindcss.com/3.4.17"></script>
   <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
   <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
@@ -42,7 +43,7 @@
         </div>
         <div>
           <h1 class="text-lg sm:text-xl font-extrabold tracking-tight leading-tight">BẢN ĐỒ ĐẠI SỨ GEMS VIỆT NAM</h1>
-          <p class="text-xs sm:text-sm text-sky-100">Hệ thống 64 Tỉnh Thành Cũ &amp; Quần đảo Hoàng Sa – Trường Sa · Đồng bộ Dữ liệu gốc đa năm</p>
+          <p class="text-xs sm:text-sm text-sky-100">Hệ thống 63 Tỉnh Thành Cũ Cũ &amp; Quần đảo Hoàng Sa – Trường Sa · Đồng bộ Dữ liệu gốc đa năm</p>
         </div>
       </div>
 
@@ -146,7 +147,7 @@
           </div>
           <label class="inline-flex items-center gap-1.5 cursor-pointer select-none font-medium text-slate-700">
             <input id="toggleShowEmpty" type="checkbox" checked class="rounded text-[#0B3D6B] focus:ring-[#0B3D6B]" />
-            <span>Hiển thị đủ 64 tỉnh thành cũ</span>
+            <span>Hiển thị đủ 63 tỉnh thành cũ</span>
           </label>
         </div>
       </div>
@@ -228,7 +229,7 @@
           <input id="editName" type="text" required class="w-full px-3 py-2 border border-slate-300 rounded-lg focus:outline-none focus:border-[#0B3D6B]" />
         </div>
         <div>
-          <label class="block text-xs font-bold text-slate-600 mb-1">Tỉnh / Thành phố (64 tỉnh thành cũ &amp; Hoàng Sa – Trường Sa)</label>
+          <label class="block text-xs font-bold text-slate-600 mb-1">Tỉnh / Thành phố (63 tỉnh thành cũ &amp; Hoàng Sa – Trường Sa)</label>
           <select id="editProvince" class="w-full px-3 py-2 border border-slate-300 rounded-lg focus:outline-none focus:border-[#0B3D6B]">
             <option value="">-- Chưa chọn tỉnh/thành --</option>
           </select>
@@ -636,18 +637,18 @@
         const res = await fetch(url);
         if (!res.ok) throw new Error('HTTP ' + res.status);
         const json = await res.json();
-        const rows = Array.isArray(json.data) ? json.data : (Array.isArray(json) ? json : []);
+        const rows = Array.isArray(json.ambassadors) ? json.ambassadors : (Array.isArray(json.data) ? json.data : (Array.isArray(json) ? json : []));
         if (rows.length === 0) throw new Error('Không tìm thấy dòng dữ liệu nào');
         state.ambassadors = rows.map((r, i) => ({
-          id: r['Mã rút gọn'] || ('DS_' + i),
-          shortCode: r['Mã rút gọn'] || '',
-          fullCode: r['Mã nhân viên'] || '',
-          name: r['Họ và tên'] || '',
-          group: r['Cụm / Nhóm'] || 'Cụm Mới',
+          id: r.code || r['Mã rút gọn'] || ('DS_' + i),
+          shortCode: r.code || r['Mã rút gọn'] || '',
+          fullCode: r.fullCode || r['Mã nhân viên'] || '',
+          name: r.name || r['Họ và tên'] || '',
+          group: r.group || r['Cụm / Nhóm'] || 'Cụm Mới',
           year: String(r['Năm cập nhật'] || '2026'),
           province: r['Tỉnh / Thành phố (64 tỉnh cũ)'] || '',
           address: r['Địa chỉ chi tiết'] || '',
-          phone: r['Số điện thoại / Zalo'] || '',
+          phone: r.phone || r['Số điện thoại / Zalo'] || '',
           email: r['Email'] || '',
           portraitUrl: r['Link Ảnh chân dung'] || '',
           activityUrl: r['Link Ảnh hoạt động / Tư liệu'] || '',
@@ -808,6 +809,7 @@
     }
 
     window.addEventListener('DOMContentLoaded', () => {
+      try { if (window.GEMS_YEP_CONFIG && window.GEMS_YEP_CONFIG.API_URL && !state.apiUrl) { state.apiUrl = window.GEMS_YEP_CONFIG.API_URL; } } catch(e) {}
       loadState();
       populateProvinceSelect();
       initMap();

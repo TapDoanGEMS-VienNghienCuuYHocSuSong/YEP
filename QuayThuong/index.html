@@ -2,7 +2,6 @@
 <html lang="vi">
 <head>
   <script src="../config.js"></script>
-
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Vòng Quay May Mắn Trực Tuyến – Tập Đoàn GEMS - Viện Nghiên Cứu Y Học Sự Sống</title>
@@ -198,9 +197,12 @@
     .animate-smooth-reveal {
       animation: smoothReveal 0.55s cubic-bezier(0.16, 1, 0.3, 1) forwards;
     }
+      body.embed-mode header { display: none !important; }
+    body.embed-mode main { padding-top: 12px !important; }
   </style>
 </head>
 <body class="min-h-screen overflow-x-hidden">
+  <script>(function(){try{if(new URLSearchParams(location.search).get("embed")==="1"){document.body.classList.add("embed-mode");}}catch(e){}})();</script>
   <div id="toastBox" class="fixed top-4 right-4 z-[60] flex flex-col gap-2 pointer-events-none"></div>
 
   <!-- Symmetrical Official Header (Synchronized with Main Portal) -->
@@ -1010,6 +1012,34 @@
     }
 
     window.addEventListener('DOMContentLoaded', () => {
+
+    document.getElementById('btnResetDrawTest')?.addEventListener('click', async () => {
+      const pin = prompt('Nhập mã PIN Ban Tổ Chức để Reset toàn bộ kết quả chốt giải chạy thử về 0:');
+      if (!pin) return;
+      if (!confirm('Xác nhận xóa toàn bộ danh sách trúng thưởng chạy thử của năm ' + ACTIVE_YEAR + ' và mở lại trạng thái Chờ quay?')) return;
+      const api = (window.GEMS_YEP_CONFIG && window.GEMS_YEP_CONFIG.API_URL) || '';
+      if (api && api.startsWith('https://')) {
+        try {
+          const res = await fetch(api, {
+            method: 'POST',
+            headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+            body: JSON.stringify({ action: 'resetWinners', year: ACTIVE_YEAR, pin: pin.trim(), deleteTestGuests: false })
+          });
+          const d = await res.json();
+          if (d.status !== 'ok') { alert(d.message || 'Sai mã PIN hoặc lỗi kết nối!'); return; }
+          alert(d.message || 'Đã reset sạch kết quả chốt giải!');
+          location.reload();
+        } catch (e) {
+          alert('Lỗi reset: ' + e.message);
+        }
+      } else {
+        winners = [];
+        absentIds = new Set();
+        if (typeof renderAll === 'function') renderAll();
+        alert('Đã reset sạch kết quả chốt giải cục bộ!');
+      }
+    });
+
       loadSharedData();
       renderSelectorsAndList();
       syncStageFromSheet(false);
