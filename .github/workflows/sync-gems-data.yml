@@ -1,0 +1,47 @@
+name: Auto-Sync GEMS Data from Google Drive & Sheet to GitHub Pages
+
+on:
+  schedule:
+    - cron: '*/15 * * * *'
+  workflow_dispatch:
+  repository_dispatch:
+    types: [sync-gems-data]
+
+permissions:
+  contents: write
+
+jobs:
+  sync-public-snapshot:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Fetch Public Snapshot from Google Apps Script CMS
+        env:
+          SECRET_API_URL: ${{ secrets.GEMS_API_URL }}
+        run: |
+          API_URL="$SECRET_API_URL"
+          if [ -z "$API_URL" ] && [ -f "config.js" ]; then
+            API_URL=$(grep -oE 'https://script\.google\.com/macros/s/[^"''']+/exec' config.js | head -n 1 || true)
+          fi
+          if [ -z "$API_URL" ]; then
+            echo "Chưa cấu hình GEMS_API_URL trong Secrets hoặc config.js. Bỏ qua đồng bộ."
+            exit 0
+          fi
+          mkdir -p data
+          curl -fsSL "${API_URL}?action=publicSnapshot" -o data/public_snapshot.tmp.json
+          python3 -c "import json; d=json.load(open('data/public_snapshot.tmp.json', encoding='utf-8')); assert d.get('status')=='ok'; print('Snapshot OK:', d.get('generatedAt'), 'Ambassadors:', len(d.get('ambassadors', [])))"
+          mv data/public_snapshot.tmp.json data/public_snapshot.json
+
+      - name: Commit and Push Updated Snapshot if Changed
+        run: |
+          git config user.name "GEMS Auto-Sync Bot"
+          git config user.email "actions@github.com"
+          git add data/public_snapshot.json
+          if git diff --staged --quiet; then
+            echo "Không có thay đổi dữ liệu mới."
+          else
+            git commit -m "chore(sync): tự động cập nhật dữ liệu GEMS từ Google Drive & Sheet"
+            git push
+          fi
