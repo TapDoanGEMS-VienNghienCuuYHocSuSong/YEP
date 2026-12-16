@@ -1,9 +1,12 @@
 <!DOCTYPE html>
 <html lang="vi">
 <head>
+  <script src="../config.js"></script>
+  <script>window.GEMS_PORTAL_MODE = "guest";</script>
+
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>GEMS &amp; LIMES – Hệ Thống Đăng Ký &amp; Quay Thưởng YEP Đa Niên</title>
+  <title>Tập Đoàn GEMS - Viện Nghiên Cứu Y Học Sự Sống | Tổng Kết Năm</title>
   <script src="https://cdn.tailwindcss.com/3.4.17"></script>
   <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.3/dist/confetti.browser.min.js"></script>
   <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
@@ -233,10 +236,10 @@
       <!-- Center: Main Title -->
       <div class="text-center px-1">
         <h1 class="text-sm sm:text-lg md:text-xl font-black tracking-tight text-[#0369A1] leading-tight">
-          TẬP ĐOÀN GEMS &amp; VIỆN LIMES – TỔNG KẾT NĂM <span id="headerYearBadge">2026</span>
+          Tập Đoàn GEMS - Viện Nghiên Cứu Y Học Sự Sống
         </h1>
         <p class="text-[11px] sm:text-xs font-semibold text-slate-500 mt-0.5">
-          Cổng Đăng Ký Tham Dự &amp; Chương Trình Quay Thưởng Trực Tuyến
+          Cổng Đăng Ký Tham Dự &amp; Quay Thưởng Tổng Kết Năm <span id="headerYearBadge">2026</span>
         </p>
       </div>
 
@@ -253,6 +256,9 @@
       </button>
       <button type="button" data-tab="public-winners" class="nav-tab-3d inline-flex items-center gap-1.5 px-4 py-2 rounded-xl text-xs sm:text-sm font-bold">
         <i data-lucide="trophy" class="w-4 h-4"></i> Danh sách Nhận thưởng
+      </button>
+      <button type="button" data-tab="archive" id="navTabArchive" class="nav-tab-3d inline-flex items-center gap-1.5 px-4 py-2 rounded-xl text-xs sm:text-sm font-bold">
+        <i data-lucide="film" class="w-4 h-4"></i> Tư liệu các năm trước
       </button>
 
       <!-- Admin-Only Tabs & Year Controls (Completely hidden in Guest mode) -->
@@ -355,7 +361,7 @@
             <h2 id="pubEventTitle" class="text-xl sm:text-2xl font-black text-[#0C4A6E]">CHƯƠNG TRÌNH TỔNG KẾT NĂM 2026 – ĐÓN XUÂN ĐINH MÙI 2027</h2>
             <div class="flex flex-wrap items-center gap-x-5 gap-y-2 text-sm font-semibold text-slate-600 pt-1">
               <span class="inline-flex items-center gap-1.5"><i data-lucide="clock" class="w-4 h-4 text-[#0284C7]"></i> <span id="pubEventTime">Chủ Nhật, 03/01/2027 · 19:15 – 21:30</span></span>
-              <span class="inline-flex items-center gap-1.5"><i data-lucide="video" class="w-4 h-4 text-[#0284C7]"></i> Zoom ID: <strong id="pubZoomId" class="text-[#0369A1]">886 2026 2027</strong> · Pass: <strong id="pubZoomPass" class="text-[#0369A1]">GEMS2026</strong></span>
+              <span id="pubZoomMetaWrap" class="inline-flex items-center gap-1.5"><i data-lucide="video" class="w-4 h-4 text-[#0284C7]"></i> <span id="pubZoomIdWrap">Zoom ID: <strong id="pubZoomId" class="text-[#0369A1]">886 2026 2027</strong></span><span id="pubZoomPassWrap"> · Pass: <strong id="pubZoomPass" class="text-[#0369A1]">GEMS2026</strong></span></span>
             </div>
           </div>
           <div class="flex flex-wrap items-center gap-2.5 shrink-0">
@@ -364,6 +370,9 @@
             </a>
             <button id="btnCopyZoom" type="button" class="btn-3d-light inline-flex items-center gap-1.5 px-4 py-2.5 rounded-xl text-sm font-bold">
               <i data-lucide="copy" class="w-4 h-4"></i> Sao chép thông tin Zoom
+            </button>
+            <button id="btnQuickArchive2025" type="button" onclick="window.openArchiveWithTheme('2025')" class="hidden btn-3d-light inline-flex items-center gap-1.5 px-4 py-2.5 rounded-xl text-sm font-bold text-[#0369A1]">
+              <i data-lucide="history" class="w-4 h-4"></i> Xem lại YEP <span id="quickArchiveYearLabel">2025</span>
             </button>
           </div>
         </div>
@@ -500,7 +509,7 @@
             </div>
 
             <div>
-              <label class="block text-xs font-extrabold text-[#0369A1] uppercase tracking-wide mb-1.5">Lời chúc năm mới gửi GEMS &amp; Viện LIMES (không bắt buộc)</label>
+              <label class="block text-xs font-extrabold text-[#0369A1] uppercase tracking-wide mb-1.5">Lời chúc năm mới gửi Tập Đoàn GEMS - Viện Nghiên Cứu Y Học Sự Sống (không bắt buộc)</label>
               <textarea id="regWish" rows="2" placeholder="Nhập lời chúc hoặc câu hỏi gửi chương trình..." class="input-3d w-full px-4 py-2.5 text-sm font-medium"></textarea>
             </div>
 
@@ -584,7 +593,7 @@
             <h2 class="text-xl font-black text-[#0369A1] flex items-center gap-2">
               <i data-lucide="award" class="w-6 h-6 text-[#0284C7]"></i> Bảng Vàng Nhận Thưởng Chính Thức Năm <span id="pubWinnersYear">2026</span>
             </h2>
-            <p class="text-xs text-slate-500 mt-0.5">Danh sách đã được Ban Tổ Chức GEMS &amp; Viện LIMES xác nhận công khai.</p>
+            <p class="text-xs text-slate-500 mt-0.5">Danh sách đã được Ban Tổ Chức Tập Đoàn GEMS - Viện Nghiên Cứu Y Học Sự Sống xác nhận công khai.</p>
           </div>
           <span class="px-3 py-1.5 rounded-xl bg-emerald-50 border border-emerald-200 text-emerald-700 text-xs font-extrabold">Đã công khai</span>
         </div>
@@ -603,6 +612,32 @@
             <tbody id="publicWinnersTableBody" class="divide-y divide-sky-50"></tbody>
           </table>
         </div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 2B: TƯ LIỆU & VIDEO CÁC NĂM TRƯỚC (TỰ ĐỘNG ẨN NĂM TRỐNG) ==================== -->
+    <section id="panel-archive" class="hidden space-y-6">
+      <div class="card-3d p-5 sm:p-6">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-4 border-b border-sky-100">
+          <div>
+            <span class="inline-flex items-center gap-1.5 text-xs font-extrabold uppercase tracking-wider text-[#0284C7] bg-sky-50 border border-sky-200 px-3 py-1 rounded-full">
+              <i data-lucide="clapperboard" class="w-3.5 h-3.5"></i> Kho Tư Liệu Đa Niên Chính Thức
+            </span>
+            <h3 class="text-lg sm:text-xl font-black text-[#0C4A6E] mt-2">Video &amp; Kết Quả Tổng Kết Các Năm Trước</h3>
+            <p class="text-xs sm:text-sm text-slate-500 mt-0.5">Hệ thống tự động đồng bộ Playlist YouTube và danh sách vinh danh đã xác thực từ Tập Đoàn GEMS - Viện Nghiên Cứu Y Học Sự Sống.</p>
+          </div>
+          <div class="flex flex-wrap items-center gap-2">
+            <div id="archiveYearTabs" class="flex flex-wrap items-center gap-2"></div>
+            <button type="button" onclick="window.returnToCurrentYear()" class="btn-3d-light inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl text-xs font-extrabold text-[#0369A1]">
+              <i data-lucide="arrow-left" class="w-3.5 h-3.5"></i> Quay lại giao diện năm <span id="returnCurrentYearLabel">2026</span>
+            </button>
+          </div>
+        </div>
+        <div id="archiveThemeNotice" class="mt-3 px-4 py-2.5 rounded-xl bg-amber-50 border border-amber-200 text-xs font-bold text-amber-900 flex flex-wrap items-center justify-between gap-2">
+          <span>✨ Bạn đang xem kho tư liệu với <strong>giao diện linh thú chính thức của năm <span id="archiveThemeYearSpan">2025</span></strong>.</span>
+          <span class="text-amber-700">Bấm “Đăng ký tham dự” bất kỳ lúc nào để trở về năm hiện tại.</span>
+        </div>
+        <div id="archiveContentContainer" class="mt-5 space-y-5"></div>
       </div>
     </section>
 
@@ -803,8 +838,11 @@
 
   <footer class="max-w-7xl mx-auto px-4 sm:px-6 pb-8 pt-2 text-center">
     <div class="inline-flex flex-wrap items-center justify-center gap-3 bg-white/90 backdrop-blur-sm border border-sky-100 rounded-2xl px-5 py-2.5 text-xs text-slate-500 shadow-sm">
-      <span class="font-semibold text-[#0369A1]">© Công Ty Cổ Phần Tập Đoàn GEMS &amp; Viện Nghiên Cứu Y Học Sự Sống (LIMES)</span>
-      <span class="text-slate-300">|</span><span>Cổng Khách Mời Chính Thức</span>
+      <span class="font-semibold text-[#0369A1]">© Tập Đoàn GEMS - Viện Nghiên Cứu Y Học Sự Sống</span>
+      <span class="text-slate-300">|</span>
+      <button id="btnRoleAuth" type="button" class="text-slate-400 hover:text-[#0284C7] font-semibold transition">
+        Cổng nội bộ Ban Tổ Chức
+      </button>
     </div>
   </footer>
 
@@ -960,7 +998,7 @@
 
     function renderAmbassadorTable(filterText = '') {
       const q = filterText.toLowerCase().trim();
-      const rows = AMBASSADORS_MASTER.filter(a => {
+      const rows = activeAmbassadors.filter(a => {
         if (!q) return true;
         return (a.code + ' ' + a.fullCode + ' ' + a.name + ' ' + a.group).toLowerCase().includes(q);
       });
@@ -999,6 +1037,130 @@
       });
     }
 
+    const DEFAULT_ARCHIVES = [
+      {
+        year: '2025',
+        title: 'Tổng Kết Năm 2025 – Tập Đoàn GEMS - Viện Nghiên Cứu Y Học Sự Sống',
+        playlistId: 'PLolDp1hTp5_fWJpcUSdcnil5tVE_LQ6aP',
+        desc: 'Toàn bộ chuỗi video ghi hình, vinh danh Đại sứ và khoảnh khắc đáng nhớ của chương trình Tổng Kết Năm 2025.',
+        winners: []
+      }
+    ];
+    let activeArchives = DEFAULT_ARCHIVES.slice();
+    let selectedArchiveYear = '2025';
+
+    function renderArchiveSection() {
+      const validArchives = (activeArchives || []).filter(a => {
+        const hasPl = Boolean(a && String(a.playlistId || '').trim());
+        const hasWin = Boolean(a && Array.isArray(a.winners) && a.winners.length > 0);
+        return hasPl || hasWin;
+      });
+      const navBtn = document.getElementById('navTabArchive');
+      if (navBtn) {
+        navBtn.classList.toggle('hidden', validArchives.length === 0);
+      }
+      const quickBtn = document.getElementById('btnQuickArchive2025');
+      const quickLbl = document.getElementById('quickArchiveYearLabel');
+      const retLbl = document.getElementById('returnCurrentYearLabel');
+      if (retLbl) retLbl.textContent = appState.activeYear;
+      if (quickBtn) {
+        if (validArchives.length > 0) {
+          const latestPast = validArchives[0].year;
+          if (quickLbl) quickLbl.textContent = latestPast;
+          quickBtn.setAttribute('onclick', `window.openArchiveWithTheme('${String(latestPast).replace(/'/g, '')}')`);
+          quickBtn.classList.remove('hidden');
+        } else {
+          quickBtn.classList.add('hidden');
+        }
+      }
+      const tabsEl = document.getElementById('archiveYearTabs');
+      const containerEl = document.getElementById('archiveContentContainer');
+      if (!tabsEl || !containerEl) return;
+      if (validArchives.length === 0) {
+        containerEl.innerHTML = '<div class="text-center py-8 text-sm text-slate-500">Chưa có tư liệu các năm trước được công bố.</div>';
+        return;
+      }
+      if (!validArchives.some(a => String(a.year) === String(selectedArchiveYear))) {
+        selectedArchiveYear = String(validArchives[0].year);
+      }
+      tabsEl.innerHTML = validArchives.map(a => {
+        const isAct = String(a.year) === String(selectedArchiveYear);
+        return `<button type="button" onclick="window.selectArchiveYear('${String(a.year).replace(/'/g, '')}')" class="${isAct ? 'btn-3d-ocean' : 'btn-3d-light'} px-3.5 py-1.5 rounded-xl text-xs font-extrabold">Năm ${a.year}</button>`;
+      }).join('');
+
+      const item = validArchives.find(a => String(a.year) === String(selectedArchiveYear)) || validArchives[0];
+      const plId = String(item.playlistId || '').trim();
+      const ytEmbedHtml = plId ? `
+        <div class="space-y-3">
+          <div class="relative w-full overflow-hidden rounded-2xl border-2 border-sky-200 bg-slate-950 shadow-lg" style="padding-top:56.25%;">
+            <iframe class="absolute inset-0 w-full h-full" src="https://www.youtube.com/embed/videoseries?list=${encodeURIComponent(plId)}&rel=0" title="Playlist YEP ${item.year}" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
+          </div>
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div>
+              <h4 class="text-base font-black text-[#0C4A6E]">${item.title || ('Tổng Kết Năm ' + item.year)}</h4>
+              ${item.desc ? `<p class="text-xs text-slate-600 mt-0.5">${item.desc}</p>` : ''}
+            </div>
+            <a href="https://www.youtube.com/playlist?list=${encodeURIComponent(plId)}" target="_blank" rel="noopener noreferrer" class="btn-3d-ocean inline-flex items-center gap-1.5 px-4 py-2 rounded-xl text-xs font-extrabold">
+              <i data-lucide="youtube" class="w-4 h-4"></i> Mở toàn bộ Playlist trên YouTube
+            </a>
+          </div>
+        </div>
+      ` : '';
+
+      const winnersArr = Array.isArray(item.winners) ? item.winners : [];
+      const winnersHtml = winnersArr.length > 0 ? `
+        <div class="pt-4 border-t border-sky-100">
+          <h4 class="text-sm font-black text-[#0369A1] uppercase tracking-wide mb-3">Danh sách Nhận thưởng năm ${item.year} (${winnersArr.length} giải)</h4>
+          <div class="overflow-x-auto">
+            <table class="w-full text-left border-collapse text-xs sm:text-sm">
+              <thead>
+                <tr class="border-b border-sky-100 text-[#0369A1] bg-sky-50/70">
+                  <th class="py-2.5 px-3 font-extrabold">Giải thưởng</th>
+                  <th class="py-2.5 px-3 font-extrabold">Mã dự thưởng</th>
+                  <th class="py-2.5 px-3 font-extrabold">Người nhận giải</th>
+                  <th class="py-2.5 px-3 font-extrabold">SĐT</th>
+                  <th class="py-2.5 px-3 font-extrabold">Đại sứ / Nhóm</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-sky-50">
+                ${winnersArr.map(w => `
+                  <tr class="hover:bg-sky-50/40">
+                    <td class="py-2 px-3 font-bold text-[#0C4A6E]">${w.prizeName || ''}</td>
+                    <td class="py-2 px-3 font-mono font-bold text-[#0284C7]">${w.code || w.ticketCode || ''}</td>
+                    <td class="py-2 px-3 font-semibold">${w.name || w.guestName || ''}</td>
+                    <td class="py-2 px-3 text-slate-500">${w.phone || ''}</td>
+                    <td class="py-2 px-3 text-slate-600">${w.ambLabel || w.ambassador || ''}</td>
+                  </tr>
+                `).join('')}
+              </tbody>
+            </table>
+          </div>
+        </div>
+      ` : '';
+
+      const noticeYr = document.getElementById('archiveThemeYearSpan');
+      if (noticeYr) noticeYr.textContent = item.year;
+      containerEl.innerHTML = ytEmbedHtml + winnersHtml;
+      if (window.lucide) lucide.createIcons();
+    }
+
+    window.selectArchiveYear = function(y) {
+      selectedArchiveYear = String(y);
+      updateHeroZodiacStage();
+      renderArchiveSection();
+    };
+
+    window.openArchiveWithTheme = function(y) {
+      if (y) selectedArchiveYear = String(y);
+      switchTab('archive');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    };
+
+    window.returnToCurrentYear = function() {
+      switchTab('register');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    };
+
     function renderPublicSections() {
       const yr = getYr();
       document.getElementById('headerYearBadge').textContent = appState.activeYear;
@@ -1007,9 +1169,31 @@
 
       document.getElementById('pubEventTitle').textContent = yr.eventTitle;
       document.getElementById('pubEventTime').textContent = yr.eventTime;
-      document.getElementById('pubZoomId').textContent = yr.zoomId;
-      document.getElementById('pubZoomPass').textContent = yr.zoomPass;
-      document.getElementById('pubZoomLinkBtn').href = yr.zoomUrl || 'https://zoom.us';
+
+      // Smart Auto-Hide cho thông tin Zoom (tránh hiển thị trống/lỗi khi chưa mở phòng)
+      const zId = String(yr.zoomId || '').trim();
+      const zPass = String(yr.zoomPass || '').trim();
+      const zUrl = String(yr.zoomUrl || '').trim();
+      const zoomMetaWrap = document.getElementById('pubZoomMetaWrap');
+      const zoomIdWrap = document.getElementById('pubZoomIdWrap');
+      const zoomPassWrap = document.getElementById('pubZoomPassWrap');
+      const zoomLinkBtn = document.getElementById('pubZoomLinkBtn');
+      const copyZoomBtn = document.getElementById('btnCopyZoom');
+
+      document.getElementById('pubZoomId').textContent = zId;
+      document.getElementById('pubZoomPass').textContent = zPass;
+      if (zoomIdWrap) zoomIdWrap.classList.toggle('hidden', !zId);
+      if (zoomPassWrap) zoomPassWrap.classList.toggle('hidden', !zPass);
+      if (zoomMetaWrap) zoomMetaWrap.classList.toggle('hidden', !zId && !zPass);
+      const hasValidZoomUrl = /^https?:\/\//i.test(zUrl);
+      if (zoomLinkBtn) {
+        zoomLinkBtn.href = hasValidZoomUrl ? zUrl : '#';
+        zoomLinkBtn.classList.toggle('hidden', !hasValidZoomUrl);
+      }
+      if (copyZoomBtn) {
+        copyZoomBtn.classList.toggle('hidden', !zId && !zPass && !hasValidZoomUrl);
+      }
+      renderArchiveSection();
 
       // Public Stats
       const statsBar = document.getElementById('publicStatsBar');
@@ -1029,12 +1213,15 @@
       prizesCard.classList.toggle('hidden', !appState.publicSettings.showPrizes);
       if (appState.publicSettings.showPrizes) {
         document.getElementById('publicPrizesList').innerHTML = yr.prizes.map(p => `
-          <div class="p-3 rounded-xl bg-sky-50/70 border border-sky-100 flex items-center justify-between gap-2 text-xs">
-            <div>
-              <p class="font-extrabold text-[#0369A1]">${p.name}</p>
-              <p class="text-slate-500">${p.batch}</p>
+          <div class="p-3 rounded-xl bg-sky-50/70 border border-sky-100 flex items-center justify-between gap-3 text-xs">
+            <div class="flex items-center gap-3 min-w-0">
+              ${p.imageUrl ? `<img src="${p.imageUrl}" onerror="this.style.display='none'" alt="${p.name}" class="w-12 h-12 rounded-xl object-cover border border-sky-200 bg-white shrink-0" />` : ''}
+              <div class="min-w-0">
+                <p class="font-extrabold text-[#0369A1]">${p.name}</p>
+                <p class="text-slate-500">${p.batch}</p>
+              </div>
             </div>
-            <span class="px-2.5 py-1 rounded-lg bg-[#0284C7] text-white font-extrabold shrink-0">${p.qty} giải</span>
+            <span class="px-2.5 py-1 rounded-full bg-white border border-sky-200 font-black text-[#0284C7] shrink-0">x${p.qty}</span>
           </div>
         `).join('');
       }
@@ -1082,7 +1269,9 @@
           appState.publicSettings[key] = !appState.publicSettings[key];
           saveState();
           renderAll();
-          showToast(appState.publicSettings[key] ? 'Đã MỞ CÔNG KHAI mục này cho Khách mời' : 'Đã KHÓA riêng tư mục này', 'success');
+          const curYrObj = getYr();
+          postToCmsApi({ action: 'updateConfig', pin: appState.adminPin, year: appState.activeYear, eventTitle: curYrObj.eventTitle, eventTime: curYrObj.eventTime, zoomId: curYrObj.zoomId, zoomPass: curYrObj.zoomPass, zoomUrl: curYrObj.zoomUrl, publicSettings: appState.publicSettings });
+          showToast(appState.publicSettings[key] ? 'Đã MỞ CÔNG KHAI & lưu lên Google Sheet' : 'Đã KHÓA riêng tư & lưu lên Google Sheet', 'success');
         });
       });
     }
@@ -1275,7 +1464,8 @@
       document.getElementById('winnerVerifyBar').classList.remove('flex');
       saveState();
       renderAll();
-      showToast('Đã chốt giải thưởng thành công!', 'success');
+      postToCmsApi({ action: 'saveWinner', pin: appState.adminPin, year: appState.activeYear, prizeId: prize.id, prizeName: prize.name, batch: prize.batch, code: yr.winners[0].code, name: yr.winners[0].name, phone: yr.winners[0].phone, ambLabel: yr.winners[0].ambLabel });
+      showToast('Đã chốt giải thưởng & đồng bộ Google Sheet!', 'success');
     }
 
     function markAbsentAndRetry() {
@@ -1285,6 +1475,7 @@
       if (pObj) pObj.status = 'absent';
       saveState();
       renderAll();
+      postToCmsApi({ action: 'markAbsent', pin: appState.adminPin, year: appState.activeYear, code: currentCandidate.code });
       showToast(`Đã ghi nhận ${currentCandidate.name} vắng mặt. Đang quay lại...`);
       startSpin();
     }
@@ -1299,6 +1490,75 @@
       URL.revokeObjectURL(a.href);
     }
 
+
+
+    let activeAmbassadors = [...AMBASSADORS_MASTER];
+
+    function getApiUrl() {
+      return (window.GEMS_API_URL || appState.gasUrl || '').trim();
+    }
+
+    async function syncLiveFromSheet(silent = true) {
+      const api = getApiUrl();
+      if (!api || !api.startsWith('https://')) return false;
+      try {
+        const pinParam = appState.role === 'admin' ? '&pin=' + encodeURIComponent(appState.adminPin) : '';
+        const res = await fetch(`${api}?year=${encodeURIComponent(appState.activeYear)}${pinParam}`);
+        if (!res.ok) throw new Error('HTTP ' + res.status);
+        const data = await res.json();
+        if (data.status !== 'ok') throw new Error(data.message || 'Lỗi đồng bộ Sheet');
+
+        const yr = getYr();
+        if (data.eventConfig) {
+          yr.eventTitle = data.eventConfig.eventTitle || yr.eventTitle;
+          yr.eventTime = data.eventConfig.eventTime || yr.eventTime;
+          if (data.eventConfig.zoomId !== undefined) yr.zoomId = String(data.eventConfig.zoomId || '').trim();
+          if (data.eventConfig.zoomPass !== undefined) yr.zoomPass = String(data.eventConfig.zoomPass || '').trim();
+          if (data.eventConfig.zoomUrl !== undefined) yr.zoomUrl = String(data.eventConfig.zoomUrl || '').trim();
+          if (data.eventConfig.publicSettings) {
+            appState.publicSettings = { ...appState.publicSettings, ...data.eventConfig.publicSettings };
+          }
+        }
+        if (Array.isArray(data.archives)) {
+          activeArchives = data.archives;
+        }
+        if (Array.isArray(data.ambassadors) && data.ambassadors.length > 0) {
+          activeAmbassadors = data.ambassadors;
+          renderAmbassadorTable(document.getElementById('ambTableSearch')?.value || '');
+        }
+        if (Array.isArray(data.prizes) && data.prizes.length > 0) {
+          yr.prizes = data.prizes;
+        }
+        if (appState.role === 'admin' && Array.isArray(data.participants)) {
+          yr.participants = data.participants;
+        }
+        if (Array.isArray(data.winners)) {
+          yr.winners = data.winners;
+        }
+        saveState();
+        renderAll();
+        if (!silent) showToast('Đã đồng bộ dữ liệu trực tiếp từ Google Sheet!', 'success');
+        return true;
+      } catch (err) {
+        if (!silent) showToast('Không thể kết nối Google Sheet: ' + err.message, 'error');
+        return false;
+      }
+    }
+
+    async function postToCmsApi(payload) {
+      const api = getApiUrl();
+      if (!api || !api.startsWith('https://')) return null;
+      try {
+        const res = await fetch(api, {
+          method: 'POST',
+          headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+          body: JSON.stringify(payload)
+        });
+        return await res.json();
+      } catch (err) {
+        return null;
+      }
+    }
 
     const CAN_LIST = ['Canh', 'Tân', 'Nhâm', 'Quý', 'Giáp', 'Ất', 'Bính', 'Đinh', 'Mậu', 'Kỷ'];
     const CHI_META = {
@@ -1324,7 +1584,8 @@
     }
 
     function updateHeroZodiacStage() {
-      const curY = Number(appState.activeYear) || new Date().getFullYear();
+      const isArchiveTheme = (appState.activeTab === 'archive' && selectedArchiveYear);
+      const curY = isArchiveTheme ? (Number(selectedArchiveYear) || 2025) : (Number(appState.activeYear) || new Date().getFullYear());
       const nextY = curY + 1;
       const info = getCanChiInfo(nextY);
 
@@ -1348,8 +1609,10 @@
       });
 
       // Keep public title synced dynamically with real/selected year
+      if (!isArchiveTheme) {
       const yr = getYr();
       yr.eventTitle = `CHƯƠNG TRÌNH TỔNG KẾT NĂM ${curY} – ĐÓN XUÂN ${info.canChi.toUpperCase()}`;
+      }
     }
 
     function startLiveClockAndSparkles() {
@@ -1423,6 +1686,7 @@
         appState.activeYear = e.target.value;
         saveState();
         renderAll();
+        syncLiveFromSheet(true);
       });
 
       // Tab buttons
@@ -1443,7 +1707,7 @@
         });
       }
       // Role Auth Button
-      if (document.getElementById('btnRoleAuth')) document.getElementById('btnRoleAuth').addEventListener('click', () => {
+      document.getElementById('btnRoleAuth').addEventListener('click', () => {
         if (appState.role === 'admin') {
           appState.role = 'guest';
           switchTab('register');
@@ -1544,12 +1808,30 @@
           ambLabel = ref ? `Khách tự do (Mời bởi: ${ref})` : `Khách tự do (${ch})`;
         }
 
-        yr.participants.unshift({
-          code, name, phone,
+        const regPayload = {
+          action: 'register',
+          year: appState.activeYear,
+          name, phone,
           email: document.getElementById('regEmail').value.trim(),
           province: document.getElementById('regProvince').value.trim(),
           ambLabel,
-          wish: document.getElementById('regWish').value.trim(),
+          wish: document.getElementById('regWish').value.trim()
+        };
+        let finalCode = code;
+        postToCmsApi(regPayload).then(resp => {
+          if (resp && resp.status === 'ok' && resp.code) {
+            document.getElementById('ticketCodeDisplay').textContent = resp.code;
+          } else if (resp && resp.status === 'duplicate' && resp.code) {
+            document.getElementById('ticketCodeDisplay').textContent = resp.code;
+            showToast('SĐT này đã có mã dự thưởng trên hệ thống: ' + resp.code);
+          }
+        });
+        yr.participants.unshift({
+          code: finalCode, name, phone,
+          email: regPayload.email,
+          province: regPayload.province,
+          ambLabel,
+          wish: regPayload.wish,
           status: 'eligible'
         });
         saveState();
@@ -1600,7 +1882,9 @@
         appState.gasUrl = document.getElementById('cfgGasUrl').value.trim();
         saveState();
         renderAll();
-        showToast('Đã lưu cấu hình hệ thống & thông tin Zoom!', 'success');
+        postToCmsApi({ action: 'updateConfig', pin: appState.adminPin, newAdminPin: appState.adminPin, year: appState.activeYear, eventTitle: yr.eventTitle, eventTime: yr.eventTime, zoomId: yr.zoomId, zoomPass: yr.zoomPass, zoomUrl: yr.zoomUrl, publicSettings: appState.publicSettings });
+        syncLiveFromSheet(true);
+        showToast('Đã lưu cấu hình & đồng bộ Google Sheet!', 'success');
       });
     }
 
@@ -1624,6 +1908,7 @@
       bindEvents();
       switchTab('register');
       startLiveClockAndSparkles();
+      syncLiveFromSheet(true);
     });
   </script>
 </body>
