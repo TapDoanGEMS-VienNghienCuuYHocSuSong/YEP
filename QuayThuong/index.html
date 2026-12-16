@@ -525,7 +525,7 @@
     }
 
     function getAdminPin() {
-      return sessionStorage.getItem('gems_stage_pin') || localStorage.getItem('gems_yep_admin_pin') || 'GEMS2026';
+      return sessionStorage.getItem('gems_stage_pin') || sessionStorage.getItem('gems_btc_pin') || '';
     }
 
     function loadSharedData() {

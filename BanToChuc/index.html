@@ -1,7 +1,6 @@
 <!DOCTYPE html>
 <html lang="vi">
 <head>
-  <script>window.GEMS_DEFAULT_ROUTE_MODE = "admin";</script>
   <script src="../config.js"></script>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -360,7 +359,7 @@
             <h2 id="pubEventTitle" class="text-xl sm:text-2xl font-black text-[#0C4A6E]">CHƯƠNG TRÌNH TỔNG KẾT NĂM 2026 – ĐÓN XUÂN ĐINH MÙI 2027</h2>
             <div class="flex flex-wrap items-center gap-x-5 gap-y-2 text-sm font-semibold text-slate-600 pt-1">
               <span class="inline-flex items-center gap-1.5"><i data-lucide="clock" class="w-4 h-4 text-[#0284C7]"></i> <span id="pubEventTime">Chủ Nhật, 03/01/2027 · 19:15 – 21:30</span></span>
-              <span id="pubZoomMetaWrap" class="inline-flex items-center gap-1.5"><i data-lucide="video" class="w-4 h-4 text-[#0284C7]"></i> <span id="pubZoomIdWrap">Zoom ID: <strong id="pubZoomId" class="text-[#0369A1]">886 2026 2027</strong></span><span id="pubZoomPassWrap"> · Pass: <strong id="pubZoomPass" class="text-[#0369A1]">GEMS2026</strong></span></span>
+              <span id="pubZoomMetaWrap" class="inline-flex items-center gap-1.5"><i data-lucide="video" class="w-4 h-4 text-[#0284C7]"></i> <span id="pubZoomIdWrap">Zoom ID: <strong id="pubZoomId" class="text-[#0369A1]">886 2026 2027</strong></span><span id="pubZoomPassWrap"> · Pass: <strong id="pubZoomPass" class="text-[#0369A1]">Đang cập nhật</strong></span></span>
             </div>
           </div>
           <div class="flex flex-wrap items-center gap-2.5 shrink-0">
@@ -871,10 +870,10 @@
         <h3 class="text-lg font-black text-[#0369A1] flex items-center gap-2">
           <i data-lucide="shield-check" class="w-5 h-5 text-[#0284C7]"></i> Đăng nhập Ban Tổ Chức
         </h3>
-        <button id="btnCloseLoginModal" type="button" class="text-slate-400 hover:text-[#0369A1]"><i data-lucide="x" class="w-5 h-5"></i></button>
+        
       </div>
       <p class="text-xs text-slate-600 leading-relaxed">
-        Nhập mã PIN Ban Tổ Chức để mở toàn quyền xem <strong>Tổng quan chương trình</strong>, điều khiển <strong>Quay thưởng</strong> và bật/tắt <strong>Công khai cho Khách mời</strong>. (Mã mặc định: <code class="px-1.5 py-0.5 rounded bg-sky-50 font-bold text-[#0284C7]">GEMS2026</code>)
+        Nhập mã PIN Ban Tổ Chức để mở toàn quyền xem <strong>Tổng quan chương trình</strong>, điều khiển <strong>Quay thưởng</strong> và bật/tắt <strong>Công khai cho Khách mời</strong>. Mã PIN được quản lý bảo mật duy nhất trong Google Sheet <strong>Bao_Mat_BTC</strong>.
       </p>
       <form id="adminLoginForm" class="space-y-3">
         <input id="adminPinInput" type="password" required placeholder="Nhập mã PIN Ban Tổ Chức..." class="input-3d w-full px-4 py-3 text-sm font-bold tracking-wider" />
@@ -922,7 +921,7 @@
       activeYear: '2026',
       role: 'guest', // 'guest' | 'admin'
       activeTab: 'register',
-      adminPin: 'GEMS2026',
+      adminPin: sessionStorage.getItem('gems_btc_pin') || '',
       gasUrl: '',
       publicSettings: {
         showWinners: false,
@@ -1126,6 +1125,33 @@
       }).join('');
     }
 
+    
+    async function loadFastCdnSnapshot() {
+      try {
+        const r = await fetch('../data/public_snapshot.json?t=' + Math.floor(Date.now() / 60000));
+        if (!r.ok) return;
+        const snap = await r.json();
+        if (snap.status !== 'ok') return;
+        const yr = getYr();
+        if (snap.eventConfig) {
+          yr.eventTitle = snap.eventConfig.eventTitle || yr.eventTitle;
+          yr.eventTime = snap.eventConfig.eventTime || yr.eventTime;
+          if (snap.eventConfig.zoomId !== undefined) yr.zoomId = String(snap.eventConfig.zoomId || '').trim();
+          if (snap.eventConfig.zoomPass !== undefined) yr.zoomPass = String(snap.eventConfig.zoomPass || '').trim();
+          if (snap.eventConfig.zoomUrl !== undefined) yr.zoomUrl = String(snap.eventConfig.zoomUrl || '').trim();
+          if (snap.eventConfig.publicSettings) appState.publicSettings = { ...appState.publicSettings, ...snap.eventConfig.publicSettings };
+        }
+        if (Array.isArray(snap.ambassadors) && snap.ambassadors.length > 0) {
+          activeAmbassadors = snap.ambassadors;
+          renderAmbassadorTable('');
+        }
+        if (Array.isArray(snap.prizes) && snap.prizes.length > 0) yr.prizes = snap.prizes;
+        if (Array.isArray(snap.archives)) activeArchives = snap.archives;
+        if (Array.isArray(snap.publicWinners) && snap.publicWinners.length > 0) yr.winners = snap.publicWinners;
+        renderAll();
+      } catch (e) {}
+    }
+
     function switchTab(tabId) {
       const adminOnly = ['overview', 'draw', 'lists', 'settings'];
       if (adminOnly.includes(tabId) && appState.role !== 'admin') {
@@ -1156,7 +1182,7 @@
       });
       const footerAuth = document.getElementById('btnRoleAuth');
       if (footerAuth) {
-        footerAuth.textContent = isAdmin ? 'Đang ở quyền Ban Tổ Chức (Bấm để về chế độ Khách mời)' : 'Cổng nội bộ Ban Tổ Chức';
+        if (footerAuth) footerAuth.textContent = isAdmin ? 'Đăng xuất Ban Tổ Chức' : 'Đăng nhập Ban Tổ Chức';
       }
     }
 
@@ -1321,6 +1347,7 @@
     };
 
     window.returnToCurrentYear = function() {
+      loadFastCdnSnapshot();
       switchTab('register');
       window.scrollTo({ top: 0, behavior: 'smooth' });
     };
@@ -1875,7 +1902,7 @@
         });
       }
       // Role Auth Button
-      document.getElementById('btnRoleAuth').addEventListener('click', () => {
+      document.getElementById('btnRoleAuth')?.addEventListener('click', () => {
         if (appState.role === 'admin') {
           appState.role = 'guest';
           switchTab('register');
@@ -1889,22 +1916,46 @@
         }
       });
 
-      document.getElementById('btnCloseLoginModal').addEventListener('click', () => {
+      document.getElementById('btnCloseLoginModal')?.addEventListener('click', () => {
         document.getElementById('adminLoginModal').classList.add('hidden');
         document.getElementById('adminLoginModal').classList.remove('flex');
       });
 
-      document.getElementById('adminLoginForm').addEventListener('submit', (e) => {
+      document.getElementById('adminLoginForm')?.addEventListener('submit', async (e) => {
         e.preventDefault();
-        const pin = document.getElementById('adminPinInput').value.trim();
-        if (pin === appState.adminPin) {
-          appState.role = 'admin';
-          document.getElementById('adminLoginModal').classList.add('hidden');
-          document.getElementById('adminLoginModal').classList.remove('flex');
-          switchTab('overview');
-          showToast('Đăng nhập quyền Ban Tổ Chức thành công!', 'success');
-        } else {
-          showToast('Mã PIN không chính xác (Mặc định: GEMS2026)', 'error');
+        const pinInput = document.getElementById('adminPinInput');
+        const btnSub = e.target.querySelector('button[type="submit"]');
+        const pin = (pinInput?.value || '').trim();
+        if (!pin) return;
+        const api = (typeof getApiUrl === 'function' ? getApiUrl() : '') || (window.GEMS_YEP_CONFIG && window.GEMS_YEP_CONFIG.API_URL) || '';
+        if (!api || !api.startsWith('https://')) {
+          showToast('Chưa gắn link /exec vào config.js để xác thực Google Sheet!', 'error');
+          return;
+        }
+        if (btnSub) { btnSub.disabled = true; btnSub.textContent = 'Đang xác thực với Google Sheet...'; }
+        try {
+          const res = await fetch(api, {
+            method: 'POST',
+            headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+            body: JSON.stringify({ action: 'verifyAdmin', pin: pin })
+          });
+          const d = await res.json();
+          if (d.status === 'ok' && d.valid) {
+            appState.adminPin = pin;
+            appState.role = 'admin';
+            try { sessionStorage.setItem('gems_btc_pin', pin); } catch(err) {}
+            const m = document.getElementById('adminLoginModal');
+            if (m) { m.classList.add('hidden'); m.classList.remove('flex'); }
+            switchTab('overview');
+            if (typeof syncFromCms === 'function') await syncFromCms(true);
+            showToast('Xác thực Ban Tổ Chức thành công!', 'success');
+          } else {
+            showToast(d.message || 'Mã PIN Ban Tổ Chức không chính xác!', 'error');
+          }
+        } catch (err) {
+          showToast('Lỗi kết nối xác thực: ' + err.message, 'error');
+        } finally {
+          if (btnSub) { btnSub.disabled = false; btnSub.textContent = 'Xác nhận vào quyền Ban Tổ Chức'; }
         }
       });
 
@@ -2085,7 +2136,7 @@
         yr.zoomId = document.getElementById('cfgZoomId').value.trim();
         yr.zoomPass = document.getElementById('cfgZoomPass').value.trim();
         yr.zoomUrl = document.getElementById('cfgZoomUrl').value.trim();
-        appState.adminPin = document.getElementById('cfgAdminPin').value.trim() || 'GEMS2026';
+        appState.adminPin = document.getElementById('cfgAdminPin').value.trim() || 'Đang cập nhật';
         appState.gasUrl = document.getElementById('cfgGasUrl').value.trim();
         saveState();
         renderAll();
@@ -2118,5 +2169,17 @@
       syncLiveFromSheet(true);
     });
   </script>
+<script>
+    window.addEventListener('DOMContentLoaded', () => {
+      if (window.GEMS_DEFAULT_ROUTE_MODE === 'admin' && appState.role !== 'admin') {
+        const m = document.getElementById('adminLoginModal');
+        if (m) {
+          m.classList.remove('hidden');
+          m.classList.add('flex');
+          m.style.backgroundColor = 'rgba(12, 74, 110, 0.92)';
+        }
+      }
+    });
+</script>
 </body>
 </html>

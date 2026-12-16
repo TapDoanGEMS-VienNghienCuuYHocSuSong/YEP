@@ -758,10 +758,10 @@
           const d = await res.json();
           if (!d.valid) return showToast('Mã PIN Ban Tổ Chức không chính xác', 'error');
         } catch (e) {
-          if (entered !== 'GEMS2026') return showToast('Mã PIN không chính xác', 'error');
+          return showToast('Không thể kết nối Google Sheet để xác thực mã PIN', 'error');
         }
-      } else if (entered !== 'GEMS2026') {
-        return showToast('Mã PIN không chính xác', 'error');
+      } else {
+        return showToast('Chưa kết nối đường dẫn /exec trong config.js để xác thực mã PIN', 'error');
       }
       adminPin = entered;
       sessionStorage.setItem('gems_amb_pin', adminPin);

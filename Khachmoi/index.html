@@ -360,7 +360,7 @@
             <h2 id="pubEventTitle" class="text-xl sm:text-2xl font-black text-[#0C4A6E]">CHƯƠNG TRÌNH TỔNG KẾT NĂM 2026 – ĐÓN XUÂN ĐINH MÙI 2027</h2>
             <div class="flex flex-wrap items-center gap-x-5 gap-y-2 text-sm font-semibold text-slate-600 pt-1">
               <span class="inline-flex items-center gap-1.5"><i data-lucide="clock" class="w-4 h-4 text-[#0284C7]"></i> <span id="pubEventTime">Chủ Nhật, 03/01/2027 · 19:15 – 21:30</span></span>
-              <span id="pubZoomMetaWrap" class="inline-flex items-center gap-1.5"><i data-lucide="video" class="w-4 h-4 text-[#0284C7]"></i> <span id="pubZoomIdWrap">Zoom ID: <strong id="pubZoomId" class="text-[#0369A1]">886 2026 2027</strong></span><span id="pubZoomPassWrap"> · Pass: <strong id="pubZoomPass" class="text-[#0369A1]">GEMS2026</strong></span></span>
+              <span id="pubZoomMetaWrap" class="inline-flex items-center gap-1.5"><i data-lucide="video" class="w-4 h-4 text-[#0284C7]"></i> <span id="pubZoomIdWrap">Zoom ID: <strong id="pubZoomId" class="text-[#0369A1]">886 2026 2027</strong></span><span id="pubZoomPassWrap"> · Pass: <strong id="pubZoomPass" class="text-[#0369A1]">Đang cập nhật</strong></span></span>
             </div>
           </div>
           <div class="flex flex-wrap items-center gap-2.5 shrink-0">
@@ -858,30 +858,11 @@
     <div class="inline-flex flex-wrap items-center justify-center gap-3 bg-white/90 backdrop-blur-sm border border-sky-100 rounded-2xl px-5 py-2.5 text-xs text-slate-500 shadow-sm">
       <span class="font-semibold text-[#0369A1]">© Tập Đoàn GEMS - Viện Nghiên Cứu Y Học Sự Sống</span>
       <span class="text-slate-300">|</span>
-      <button id="btnRoleAuth" type="button" class="text-slate-400 hover:text-[#0284C7] font-semibold transition">
-        Cổng nội bộ Ban Tổ Chức
-      </button>
+      <span class="text-slate-400 font-semibold">Cổng Khách Mời Chính Thức</span>
     </div>
   </footer>
 
-  <!-- 3D Admin Login Modal -->
-  <div id="adminLoginModal" class="fixed inset-0 bg-sky-950/40 backdrop-blur-xs hidden items-center justify-center p-4 z-[1100]">
-    <div class="card-3d max-w-md w-full p-6 space-y-4">
-      <div class="flex items-center justify-between">
-        <h3 class="text-lg font-black text-[#0369A1] flex items-center gap-2">
-          <i data-lucide="shield-check" class="w-5 h-5 text-[#0284C7]"></i> Đăng nhập Ban Tổ Chức
-        </h3>
-        <button id="btnCloseLoginModal" type="button" class="text-slate-400 hover:text-[#0369A1]"><i data-lucide="x" class="w-5 h-5"></i></button>
-      </div>
-      <p class="text-xs text-slate-600 leading-relaxed">
-        Nhập mã PIN Ban Tổ Chức để mở toàn quyền xem <strong>Tổng quan chương trình</strong>, điều khiển <strong>Quay thưởng</strong> và bật/tắt <strong>Công khai cho Khách mời</strong>. (Mã mặc định: <code class="px-1.5 py-0.5 rounded bg-sky-50 font-bold text-[#0284C7]">GEMS2026</code>)
-      </p>
-      <form id="adminLoginForm" class="space-y-3">
-        <input id="adminPinInput" type="password" required placeholder="Nhập mã PIN Ban Tổ Chức..." class="input-3d w-full px-4 py-3 text-sm font-bold tracking-wider" />
-        <button type="submit" class="btn-3d-ocean w-full py-3 rounded-xl text-sm font-extrabold">Xác nhận vào quyền Ban Tổ Chức</button>
-      </form>
-    </div>
-  </div>
+  <!-- Public Guest Portal Only: No Admin Login Modal -->
 
   <script>
     const AMBASSADORS_MASTER = [{"code": "03TSGEMS", "fullCode": "03TSGEMS", "name": "RUBY TRẦN", "group": "Cụm 03"}, {"code": "0301DS", "fullCode": "0301DSVUTHIHOA", "name": "VŨ THỊ HOA", "group": "Cụm 03"}, {"code": "0302DS", "fullCode": "0302DSTRANTHITHANH", "name": "TRẦN THỊ THANH", "group": "Cụm 03"}, {"code": "0304DS", "fullCode": "0304DSNGUYENTHINGOCLINH", "name": "NGUYỄN NGỌC LINH", "group": "Cụm 03"}, {"code": "0305DS", "fullCode": "0305DSNGUYENTHITHANH", "name": "NGUYỄN THỊ THẢNH", "group": "Cụm 03"}, {"code": "0307DS", "fullCode": "0307DSNGUYENTHILINH", "name": "NGUYỄN THỊ LINH", "group": "Cụm 03"}, {"code": "0308DS", "fullCode": "0308DSNGUYENVANGIOI", "name": "NGUYỄN VĂN GIỚI", "group": "Cụm 03"}, {"code": "0309DS", "fullCode": "0309DSHODUYBAC", "name": "HỒ DUY BẮC", "group": "Cụm 03"}, {"code": "0310DS", "fullCode": "0310DSLETHIMYLE", "name": "LÊ THỊ MỸ LỆ", "group": "Cụm 03"}, {"code": "0311DS", "fullCode": "0311DSNGUYENTHIYEN", "name": "NGUYỄN THỊ YẾN", "group": "Cụm 03"}, {"code": "0317DS", "fullCode": "0317DSNGUYENTHITUQUYNH", "name": "NGUYỄN THỊ TÚ QUỲNH", "group": "Cụm 03"}, {"code": "0318DS", "fullCode": "0318DSLEHOANGNAM", "name": "LÊ HOÀNG NAM", "group": "Cụm 03"}, {"code": "0319DS", "fullCode": "0319DSVOTHANHNGOAN", "name": "VÕ THANH NGOAN", "group": "Cụm 03"}, {"code": "0320DS", "fullCode": "0320DSBUITHIMUI", "name": "BÙI THỊ MÙI", "group": "Cụm 03"}, {"code": "0321DS", "fullCode": "0321DSTRANTHILIEM", "name": "TRẦN THỊ LIÊM", "group": "Cụm 03"}, {"code": "0322DS", "fullCode": "0322DSTRANTHICHINH", "name": "TRẦN THỊ CHINH", "group": "Cụm 03"}, {"code": "0323DS", "fullCode": "0323DSNGUYENTIENSY", "name": "NGUYỄN TIẾN SỸ", "group": "Cụm 03"}, {"code": "0324DS", "fullCode": "0324DSLETHIHONGMINH", "name": "LÊ THỊ HỒNG MINH", "group": "Cụm 03"}, {"code": "0325DS", "fullCode": "0325DSNGUYENHAIANH", "name": "NGUYỄN HẢI ANH", "group": "Cụm 03"}, {"code": "0326DS", "fullCode": "0326DSNGUYENTHITHU", "name": "NGUYỄN THỊ THƯ", "group": "Cụm 03"}, {"code": "0327DS", "fullCode": "0327DSLAITRUONGMINH", "name": "LẠI TRƯỜNG MINH", "group": "Cụm 03"}, {"code": "0328DS", "fullCode": "0328DSHUYNHTHICHAUPHU", "name": "HUỲNH THỊ CHÂU PHÚ", "group": "Cụm 03"}, {"code": "0329DS", "fullCode": "0329DSLENGOCDIEMCHAU", "name": "LÊ NGỌC DIỄM CHÂU", "group": "Cụm 03"}, {"code": "0330DS", "fullCode": "0330DSLUUHAIHA", "name": "LƯU HẢI HÀ", "group": "Cụm 03"}, {"code": "0331DS", "fullCode": "0331DSNGUYENANHKIET", "name": "NGUYỄN ANH KIỆT", "group": "Cụm 03"}, {"code": "02TSGEMS", "fullCode": "02TSGEMS", "name": "YẾN TRẦN", "group": "Cụm 02"}, {"code": "0201TS", "fullCode": "0201TSTHAINHANSAM", "name": "THÁI NHÂN SÂM", "group": "Cụm 02"}, {"code": "0202DS", "fullCode": "0202DSLEMINHTHONG", "name": "LÊ MINH THÔNG", "group": "Cụm 02"}, {"code": "0205DS", "fullCode": "0205DSDOTHITHAOLY", "name": "ĐỖ THỊ THẢO LY", "group": "Cụm 02"}, {"code": "0207DS", "fullCode": "0207DSLEVANKHUONG", "name": "LÊ VĂN KHƯƠNG", "group": "Cụm 02"}, {"code": "0208DS", "fullCode": "0208DSTRIEUKIMNGOC", "name": "TRIỆU KIM NGỌC", "group": "Cụm 02"}, {"code": "01TSGEMS", "fullCode": "01TSGEMS", "name": "LÊ THỊ BÍCH PHƯƠNG", "group": "Cụm 01"}, {"code": "0101DS", "fullCode": "0101DSHOANGTHANHHUE", "name": "HOÀNG THANH HUỆ", "group": "Cụm 01"}, {"code": "0104DS", "fullCode": "0104DSTRANKIMVANG", "name": "TRẦN KIM VÀNG", "group": "Cụm 01"}, {"code": "0105DS", "fullCode": "0105DSDAOTHINGOCPHAN", "name": "ĐÀO THỊ NGỌC PHẤN", "group": "Cụm 01"}, {"code": "0106DS", "fullCode": "0106DSTRANTHAILENA ( LÊ THIỆN)", "name": "TRẦN THÁI LÊ NA", "group": "Cụm 01"}, {"code": "0107DS", "fullCode": "0107DSNGUYENMINHHOANG", "name": "NGUYỄN MINH HOÀNG", "group": "Cụm 01"}, {"code": "0108DS", "fullCode": "0108DSNGUYENTHITHUY", "name": "NGUYỄN THỊ THÚY", "group": "Cụm 01"}, {"code": "0109DS", "fullCode": "0109DSDANGTHITHUHUYEN", "name": "ĐẶNG THỊ THU HUYỀN", "group": "Cụm 01"}, {"code": "0111DS", "fullCode": "0111DSNGUYENHUULIENHUONG", "name": "NGUYỄN HỮU LIÊN HƯƠNG", "group": "Cụm 01"}, {"code": "0112DS", "fullCode": "0112DSNHATHOANG", "name": "NHẬT HOÀNG", "group": "Cụm 01"}, {"code": "0114DS", "fullCode": "0114DSDINHTHITHUYVAN", "name": "ĐINH THỊ THÚY VÂN", "group": "Cụm 01"}, {"code": "0116DS", "fullCode": "0116DSNGUYENMINHNHAT", "name": "NGUYỄN MINH NHẬT", "group": "Cụm 01"}, {"code": "0118DS", "fullCode": "0118DSNGOTHIMAI", "name": "NGÔ THỊ MÃI", "group": "Cụm 01"}, {"code": "0119DS", "fullCode": "0119DSTATHIHIEN", "name": "TẠ THỊ HIÊN", "group": "Cụm 01"}, {"code": "0120DS", "fullCode": "0120DSHUYNHTHIPHUONGMAI", "name": "HUỲNH THỊ PHƯƠNG MAI", "group": "Cụm 01"}];
@@ -922,7 +903,7 @@
       activeYear: '2026',
       role: 'guest', // 'guest' | 'admin'
       activeTab: 'register',
-      adminPin: 'GEMS2026',
+      adminPin: sessionStorage.getItem('gems_btc_pin') || '',
       gasUrl: '',
       publicSettings: {
         showWinners: false,
@@ -1126,6 +1107,33 @@
       }).join('');
     }
 
+    
+    async function loadFastCdnSnapshot() {
+      try {
+        const r = await fetch('../data/public_snapshot.json?t=' + Math.floor(Date.now() / 60000));
+        if (!r.ok) return;
+        const snap = await r.json();
+        if (snap.status !== 'ok') return;
+        const yr = getYr();
+        if (snap.eventConfig) {
+          yr.eventTitle = snap.eventConfig.eventTitle || yr.eventTitle;
+          yr.eventTime = snap.eventConfig.eventTime || yr.eventTime;
+          if (snap.eventConfig.zoomId !== undefined) yr.zoomId = String(snap.eventConfig.zoomId || '').trim();
+          if (snap.eventConfig.zoomPass !== undefined) yr.zoomPass = String(snap.eventConfig.zoomPass || '').trim();
+          if (snap.eventConfig.zoomUrl !== undefined) yr.zoomUrl = String(snap.eventConfig.zoomUrl || '').trim();
+          if (snap.eventConfig.publicSettings) appState.publicSettings = { ...appState.publicSettings, ...snap.eventConfig.publicSettings };
+        }
+        if (Array.isArray(snap.ambassadors) && snap.ambassadors.length > 0) {
+          activeAmbassadors = snap.ambassadors;
+          renderAmbassadorTable('');
+        }
+        if (Array.isArray(snap.prizes) && snap.prizes.length > 0) yr.prizes = snap.prizes;
+        if (Array.isArray(snap.archives)) activeArchives = snap.archives;
+        if (Array.isArray(snap.publicWinners) && snap.publicWinners.length > 0) yr.winners = snap.publicWinners;
+        renderAll();
+      } catch (e) {}
+    }
+
     function switchTab(tabId) {
       const adminOnly = ['overview', 'draw', 'lists', 'settings'];
       if (adminOnly.includes(tabId) && appState.role !== 'admin') {
@@ -1156,7 +1164,7 @@
       });
       const footerAuth = document.getElementById('btnRoleAuth');
       if (footerAuth) {
-        footerAuth.textContent = isAdmin ? 'Đang ở quyền Ban Tổ Chức (Bấm để về chế độ Khách mời)' : 'Cổng nội bộ Ban Tổ Chức';
+        if (footerAuth) footerAuth.textContent = isAdmin ? 'Đăng xuất Ban Tổ Chức' : 'Đăng nhập Ban Tổ Chức';
       }
     }
 
@@ -1321,6 +1329,7 @@
     };
 
     window.returnToCurrentYear = function() {
+      loadFastCdnSnapshot();
       switchTab('register');
       window.scrollTo({ top: 0, behavior: 'smooth' });
     };
@@ -1875,7 +1884,7 @@
         });
       }
       // Role Auth Button
-      document.getElementById('btnRoleAuth').addEventListener('click', () => {
+      document.getElementById('btnRoleAuth')?.addEventListener('click', () => {
         if (appState.role === 'admin') {
           appState.role = 'guest';
           switchTab('register');
@@ -1889,22 +1898,46 @@
         }
       });
 
-      document.getElementById('btnCloseLoginModal').addEventListener('click', () => {
+      document.getElementById('btnCloseLoginModal')?.addEventListener('click', () => {
         document.getElementById('adminLoginModal').classList.add('hidden');
         document.getElementById('adminLoginModal').classList.remove('flex');
       });
 
-      document.getElementById('adminLoginForm').addEventListener('submit', (e) => {
+      document.getElementById('adminLoginForm')?.addEventListener('submit', async (e) => {
         e.preventDefault();
-        const pin = document.getElementById('adminPinInput').value.trim();
-        if (pin === appState.adminPin) {
-          appState.role = 'admin';
-          document.getElementById('adminLoginModal').classList.add('hidden');
-          document.getElementById('adminLoginModal').classList.remove('flex');
-          switchTab('overview');
-          showToast('Đăng nhập quyền Ban Tổ Chức thành công!', 'success');
-        } else {
-          showToast('Mã PIN không chính xác (Mặc định: GEMS2026)', 'error');
+        const pinInput = document.getElementById('adminPinInput');
+        const btnSub = e.target.querySelector('button[type="submit"]');
+        const pin = (pinInput?.value || '').trim();
+        if (!pin) return;
+        const api = (typeof getApiUrl === 'function' ? getApiUrl() : '') || (window.GEMS_YEP_CONFIG && window.GEMS_YEP_CONFIG.API_URL) || '';
+        if (!api || !api.startsWith('https://')) {
+          showToast('Chưa gắn link /exec vào config.js để xác thực Google Sheet!', 'error');
+          return;
+        }
+        if (btnSub) { btnSub.disabled = true; btnSub.textContent = 'Đang xác thực với Google Sheet...'; }
+        try {
+          const res = await fetch(api, {
+            method: 'POST',
+            headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+            body: JSON.stringify({ action: 'verifyAdmin', pin: pin })
+          });
+          const d = await res.json();
+          if (d.status === 'ok' && d.valid) {
+            appState.adminPin = pin;
+            appState.role = 'admin';
+            try { sessionStorage.setItem('gems_btc_pin', pin); } catch(err) {}
+            const m = document.getElementById('adminLoginModal');
+            if (m) { m.classList.add('hidden'); m.classList.remove('flex'); }
+            switchTab('overview');
+            if (typeof syncFromCms === 'function') await syncFromCms(true);
+            showToast('Xác thực Ban Tổ Chức thành công!', 'success');
+          } else {
+            showToast(d.message || 'Mã PIN Ban Tổ Chức không chính xác!', 'error');
+          }
+        } catch (err) {
+          showToast('Lỗi kết nối xác thực: ' + err.message, 'error');
+        } finally {
+          if (btnSub) { btnSub.disabled = false; btnSub.textContent = 'Xác nhận vào quyền Ban Tổ Chức'; }
         }
       });
 
@@ -2085,7 +2118,7 @@
         yr.zoomId = document.getElementById('cfgZoomId').value.trim();
         yr.zoomPass = document.getElementById('cfgZoomPass').value.trim();
         yr.zoomUrl = document.getElementById('cfgZoomUrl').value.trim();
-        appState.adminPin = document.getElementById('cfgAdminPin').value.trim() || 'GEMS2026';
+        appState.adminPin = document.getElementById('cfgAdminPin').value.trim() || 'Đang cập nhật';
         appState.gasUrl = document.getElementById('cfgGasUrl').value.trim();
         saveState();
         renderAll();
