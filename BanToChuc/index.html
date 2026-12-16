@@ -1,6 +1,7 @@
 <!DOCTYPE html>
 <html lang="vi">
 <head>
+  <script>window.GEMS_DEFAULT_ROUTE_MODE = "admin";</script>
   <script src="../config.js"></script>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -255,6 +256,9 @@
       <button type="button" data-tab="public-winners" class="nav-tab-3d inline-flex items-center gap-1.5 px-4 py-2 rounded-xl text-xs sm:text-sm font-bold">
         <i data-lucide="trophy" class="w-4 h-4"></i> Danh sách Nhận thưởng
       </button>
+      <a href="../Khachmoi/" id="navLinkGuestWall" class="nav-tab-3d inline-flex items-center gap-1.5 px-4 py-2 rounded-xl text-xs sm:text-sm font-bold">
+        <i data-lucide="users" class="w-4 h-4"></i> Khách mời Danh dự
+      </a>
       <button type="button" data-tab="archive" id="navTabArchive" class="nav-tab-3d inline-flex items-center gap-1.5 px-4 py-2 rounded-xl text-xs sm:text-sm font-bold">
         <i data-lucide="film" class="w-4 h-4"></i> Tư liệu các năm trước
       </button>
@@ -268,6 +272,9 @@
       </button>
       <button type="button" data-tab="lists" data-admin-only="true" class="nav-tab-3d hidden items-center gap-1.5 px-4 py-2 rounded-xl text-xs sm:text-sm font-bold">
         <i data-lucide="users" class="w-4 h-4"></i> Danh sách &amp; Chốt giải
+      </button>
+      <button type="button" data-tab="daisu-admin" class="nav-tab admin-only px-3.5 py-2 rounded-xl text-xs font-extrabold transition flex items-center gap-1.5">
+        <i data-lucide="users" class="w-4 h-4"></i> Quản lý Đại sứ
       </button>
       <button type="button" data-tab="settings" data-admin-only="true" class="nav-tab-3d hidden items-center gap-1.5 px-4 py-2 rounded-xl text-xs sm:text-sm font-bold">
         <i data-lucide="sliders-horizontal" class="w-4 h-4"></i> Phân quyền Public
@@ -326,7 +333,7 @@
               <span>·</span>
               <span>Linh thú năm mới: <strong id="heroAnimalName">Dê Vàng</strong></span>
               <span>·</span>
-              <span id="heroLiveClock">Đang đồng bộ thời gian thực...</span>
+              <span id="heroLiveClock">Đang cập nhật thời gian...</span>
             </div>
           </div>
         </div>
@@ -351,18 +358,18 @@
     <section id="panel-register" class="space-y-6">
       <!-- Basic Public Event Info Card (Time + Zoom Link) -->
       <div class="card-3d p-5 sm:p-6">
-        <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
-          <div class="space-y-1.5">
+        <div class="flex flex-col items-center text-center gap-4">
+          <div class="space-y-2 flex flex-col items-center text-center">
             <span class="inline-flex items-center gap-1.5 text-xs font-extrabold uppercase tracking-wider text-[#0284C7] bg-sky-50 border border-sky-200 px-3 py-1 rounded-full">
               <i data-lucide="calendar-clock" class="w-3.5 h-3.5"></i> Thông tin chương trình công khai
             </span>
-            <h2 id="pubEventTitle" class="text-xl sm:text-2xl font-black text-[#0C4A6E]">CHƯƠNG TRÌNH TỔNG KẾT NĂM 2026 – ĐÓN XUÂN ĐINH MÙI 2027</h2>
-            <div class="flex flex-wrap items-center gap-x-5 gap-y-2 text-sm font-semibold text-slate-600 pt-1">
+            <h2 id="pubEventTitle" class="text-xl sm:text-2xl font-black text-[#0C4A6E] text-center">CHƯƠNG TRÌNH TỔNG KẾT NĂM 2026 – ĐÓN XUÂN ĐINH MÙI 2027</h2>
+            <div class="flex flex-wrap items-center justify-center gap-x-5 gap-y-2 text-sm font-semibold text-slate-600 pt-1 text-center">
               <span class="inline-flex items-center gap-1.5"><i data-lucide="clock" class="w-4 h-4 text-[#0284C7]"></i> <span id="pubEventTime">Chủ Nhật, 03/01/2027 · 19:15 – 21:30</span></span>
               <span id="pubZoomMetaWrap" class="inline-flex items-center gap-1.5"><i data-lucide="video" class="w-4 h-4 text-[#0284C7]"></i> <span id="pubZoomIdWrap">Zoom ID: <strong id="pubZoomId" class="text-[#0369A1]">886 2026 2027</strong></span><span id="pubZoomPassWrap"> · Pass: <strong id="pubZoomPass" class="text-[#0369A1]">Đang cập nhật</strong></span></span>
             </div>
           </div>
-          <div class="flex flex-wrap items-center gap-2.5 shrink-0">
+          <div class="flex flex-wrap items-center justify-center gap-2.5 shrink-0 w-full">
             <a id="pubZoomLinkBtn" href="https://zoom.us" target="_blank" rel="noopener noreferrer" class="btn-3d-ocean inline-flex items-center gap-2 px-5 py-2.5 rounded-xl text-sm font-extrabold">
               <i data-lucide="external-link" class="w-4 h-4"></i> Vào phòng Zoom
             </a>
@@ -398,8 +405,8 @@
         <div class="lg:col-span-7 card-3d p-5 sm:p-7 space-y-5">
           <div class="flex items-center justify-between gap-2 border-b border-sky-100 pb-4">
             <div>
-              <h3 class="text-lg sm:text-xl font-black text-[#0369A1]">Đăng Ký Tham Dự &amp; Nhận Mã Quay Thưởng</h3>
-              <p class="text-xs text-slate-500 mt-0.5">Điền đầy đủ thông tin bên dưới để hệ thống cấp Mã dự thưởng tự động cho năm <span class="font-bold text-[#0284C7]" id="regYearLabel">2026</span>.</p>
+              <h3 class="text-lg sm:text-xl font-black text-[#0369A1] text-center">Đăng Ký Tham Dự &amp; Nhận Mã Quay Thưởng</h3>
+              <p class="text-xs text-slate-500 mt-1 text-center">Điền đầy đủ thông tin bên dưới để hệ thống cấp Mã dự thưởng tự động cho năm <span class="font-bold text-[#0284C7]" id="regYearLabel">2026</span>.</p>
             </div>
             <div class="w-10 h-10 rounded-xl bg-sky-50 border border-sky-200 flex items-center justify-center text-[#0284C7] shrink-0">
               <i data-lucide="ticket" class="w-5 h-5"></i>
@@ -512,9 +519,7 @@
             </div>
 
             <div class="pt-2">
-              <button type="submit" class="btn-3d-ocean w-full py-3.5 rounded-2xl text-sm sm:text-base font-black tracking-wide inline-flex items-center justify-center gap-2">
-                <i data-lucide="send" class="w-4 h-4"></i> HOÀN TẤT ĐĂNG KÝ &amp; LẤY MÃ QUAY THƯỞNG
-              </button>
+              <button type="submit" class="btn-3d-ocean w-full py-3.5 rounded-2xl text-sm sm:text-base font-black tracking-wide inline-flex items-center justify-center">Đăng ký</button>
             </div>
           </form>
 
@@ -531,7 +536,7 @@
         <div class="lg:col-span-5 space-y-5">
           <!-- Always-Visible Basic Instructions for Guests -->
           <div class="card-3d p-5 space-y-3">
-            <h3 class="text-base font-black text-[#0369A1] flex items-center gap-2">
+            <h3 class="text-base font-black text-[#0369A1] flex items-center justify-center gap-2 text-center">
               <i data-lucide="info" class="w-5 h-5 text-[#0284C7]"></i> Quy định tham gia Quay thưởng
             </h3>
             <ul class="text-xs sm:text-sm text-slate-600 space-y-2.5 leading-relaxed">
@@ -543,7 +548,7 @@
 
           <!-- Conditional Public Timeline (Shown when Admin turns ON showTimeline) -->
           <div id="publicTimelineCard" class="hidden card-3d p-5 space-y-3">
-            <h3 class="text-base font-black text-[#0369A1] flex items-center gap-2">
+            <h3 class="text-base font-black text-[#0369A1] flex items-center justify-center gap-2 text-center">
               <i data-lucide="calendar-days" class="w-5 h-5 text-[#0284C7]"></i> Lịch trình 3 Đợt Quay Thưởng
             </h3>
             <div class="space-y-2.5 text-xs">
@@ -564,7 +569,7 @@
 
           <!-- Conditional Public Prizes (Shown when Admin turns ON showPrizes) -->
           <div id="publicPrizesCard" class="hidden card-3d p-5 space-y-3">
-            <h3 class="text-base font-black text-[#0369A1] flex items-center gap-2">
+            <h3 class="text-base font-black text-[#0369A1] flex items-center justify-center gap-2 text-center">
               <i data-lucide="gift" class="w-5 h-5 text-[#0284C7]"></i> Cơ cấu Giải thưởng Công khai
             </h3>
             <div id="publicPrizesList" class="space-y-2"></div>
@@ -579,16 +584,16 @@
         <div class="w-16 h-16 rounded-2xl bg-sky-50 border-2 border-sky-200 text-[#0284C7] flex items-center justify-center mx-auto shadow-[0_4px_0_#BAE6FD]">
           <i data-lucide="lock" class="w-8 h-8"></i>
         </div>
-        <h2 class="text-xl font-black text-[#0369A1]">Danh Sách Nhận Thưởng Chưa Mở Công Khai</h2>
+        <h2 class="text-xl font-black text-[#0369A1] text-center">Danh Sách Nhận Thưởng Chưa Mở Công Khai</h2>
         <p class="text-sm text-slate-600 leading-relaxed">
           Danh sách khách mời trúng thưởng chính thức sẽ được <strong>Ban Tổ Chức</strong> mở công khai ngay sau khi chương trình kết thúc và hoàn tất chốt giải.
         </p>
       </div>
 
       <div id="publicWinnersUnlocked" class="hidden card-3d p-5 sm:p-6 space-y-4">
-        <div class="flex flex-wrap items-center justify-between gap-3 border-b border-sky-100 pb-4">
-          <div>
-            <h2 class="text-xl font-black text-[#0369A1] flex items-center gap-2">
+        <div class="flex flex-col items-center justify-center text-center gap-2 border-b border-sky-100 pb-4">
+          <div class="flex flex-col items-center text-center">
+            <h2 class="text-xl font-black text-[#0369A1] flex items-center justify-center gap-2 text-center">
               <i data-lucide="award" class="w-6 h-6 text-[#0284C7]"></i> Bảng Vàng Nhận Thưởng Chính Thức Năm <span id="pubWinnersYear">2026</span>
             </h2>
             <p class="text-xs text-slate-500 mt-0.5">Danh sách đã được Ban Tổ Chức Tập Đoàn GEMS - Viện Nghiên Cứu Y Học Sự Sống xác nhận công khai.</p>
@@ -616,16 +621,17 @@
     <!-- ==================== TAB 2B: TƯ LIỆU & VIDEO CÁC NĂM TRƯỚC (TỰ ĐỘNG ẨN NĂM TRỐNG) ==================== -->
     <section id="panel-archive" class="hidden space-y-6">
       <div class="card-3d p-5 sm:p-6">
-        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-4 border-b border-sky-100">
-          <div>
+        <div class="flex flex-col items-center justify-center text-center gap-3 pb-4 border-b border-sky-100">
+          <div class="flex flex-col items-center text-center">
             <span class="inline-flex items-center gap-1.5 text-xs font-extrabold uppercase tracking-wider text-[#0284C7] bg-sky-50 border border-sky-200 px-3 py-1 rounded-full">
               <i data-lucide="clapperboard" class="w-3.5 h-3.5"></i> Kho Tư Liệu Đa Niên Chính Thức
             </span>
-            <h3 class="text-lg sm:text-xl font-black text-[#0C4A6E] mt-2">Video &amp; Kết Quả Tổng Kết Các Năm Trước</h3>
+            <h3 class="text-lg sm:text-xl font-black text-[#0C4A6E] mt-2 text-center">Video &amp; Kết Quả Tổng Kết Các Năm Trước</h3>
             <p class="text-xs sm:text-sm text-slate-500 mt-0.5">Hệ thống tự động đồng bộ Playlist YouTube và danh sách vinh danh đã xác thực từ Tập Đoàn GEMS - Viện Nghiên Cứu Y Học Sự Sống.</p>
           </div>
           <div class="flex flex-wrap items-center gap-2">
-            <div id="archiveYearTabs" class="flex flex-wrap items-center gap-2"></div>
+            <div id="archiveYearTabs" class="flex flex-wrap items-center justify-center gap-2"></div>
+          <div id="archiveGuestWallWrap" class="pt-1 flex justify-center"><a id="archiveGuestWallLink" href="../Khachmoi/?year=2025" class="btn-3d-ocean inline-flex items-center justify-center px-5 py-2 rounded-xl text-xs font-extrabold uppercase tracking-wide">Xem Khách mời Danh dự theo năm</a></div>
             <button type="button" onclick="window.returnToCurrentYear()" class="btn-3d-light inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl text-xs font-extrabold text-[#0369A1]">
               <i data-lucide="arrow-left" class="w-3.5 h-3.5"></i> Quay lại giao diện năm <span id="returnCurrentYearLabel">2026</span>
             </button>
@@ -797,6 +803,19 @@
     </section>
 
     <!-- ==================== TAB 6 (ADMIN ONLY): PHÂN QUYỀN PUBLIC & CÀI ĐẶT ==================== -->
+    <section id="panel-daisu-admin" class="tab-panel hidden space-y-4">
+      <div class="glass-card rounded-3xl p-4 sm:p-6">
+        <div class="flex flex-wrap items-center justify-between gap-3 mb-4">
+          <div>
+            <h2 class="text-lg sm:text-xl font-black text-[#0369A1]">Quản lý Hồ sơ &amp; Danh sách Đại sứ</h2>
+            <p class="text-xs text-slate-600 mt-0.5">Cập nhật hồ sơ, thêm Tân Đại Sứ, kích hoạt/ẩn Đại sứ và xem toàn bộ danh sách đang hoạt động.</p>
+          </div>
+          <a href="./DaiSuAdmin.html" target="_blank" rel="noopener" class="px-3.5 py-2 rounded-xl bg-sky-50 hover:bg-sky-100 text-[#0369A1] text-xs font-bold border border-sky-200 transition">Mở toàn màn hình</a>
+        </div>
+        <iframe id="daisuAdminIframe" src="./DaiSuAdmin.html?embed=1" title="Quản lý Đại sứ GEMS" class="w-full rounded-2xl border border-slate-200 bg-white shadow-inner" style="min-height: 980px;"></iframe>
+      </div>
+    </section>
+
     <section id="panel-settings" class="hidden space-y-6">
       <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
         <!-- Public Event & Zoom Settings -->
@@ -847,7 +866,8 @@
             <i data-lucide="globe" class="w-5 h-5 text-[#0284C7]"></i> Phân quyền Công khai cho Khách mời
           </h3>
           <p class="text-xs text-slate-500">Chỉ Ban Tổ Chức mới thấy toàn bộ Tổng quan, Sân khấu quay thưởng và Danh sách nội bộ. Bật từng mục dưới đây khi bạn muốn mở Public cho Khách mời.</p>
-          <div id="settingsPublicSwitches" class="space-y-3"></div>
+          <div class="mb-3 flex justify-center"><a href="../Khachmoi/?preview=btc" target="_blank" rel="noopener" class="px-4 py-2 rounded-xl bg-amber-50 hover:bg-amber-100 text-amber-900 border border-amber-300 text-xs font-extrabold transition">Xem trước Trang Khách Mời Danh Dự (/Khachmoi/)</a></div>
+        <div id="settingsPublicSwitches" class="space-y-3"></div>
         </div>
       </div>
     </section>
@@ -863,21 +883,17 @@
     </div>
   </footer>
 
-  <!-- 3D Admin Login Modal -->
-  <div id="adminLoginModal" class="fixed inset-0 bg-sky-950/40 backdrop-blur-xs hidden items-center justify-center p-4 z-[1100]">
-    <div class="card-3d max-w-md w-full p-6 space-y-4">
-      <div class="flex items-center justify-between">
-        <h3 class="text-lg font-black text-[#0369A1] flex items-center gap-2">
+  <!-- 3D Admin Login Modal (Immediate Fullscreen Gate - Zero Instructions) -->
+  <div id="adminLoginModal" class="fixed inset-0 bg-[#0C4A6E]/95 backdrop-blur-md flex items-center justify-center p-4 z-[1100]">
+    <div class="card-3d max-w-sm w-full p-6 space-y-5">
+      <div class="text-center">
+        <h3 class="text-lg font-black text-[#0369A1] inline-flex items-center justify-center gap-2">
           <i data-lucide="shield-check" class="w-5 h-5 text-[#0284C7]"></i> Đăng nhập Ban Tổ Chức
         </h3>
-        
       </div>
-      <p class="text-xs text-slate-600 leading-relaxed">
-        Nhập mã PIN Ban Tổ Chức để mở toàn quyền xem <strong>Tổng quan chương trình</strong>, điều khiển <strong>Quay thưởng</strong> và bật/tắt <strong>Công khai cho Khách mời</strong>. Mã PIN được quản lý bảo mật duy nhất trong Google Sheet <strong>Bao_Mat_BTC</strong>.
-      </p>
-      <form id="adminLoginForm" class="space-y-3">
-        <input id="adminPinInput" type="password" required placeholder="Nhập mã PIN Ban Tổ Chức..." class="input-3d w-full px-4 py-3 text-sm font-bold tracking-wider" />
-        <button type="submit" class="btn-3d-ocean w-full py-3 rounded-xl text-sm font-extrabold">Xác nhận vào quyền Ban Tổ Chức</button>
+      <form id="adminLoginForm" class="space-y-3.5">
+        <input id="adminPinInput" type="password" required autofocus placeholder="Nhập mã PIN..." class="input-3d w-full px-4 py-3 text-sm font-bold tracking-wider text-center" />
+        <button type="submit" class="btn-3d-ocean w-full py-3 rounded-xl text-sm font-extrabold">Đăng nhập</button>
       </form>
     </div>
   </div>
@@ -890,7 +906,8 @@
       { key: 'showWinners', title: 'Công khai Danh sách Nhận thưởng', desc: 'Mở cho khách mời xem bảng vàng trúng thưởng sau khi kết thúc chương trình.' },
       { key: 'showPrizes', title: 'Công khai Cơ cấu Giải thưởng', desc: 'Hiển thị danh sách giải thưởng ngay trên trang đăng ký của khách mời.' },
       { key: 'showTimeline', title: 'Công khai Lịch trình 3 Đợt Quay', desc: 'Hiển thị các mốc giờ quay số (20:09 · 20:44 · 21:18) cho khách mời.' },
-      { key: 'showStats', title: 'Công khai Thống kê Đăng ký', desc: 'Hiển thị tổng số khách mời đã đăng ký trực tiếp trên trang chính.' }
+      { key: 'showStats', title: 'Công khai Thống kê Đăng ký', desc: 'Hiển thị tổng số khách mời đã đăng ký trực tiếp trên trang chính.' },
+      { key: 'showGuestWall', title: 'Công khai Trang Khách Mời Danh Dự (/Khachmoi/)', desc: 'Bật để hiển thị nút và trang Khách mời Danh dự (Avatar & Chức danh các năm); tắt để ẩn hoàn toàn với công chúng.' }
     ];
 
     function defaultYearData(yr) {
@@ -927,7 +944,8 @@
         showWinners: false,
         showPrizes: false,
         showTimeline: true,
-        showStats: false
+        showStats: false,
+        showGuestWall: true
       },
       years: {
         '2026': defaultYearData('2026'),
@@ -1049,7 +1067,7 @@
       target.passed = !target.passed;
       target.checkedAt = target.passed ? new Date().toLocaleTimeString('vi-VN', { hour: '2-digit', minute: '2-digit' }) : '';
       renderQaChecklist(currentQaList);
-      const api = (typeof getApiUrl === 'function' ? getApiUrl() : '') || (window.GEMS_YEP_CONFIG && window.GEMS_YEP_CONFIG.API_URL) || '';
+      const api = (typeof getApiUrl === 'function' ? getApiUrl() : '') || (window.GEMS_YEP_API_URL || (window.GEMS_YEP_CONFIG && window.GEMS_YEP_CONFIG.API_URL)) || '';
       if (api && api.startsWith('https://')) {
         try {
           const res = await fetch(api, {
@@ -1077,7 +1095,7 @@
       saveState();
       renderAll();
 
-      const api = (typeof getApiUrl === 'function' ? getApiUrl() : '') || (window.GEMS_YEP_CONFIG && window.GEMS_YEP_CONFIG.API_URL) || '';
+      const api = (typeof getApiUrl === 'function' ? getApiUrl() : '') || (window.GEMS_YEP_API_URL || (window.GEMS_YEP_CONFIG && window.GEMS_YEP_CONFIG.API_URL)) || '';
       if (api && api.startsWith('https://')) {
         try {
           const res = await fetch(api, {
@@ -1387,6 +1405,12 @@
       renderArchiveSection();
 
       // Public Stats
+      // Public Guest Wall toggle (BTC controls visibility)
+      const gwVisible = appState.publicSettings.showGuestWall !== false;
+      ['navLinkGuestWall', 'btnQuickGuestWall', 'archiveGuestWallWrap'].forEach(elId => {
+        const el = document.getElementById(elId);
+        if (el) el.classList.toggle('hidden', !gwVisible);
+      });
       const statsBar = document.getElementById('publicStatsBar');
       if (appState.publicSettings.showStats) {
         statsBar.classList.remove('hidden');
@@ -1927,7 +1951,7 @@
         const btnSub = e.target.querySelector('button[type="submit"]');
         const pin = (pinInput?.value || '').trim();
         if (!pin) return;
-        const api = (typeof getApiUrl === 'function' ? getApiUrl() : '') || (window.GEMS_YEP_CONFIG && window.GEMS_YEP_CONFIG.API_URL) || '';
+        const api = (typeof getApiUrl === 'function' ? getApiUrl() : '') || (window.GEMS_YEP_API_URL || (window.GEMS_YEP_CONFIG && window.GEMS_YEP_CONFIG.API_URL)) || '';
         if (!api || !api.startsWith('https://')) {
           showToast('Chưa gắn link /exec vào config.js để xác thực Google Sheet!', 'error');
           return;
@@ -2070,7 +2094,7 @@
       // Draw controls
       const _btnSyncAmb = document.getElementById('btnSyncMasterAmb');
       if (_btnSyncAmb) _btnSyncAmb.addEventListener('click', async () => {
-        const api = (typeof getApiUrl === 'function' ? getApiUrl() : '') || (window.GEMS_YEP_CONFIG && window.GEMS_YEP_CONFIG.API_URL) || '';
+        const api = (typeof getApiUrl === 'function' ? getApiUrl() : '') || (window.GEMS_YEP_API_URL || (window.GEMS_YEP_CONFIG && window.GEMS_YEP_CONFIG.API_URL)) || '';
         if (!api || !api.startsWith('https://')) { showToast('Chưa gắn link /exec vào config.js', 'error'); return; }
         _btnSyncAmb.disabled = true; _btnSyncAmb.textContent = 'Đang đồng bộ...';
         try {
@@ -2085,7 +2109,7 @@
       renderQaChecklist();
       const _btnSeedTest = document.getElementById('btnSeedTestGuests');
       if (_btnSeedTest) _btnSeedTest.addEventListener('click', async () => {
-        const api = (typeof getApiUrl === 'function' ? getApiUrl() : '') || (window.GEMS_YEP_CONFIG && window.GEMS_YEP_CONFIG.API_URL) || '';
+        const api = (typeof getApiUrl === 'function' ? getApiUrl() : '') || (window.GEMS_YEP_API_URL || (window.GEMS_YEP_CONFIG && window.GEMS_YEP_CONFIG.API_URL)) || '';
         if (api && api.startsWith('https://')) {
           _btnSeedTest.disabled = true; _btnSeedTest.textContent = 'Đang tạo...';
           try {
@@ -2171,13 +2195,10 @@
   </script>
 <script>
     window.addEventListener('DOMContentLoaded', () => {
-      if (window.GEMS_DEFAULT_ROUTE_MODE === 'admin' && appState.role !== 'admin') {
+      const savedPin = sessionStorage.getItem('gems_btc_pin') || '';
+      if (savedPin && appState.role === 'admin') {
         const m = document.getElementById('adminLoginModal');
-        if (m) {
-          m.classList.remove('hidden');
-          m.classList.add('flex');
-          m.style.backgroundColor = 'rgba(12, 74, 110, 0.92)';
-        }
+        if (m) { m.classList.add('hidden'); m.classList.remove('flex'); }
       }
     });
 </script>
