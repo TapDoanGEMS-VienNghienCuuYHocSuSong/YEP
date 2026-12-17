@@ -1784,7 +1784,16 @@
       const used = yr.winners.filter(w => w.prizeId === prize.id).length;
       if (used >= prize.qty) return showToast('Giải thưởng này đã chốt đủ số lượng!', 'error');
 
-      const pool = yr.participants.filter(p => p.status === 'eligible');
+      const wonCodes = new Set(yr.winners.map(w => String(w.code || '').trim()).filter(Boolean));
+      const wonPhones = new Set(yr.winners.map(w => String(w.phone || '').replace(/\D/g, '')).filter(Boolean));
+      const pool = yr.participants.filter(p => {
+        if (p.status !== 'eligible') return false;
+        const c = String(p.code || '').trim();
+        const ph = String(p.phone || '').replace(/\D/g, '');
+        if (c && wonCodes.has(c)) return false;
+        if (ph && wonPhones.has(ph)) return false;
+        return true;
+      });
       if (pool.length === 0) return showToast('Không còn khách mời đủ điều kiện để quay!', 'error');
 
       clearInterval(spinTimer);

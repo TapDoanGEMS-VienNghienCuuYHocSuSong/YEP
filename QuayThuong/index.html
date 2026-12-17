@@ -536,7 +536,7 @@
     }
 
     function getAdminPin() {
-      return sessionStorage.getItem('gems_stage_pin') || sessionStorage.getItem('gems_btc_pin') || '';
+      return (sessionStorage.getItem('gems_stage_pin') || localStorage.getItem('gems_btc_pin') || sessionStorage.getItem('gems_btc_pin') || '').trim();
     }
 
     function loadSharedData() {
@@ -604,14 +604,19 @@
 
     async function postStageAction(payload) {
       const api = getApiUrl();
-      if (!api || !api.startsWith('https://')) return;
+      if (!api || !api.startsWith('https://')) return { status: 'offline' };
       try {
-        await fetch(api, {
+        const res = await fetch(api, {
           method: 'POST',
+          redirect: 'follow',
           headers: { 'Content-Type': 'text/plain;charset=utf-8' },
           body: JSON.stringify({ ...payload, year: state.year, pin: getAdminPin() })
         });
-      } catch (e) {}
+        const text = await res.text();
+        try { return JSON.parse(text); } catch (e) { return { status: res.ok ? 'ok' : 'error', raw: text }; }
+      } catch (e) {
+        return { status: 'error', message: e.message };
+      }
     }
 
     function normalizePhone(ph) {
@@ -1093,13 +1098,26 @@
           time: new Date().toLocaleTimeString('vi-VN')
         };
         state.winners.unshift(lockedObj);
-        postStageAction({ action: 'lockWinner', winner: lockedObj });
+        postStageAction({
+          action: 'saveWinner',
+          prizeId: lockedObj.prizeId,
+          prizeName: lockedObj.prizeName,
+          batch: lockedObj.batch,
+          code: lockedObj.code,
+          name: lockedObj.name,
+          phone: lockedObj.phone,
+          ambLabel: lockedObj.ambLabel
+        }).then(resp => {
+          if (resp && resp.status === 'error') {
+            showToast('Cảnh báo lưu Sheet: ' + (resp.message || 'Kiểm tra lại mã PIN BTC'));
+          }
+        });
         candidate = null;
         closeWinnerPopup();
         saveSharedData();
         renderSelectorsAndList();
         document.getElementById('liveDrawTicker').textContent = `Đã chốt giải chính thức cho ${lockedObj.name}`;
-        showToast('Đã chốt giải chính thức và đồng bộ Google Sheet');
+        showToast('Đã chốt giải chính thức, loại khỏi lượt quay sau và đồng bộ Google Sheet');
       });
 
       document.getElementById('btnAbsentRespin').addEventListener('click', () => {
@@ -1113,7 +1131,11 @@
             x.status = 'absent';
           }
         });
-        postStageAction({ action: 'markAbsent', code: absentCode });
+        postStageAction({ action: 'markAbsent', code: absentCode }).then(resp => {
+          if (resp && resp.status === 'error') {
+            showToast('Cảnh báo lưu trạng thái vắng mặt trên Sheet: ' + (resp.message || 'Kiểm tra mã PIN BTC'));
+          }
+        });
         candidate = null;
         closeWinnerPopup();
         saveSharedData();
