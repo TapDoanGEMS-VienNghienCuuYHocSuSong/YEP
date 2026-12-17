@@ -465,6 +465,194 @@
     font-family: 'Be Vietnam Pro', 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif !important;
   }
 </style>
+<style id="gemsGoldHonorRollCss">
+  @property --gems-gold-angle {
+    syntax: '<angle>';
+    initial-value: 0deg;
+    inherits: false;
+  }
+  @keyframes gemsGoldBorderSpin {
+    0% { --gems-gold-angle: 0deg; }
+    100% { --gems-gold-angle: 360deg; }
+  }
+  @keyframes gemsGoldSheenSweep {
+    0% { transform: translateX(-140%) skewX(-22deg); opacity: 0; }
+    20% { opacity: 0.75; }
+    60% { opacity: 0.35; }
+    100% { transform: translateX(240%) skewX(-22deg); opacity: 0; }
+  }
+  @keyframes gemsGoldPulseGlow {
+    0%, 100% { box-shadow: 0 0 28px rgba(245, 197, 66, 0.25), 0 18px 50px rgba(0, 0, 0, 0.45); }
+    50% { box-shadow: 0 0 46px rgba(253, 224, 71, 0.42), 0 22px 60px rgba(0, 0, 0, 0.55); }
+  }
+
+  .gold-honor-frame {
+    position: relative;
+    border-radius: 26px;
+    padding: 3px;
+    background: conic-gradient(
+      from var(--gems-gold-angle),
+      #6B3F0A 0deg,
+      #D49B2A 55deg,
+      #FFF8CC 92deg,
+      #FFE066 112deg,
+      #9E6313 155deg,
+      #4A2506 205deg,
+      #EAB308 265deg,
+      #FFFBE0 295deg,
+      #F59E0B 325deg,
+      #6B3F0A 360deg
+    );
+    animation: gemsGoldBorderSpin 4.8s linear infinite, gemsGoldPulseGlow 3.6s ease-in-out infinite;
+    overflow: hidden;
+  }
+
+  .gold-honor-inner {
+    position: relative;
+    border-radius: 23px;
+    background:
+      radial-gradient(ellipse 85% 42% at 50% 0%, rgba(255, 226, 128, 0.22) 0%, rgba(217, 119, 6, 0.08) 45%, transparent 72%),
+      radial-gradient(ellipse 60% 35% at 15% 100%, rgba(245, 158, 11, 0.14) 0%, transparent 65%),
+      radial-gradient(ellipse 60% 35% at 85% 100%, rgba(251, 191, 36, 0.14) 0%, transparent 65%),
+      linear-gradient(160deg, #2B070A 0%, #4A0D12 42%, #33090D 75%, #1E0406 100%);
+    border: 1px solid rgba(253, 230, 138, 0.32);
+    overflow: hidden;
+    isolation: isolate;
+  }
+
+  .gold-honor-inner::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(110deg, transparent 35%, rgba(255, 245, 195, 0.11) 48%, rgba(255, 250, 220, 0.22) 50%, rgba(255, 245, 195, 0.11) 52%, transparent 65%);
+    width: 55%;
+    pointer-events: none;
+    z-index: 1;
+    animation: gemsGoldSheenSweep 6.2s ease-in-out infinite;
+  }
+
+  .gold-honor-canvas {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 2;
+  }
+
+  .gold-honor-content {
+    position: relative;
+    z-index: 3;
+  }
+
+  .gold-metallic-title {
+    background: linear-gradient(180deg, #FFFDF0 0%, #FDE68A 35%, #EAB308 70%, #FFF3B0 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    filter: drop-shadow(0 2px 10px rgba(250, 204, 21, 0.35));
+  }
+
+  .gold-badge-pill {
+    background: linear-gradient(135deg, rgba(254, 243, 199, 0.18), rgba(245, 158, 11, 0.24));
+    border: 1px solid rgba(253, 224, 71, 0.55);
+    color: #FEF08A;
+    box-shadow: 0 0 18px rgba(250, 204, 21, 0.22), inset 0 1px 0 rgba(255, 255, 255, 0.25);
+  }
+
+  .gold-table-shell {
+    background: rgba(20, 4, 6, 0.56);
+    border: 1px solid rgba(253, 224, 71, 0.35);
+    border-radius: 18px;
+    box-shadow: inset 0 1px 0 rgba(255, 248, 204, 0.18), 0 12px 30px rgba(0, 0, 0, 0.35);
+    backdrop-filter: blur(8px);
+  }
+
+  .gold-table-head {
+    background: linear-gradient(180deg, rgba(217, 119, 6, 0.32) 0%, rgba(120, 53, 15, 0.38) 100%);
+    border-bottom: 1.5px solid rgba(253, 224, 71, 0.42);
+  }
+
+  .gold-table-head th {
+    color: #FEF08A;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    font-size: 11.5px;
+    font-weight: 800;
+    white-space: nowrap;
+  }
+
+  .gold-winner-row {
+    transition: background-color 0.22s ease, transform 0.22s ease;
+    border-bottom: 1px solid rgba(253, 224, 71, 0.16);
+  }
+  .gold-winner-row:last-child {
+    border-bottom: none;
+  }
+  .gold-winner-row:hover {
+    background: linear-gradient(90deg, rgba(250, 204, 21, 0.12) 0%, rgba(254, 240, 138, 0.16) 50%, rgba(250, 204, 21, 0.08) 100%);
+  }
+
+  .gold-code-chip {
+    display: inline-block;
+    padding: 4px 10px;
+    border-radius: 999px;
+    background: linear-gradient(135deg, rgba(254, 240, 138, 0.2), rgba(217, 119, 6, 0.28));
+    border: 1px solid rgba(253, 224, 71, 0.58);
+    color: #FEF08A;
+    font-weight: 800;
+    letter-spacing: 0.06em;
+    box-shadow: 0 0 14px rgba(250, 204, 21, 0.18);
+  }
+
+  .btn-gold-gift {
+    position: relative;
+    overflow: hidden;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    padding: 7px 14px;
+    border-radius: 999px;
+    background: linear-gradient(135deg, #F59E0B 0%, #FDE047 50%, #D97706 100%);
+    color: #3B1206;
+    font-size: 12px;
+    font-weight: 800;
+    border: 1px solid #FFF8CC;
+    box-shadow: 0 4px 14px rgba(245, 158, 11, 0.35), inset 0 1px 0 rgba(255, 255, 255, 0.7);
+    cursor: pointer;
+    transition: transform 0.18s ease, box-shadow 0.18s ease, filter 0.18s ease;
+    white-space: nowrap;
+  }
+  .btn-gold-gift:hover {
+    transform: translateY(-1px) scale(1.03);
+    box-shadow: 0 6px 20px rgba(253, 224, 71, 0.55), inset 0 1px 0 rgba(255, 255, 255, 0.9);
+    filter: brightness(1.06);
+  }
+  .btn-gold-gift:active {
+    transform: translateY(0) scale(0.99);
+  }
+
+  .btn-fireworks-replay {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 6px 14px;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.08);
+    border: 1px solid rgba(253, 224, 71, 0.45);
+    color: #FDE68A;
+    font-size: 12px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.2s ease;
+  }
+  .btn-fireworks-replay:hover {
+    background: rgba(250, 204, 21, 0.22);
+    color: #FFFFFF;
+    box-shadow: 0 0 16px rgba(253, 224, 71, 0.35);
+  }
+</style>
 </head>
 <body class="bg-white min-h-screen antialiased overflow-x-hidden">
   <!-- Toast Container -->
@@ -898,30 +1086,55 @@
         </p>
       </div>
 
-      <div id="publicWinnersUnlocked" class="hidden card-3d p-5 sm:p-6 space-y-4">
-        <div class="flex flex-col items-center justify-center text-center gap-2 border-b border-sky-100 pb-4">
-          <div class="flex flex-col items-center text-center">
-            <h2 class="text-xl font-black text-[#0369A1] flex items-center justify-center gap-2 text-center">
-              <i data-lucide="award" class="w-6 h-6 text-[#0284C7]"></i> Bảng Vàng Nhận Thưởng Chính Thức Năm <span id="pubWinnersYear">2026</span>
-            </h2>
-            <p class="text-xs text-slate-500 mt-0.5">Danh sách đã được Ban Tổ Chức Tập Đoàn GEMS - Viện Nghiên Cứu Y Học Sự Sống xác nhận công khai.</p>
+      <div id="publicWinnersUnlocked" class="hidden gold-honor-frame">
+        <div class="gold-honor-inner p-5 sm:p-8 space-y-5">
+          <canvas id="winnersFireworksCanvas" class="gold-honor-canvas"></canvas>
+
+          <div class="gold-honor-content space-y-5">
+            <!-- Royal Header -->
+            <div class="flex flex-col items-center justify-center text-center gap-2.5 pb-4" style="border-bottom: 1px solid rgba(253, 224, 71, 0.26);">
+              <div class="inline-flex items-center gap-2 px-4 py-1 rounded-full gold-badge-pill text-[11px] sm:text-xs font-extrabold tracking-widest uppercase">
+                <i data-lucide="sparkles" class="w-3.5 h-3.5 text-[#FEF08A]"></i>
+                Vinh Danh Chính Thức · Tập Đoàn GEMS &amp; Viện Nghiên Cứu Y Học Sự Sống
+                <i data-lucide="sparkles" class="w-3.5 h-3.5 text-[#FEF08A]"></i>
+              </div>
+
+              <h2 class="gold-metallic-title text-2xl sm:text-3xl font-black tracking-tight flex items-center justify-center gap-2.5 text-center leading-tight">
+                <i data-lucide="trophy" class="w-7 h-7 text-[#FDE047] shrink-0" style="filter:drop-shadow(0 0 8px rgba(253,224,71,0.65));"></i>
+                <span>Bảng Vàng Nhận Thưởng Chính Thức Năm <span id="pubWinnersYear">2026</span></span>
+              </h2>
+
+              <p class="text-xs sm:text-sm text-amber-100/85 max-w-2xl leading-relaxed">
+                Chúc mừng các Quý khách mời may mắn đã được Ban Tổ Chức xác nhận trúng thưởng trực tiếp trong chương trình.
+              </p>
+
+              <div class="flex flex-wrap items-center justify-center gap-2.5 pt-1">
+                <span class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-emerald-500/20 border border-emerald-300/50 text-emerald-200 text-xs font-extrabold">
+                  <i data-lucide="badge-check" class="w-3.5 h-3.5"></i> Đã công khai chính thức
+                </span>
+                <button type="button" id="btnTriggerWinnersFireworks" class="btn-fireworks-replay">
+                  <i data-lucide="party-popper" class="w-3.5 h-3.5"></i> Bắn pháo hoa chúc mừng
+                </button>
+              </div>
+            </div>
+
+            <!-- Royal Metallic Gold Table (Rule: Main Name 1 row / Note 1 separate row) -->
+            <div class="gold-table-shell overflow-x-auto">
+              <table class="w-full text-left text-xs sm:text-sm border-collapse min-w-[760px]">
+                <thead class="gold-table-head">
+                  <tr>
+                    <th class="py-3.5 px-4">Giải thưởng</th>
+                    <th class="py-3.5 px-3 text-center">Ảnh quà tặng</th>
+                    <th class="py-3.5 px-4">Người nhận giải</th>
+                    <th class="py-3.5 px-3">Mã dự thưởng</th>
+                    <th class="py-3.5 px-4">Đại sứ / Nhóm</th>
+                    <th class="py-3.5 px-4">Đợt quay</th>
+                  </tr>
+                </thead>
+                <tbody id="publicWinnersTableBody"></tbody>
+              </table>
+            </div>
           </div>
-          <span class="px-3 py-1.5 rounded-xl bg-emerald-50 border border-emerald-200 text-emerald-700 text-xs font-extrabold">Đã công khai</span>
-        </div>
-        <div class="overflow-x-auto">
-          <table class="w-full text-left text-xs sm:text-sm border-collapse">
-            <thead class="bg-sky-50 text-[#0369A1] border-b border-sky-100">
-              <tr>
-                <th class="py-3 px-3 font-extrabold">Giải thưởng</th>
-                <th class="py-3 px-3 font-extrabold">Mã dự thưởng</th>
-                <th class="py-3 px-3 font-extrabold">Người nhận giải</th>
-                <th class="py-3 px-3 font-extrabold">SĐT (đã ẩn)</th>
-                <th class="py-3 px-3 font-extrabold">Đại sứ / Nhóm</th>
-                <th class="py-3 px-3 font-extrabold">Đợt quay</th>
-              </tr>
-            </thead>
-            <tbody id="publicWinnersTableBody" class="divide-y divide-sky-50"></tbody>
-          </table>
         </div>
       </div>
     </section>
@@ -1777,18 +1990,87 @@
       document.getElementById('publicWinnersUnlocked').classList.toggle('hidden', !unlocked);
       if (unlocked) {
         const tbody = document.getElementById('publicWinnersTableBody');
+        const splitMainAndNote = (text) => {
+          const raw = String(text || '').trim();
+          const m = raw.match(/^([^(]+?)\s*\(([^)]+)\)\s*$/);
+          if (m) return { main: m[1].trim(), note: m[2].trim() };
+          return { main: raw, note: '' };
+        };
+        const findPrizeMeta = (prizeName) => {
+          const target = String(prizeName || '').trim().toLowerCase();
+          const list = Array.isArray(yr.prizes) ? yr.prizes : [];
+          return list.find(p => String(p.name || '').trim().toLowerCase() === target)
+            || list.find(p => target && String(p.name || '').trim().toLowerCase().includes(target))
+            || list.find(p => target && target.includes(String(p.name || '').trim().toLowerCase()))
+            || null;
+        };
+        const escHtml = (s) => String(s || '').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+        window.__gemsWinnerPrizeMap = {};
         tbody.innerHTML = yr.winners.length === 0
-          ? `<tr><td colspan="6" class="py-6 text-center text-slate-400 font-medium">Chưa có kết quả trúng thưởng nào được chốt trong năm ${appState.activeYear}.</td></tr>`
-          : yr.winners.map(w => `
-            <tr class="hover:bg-sky-50/60">
-              <td class="py-3 px-3 font-extrabold text-[#0284C7]">${w.prizeName}</td>
-              <td class="py-3 px-3 font-mono font-bold text-[#0369A1]">${w.code}</td>
-              <td class="py-3 px-3 font-bold text-slate-800">${w.name}</td>
-              <td class="py-3 px-3 text-slate-600">${maskPhone(w.phone)}</td>
-              <td class="py-3 px-3 text-slate-600">${w.ambLabel}</td>
-              <td class="py-3 px-3 text-slate-500 font-semibold">${w.batch}</td>
-            </tr>
-          `).join('');
+          ? `<tr><td colspan="6" class="py-10 px-4 text-center text-amber-100/75 font-medium">Chưa có kết quả trúng thưởng nào được chốt trong năm ${appState.activeYear}.</td></tr>`
+          : yr.winners.map((w, idx) => {
+              const prizeParts = splitMainAndNote(w.prizeName);
+              const pMeta = findPrizeMeta(w.prizeName);
+              const priceNote = pMeta && Number(pMeta.unitPrice) > 0
+                ? 'Trị giá: ' + Number(pMeta.unitPrice).toLocaleString('vi-VN') + ' VNĐ'
+                : (prizeParts.note || 'Quà tặng chính thức GEMS');
+              const prizeSubNote = prizeParts.note && pMeta && Number(pMeta.unitPrice) > 0
+                ? `${prizeParts.note} · ${priceNote}`
+                : priceNote;
+
+              const ambParts = splitMainAndNote(w.ambLabel || 'Khách mời tự do');
+              const batchParts = splitMainAndNote(w.batch || '');
+
+              const imgPrimary = (pMeta && (pMeta.imageUrl || pMeta.fallbackUrl)) || '';
+              const imgFallback = (pMeta && (pMeta.fallbackUrl || pMeta.imageUrl)) || '';
+              const mapKey = 'wp_' + idx;
+              window.__gemsWinnerPrizeMap[mapKey] = {
+                src: imgPrimary,
+                fallback: imgFallback,
+                title: String(w.prizeName || 'Quà tặng sự kiện'),
+                sub: `${w.name || ''} · Mã ${w.code || ''} · ${priceNote}`
+              };
+
+              return `
+                <tr class="gold-winner-row">
+                  <td class="py-3.5 px-4 align-top">
+                    <div class="font-extrabold text-[#FDE047] text-sm leading-snug">${escHtml(prizeParts.main)}</div>
+                    <div class="text-[11.5px] text-amber-100/75 mt-1 leading-snug">${escHtml(prizeSubNote)}</div>
+                  </td>
+                  <td class="py-3.5 px-3 align-middle text-center">
+                    ${imgPrimary
+                      ? `<button type="button" onclick="window.gemsOpenWinnerGift('${mapKey}')" class="btn-gold-gift">
+                           <i data-lucide="image" class="w-3.5 h-3.5"></i> Xem ảnh quà
+                         </button>
+                         <div class="text-[10.5px] text-amber-200/65 mt-1">Nhấn để phóng to</div>`
+                      : `<span class="text-[11px] text-amber-200/50 italic">Đang cập nhật</span>`
+                    }
+                  </td>
+                  <td class="py-3.5 px-4 align-top">
+                    <div class="font-black text-white text-sm tracking-wide leading-snug">${escHtml(w.name)}</div>
+                    <div class="text-[11.5px] text-amber-200/80 mt-1 font-medium leading-snug">SĐT: ${escHtml(maskPhone(w.phone))}</div>
+                  </td>
+                  <td class="py-3.5 px-3 align-top">
+                    <div><span class="gold-code-chip font-mono text-xs">${escHtml(w.code)}</span></div>
+                    <div class="text-[11px] text-emerald-300/90 mt-1.5 font-semibold">Đã xác nhận Zoom</div>
+                  </td>
+                  <td class="py-3.5 px-4 align-top">
+                    <div class="font-bold text-amber-50 text-[13px] leading-snug">${escHtml(ambParts.main)}</div>
+                    <div class="text-[11.5px] text-amber-200/75 mt-1 leading-snug">${escHtml(ambParts.note || 'Hệ thống GEMS - LIMES')}</div>
+                  </td>
+                  <td class="py-3.5 px-4 align-top">
+                    <div class="font-extrabold text-[#FDE68A] text-[13px] leading-snug">${escHtml(batchParts.main)}</div>
+                    <div class="text-[11.5px] text-amber-100/75 mt-1 leading-snug">${escHtml(batchParts.note || 'Quay thưởng trực tiếp')}</div>
+                  </td>
+                </tr>
+              `;
+            }).join('');
+        if (window.lucide && typeof window.lucide.createIcons === 'function') {
+          try { window.lucide.createIcons(); } catch (e) {}
+        }
+        if (typeof window.gemsStartWinnersFireworks === 'function') {
+          window.gemsStartWinnersFireworks();
+        }
       }
     }
 
@@ -3690,5 +3972,215 @@ window.addEventListener('DOMContentLoaded', function() {
 })();
 </script>
 
+<script id="gemsGoldHonorRollJs">
+(function(){
+  window.gemsOpenWinnerGift = function(key) {
+    const item = window.__gemsWinnerPrizeMap && window.__gemsWinnerPrizeMap[key];
+    if (!item || !item.src) return;
+    if (typeof window.openPrizeLightbox === 'function') {
+      window.openPrizeLightbox(item.src, item.fallback || item.src, item.title, item.sub);
+    } else {
+      window.open(item.src, '_blank', 'noopener');
+    }
+  };
+
+  // Realistic celebratory fireworks + drifting golden stardust inside #winnersFireworksCanvas
+  let fwAnimId = null;
+  let fwParticles = [];
+  let fwRockets = [];
+  let fwSparkles = [];
+  let fwLastLaunch = 0;
+
+  const PALETTE = [
+    '#FFF8CC', '#FDE047', '#F59E0B', '#FBBF24',
+    '#64FFDA', '#34D399', '#FDA4AF', '#FFFFFF'
+  ];
+
+  function isPanelVisible() {
+    const el = document.getElementById('publicWinnersUnlocked');
+    if (!el || el.classList.contains('hidden')) return false;
+    const rect = el.getBoundingClientRect();
+    return rect.width > 0 && rect.height > 0;
+  }
+
+  function resizeCanvas(canvas) {
+    const parent = canvas.parentElement;
+    if (!parent) return;
+    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+    const w = parent.clientWidth || 800;
+    const h = parent.clientHeight || 420;
+    if (canvas.width !== Math.floor(w * dpr) || canvas.height !== Math.floor(h * dpr)) {
+      canvas.width = Math.floor(w * dpr);
+      canvas.height = Math.floor(h * dpr);
+      const ctx = canvas.getContext('2d');
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    }
+  }
+
+  function spawnBurst(x, y, count) {
+    const baseColor = PALETTE[Math.floor(Math.random() * PALETTE.length)];
+    const secondary = PALETTE[Math.floor(Math.random() * 4)];
+    for (let i = 0; i < count; i++) {
+      const angle = (Math.PI * 2 * i) / count + (Math.random() - 0.5) * 0.25;
+      const speed = 1.4 + Math.random() * 4.4;
+      fwParticles.push({
+        x, y,
+        vx: Math.cos(angle) * speed,
+        vy: Math.sin(angle) * speed,
+        alpha: 1,
+        decay: 0.012 + Math.random() * 0.015,
+        size: 1.5 + Math.random() * 2.4,
+        color: i % 3 === 0 ? secondary : baseColor,
+        trail: []
+      });
+    }
+  }
+
+  function launchRocket(w, h) {
+    fwRockets.push({
+      x: w * (0.12 + Math.random() * 0.76),
+      y: h + 10,
+      targetY: h * (0.12 + Math.random() * 0.34),
+      vy: -(5.6 + Math.random() * 2.8),
+      vx: (Math.random() - 0.5) * 1.4,
+      color: '#FDE68A'
+    });
+  }
+
+  function ensureAmbientSparkles(w, h) {
+    if (fwSparkles.length >= 28) return;
+    for (let i = fwSparkles.length; i < 28; i++) {
+      fwSparkles.push({
+        x: Math.random() * w,
+        y: Math.random() * h,
+        r: 0.8 + Math.random() * 1.8,
+        vy: -(0.15 + Math.random() * 0.35),
+        phase: Math.random() * Math.PI * 2
+      });
+    }
+  }
+
+  function tickFireworks(ts) {
+    const canvas = document.getElementById('winnersFireworksCanvas');
+    if (!canvas || !isPanelVisible()) {
+      fwAnimId = null;
+      return;
+    }
+    resizeCanvas(canvas);
+    const ctx = canvas.getContext('2d');
+    const w = canvas.parentElement.clientWidth || 800;
+    const h = canvas.parentElement.clientHeight || 420;
+    ensureAmbientSparkles(w, h);
+
+    ctx.clearRect(0, 0, w, h);
+
+    // Ambient floating golden light dust
+    for (const sp of fwSparkles) {
+      sp.y += sp.vy;
+      sp.phase += 0.04;
+      if (sp.y < -6) { sp.y = h + 6; sp.x = Math.random() * w; }
+      const a = 0.2 + 0.45 * (0.5 + 0.5 * Math.sin(sp.phase));
+      ctx.beginPath();
+      ctx.fillStyle = `rgba(254, 240, 138, ${a.toFixed(2)})`;
+      ctx.arc(sp.x, sp.y, sp.r, 0, Math.PI * 2);
+      ctx.fill();
+    }
+
+    // Periodic celebratory rockets
+    if (!fwLastLaunch || ts - fwLastLaunch > 1450) {
+      launchRocket(w, h);
+      fwLastLaunch = ts;
+    }
+
+    // Update rockets
+    for (let i = fwRockets.length - 1; i >= 0; i--) {
+      const rk = fwRockets[i];
+      rk.x += rk.vx;
+      rk.y += rk.vy;
+      ctx.beginPath();
+      ctx.fillStyle = '#FFF8CC';
+      ctx.shadowColor = '#FDE047';
+      ctx.shadowBlur = 10;
+      ctx.arc(rk.x, rk.y, 2.2, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.shadowBlur = 0;
+
+      if (rk.y <= rk.targetY) {
+        spawnBurst(rk.x, rk.y, 34);
+        fwRockets.splice(i, 1);
+      }
+    }
+
+    // Update starburst particles with gravity & realistic glow trails
+    for (let i = fwParticles.length - 1; i >= 0; i--) {
+      const p = fwParticles[i];
+      p.trail.push({ x: p.x, y: p.y });
+      if (p.trail.length > 5) p.trail.shift();
+      p.vx *= 0.985;
+      p.vy = p.vy * 0.985 + 0.048;
+      p.x += p.vx;
+      p.y += p.vy;
+      p.alpha -= p.decay;
+
+      if (p.alpha <= 0) {
+        fwParticles.splice(i, 1);
+        continue;
+      }
+
+      if (p.trail.length > 1) {
+        ctx.beginPath();
+        ctx.moveTo(p.trail[0].x, p.trail[0].y);
+        for (let t = 1; t < p.trail.length; t++) ctx.lineTo(p.trail[t].x, p.trail[t].y);
+        ctx.strokeStyle = p.color;
+        ctx.globalAlpha = Math.max(0, p.alpha * 0.45);
+        ctx.lineWidth = p.size * 0.7;
+        ctx.stroke();
+      }
+
+      ctx.beginPath();
+      ctx.globalAlpha = Math.max(0, p.alpha);
+      ctx.fillStyle = p.color;
+      ctx.shadowColor = p.color;
+      ctx.shadowBlur = 8;
+      ctx.arc(p.x, p.y, p.size, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.shadowBlur = 0;
+      ctx.globalAlpha = 1;
+    }
+
+    fwAnimId = requestAnimationFrame(tickFireworks);
+  }
+
+  window.gemsTriggerWinnersSalvo = function() {
+    const canvas = document.getElementById('winnersFireworksCanvas');
+    if (!canvas || !isPanelVisible()) return;
+    resizeCanvas(canvas);
+    const w = canvas.parentElement.clientWidth || 800;
+    const h = canvas.parentElement.clientHeight || 420;
+    spawnBurst(w * 0.22, h * 0.22, 42);
+    setTimeout(() => spawnBurst(w * 0.78, h * 0.20, 42), 220);
+    setTimeout(() => spawnBurst(w * 0.50, h * 0.16, 52), 450);
+    if (!fwAnimId) fwAnimId = requestAnimationFrame(tickFireworks);
+  };
+
+  window.gemsStartWinnersFireworks = function() {
+    setTimeout(() => {
+      if (!isPanelVisible()) return;
+      if (!fwAnimId) {
+        window.gemsTriggerWinnersSalvo();
+      }
+    }, 120);
+  };
+
+  document.addEventListener('DOMContentLoaded', () => {
+    const btn = document.getElementById('btnTriggerWinnersFireworks');
+    if (btn) btn.addEventListener('click', () => window.gemsTriggerWinnersSalvo());
+    // Also trigger fireworks whenever user switches to the 'winners' tab
+    document.querySelectorAll('[data-tab="winners"]').forEach(el => {
+      el.addEventListener('click', () => setTimeout(() => window.gemsStartWinnersFireworks(), 150));
+    });
+  });
+})();
+</script>
 </body>
 </html>
