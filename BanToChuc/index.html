@@ -460,8 +460,26 @@
   }
 </style>
 
+<style id="gemsVnFontEnforce">
+  html, body, button, input, select, textarea, optgroup, option {
+    font-family: 'Be Vietnam Pro', 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif !important;
+  }
+</style>
+<style id="gemsBtcStrictLockCss">
+  body.btc-locked > header,
+  body.btc-locked > main,
+  body.btc-locked > footer,
+  body.btc-locked #btcQuickLinksBar {
+    display: none !important;
+    visibility: hidden !important;
+  }
+  body.btc-locked {
+    overflow: hidden !important;
+    background: #0C4A6E !important;
+  }
+</style>
 </head>
-<body class="bg-white min-h-screen antialiased overflow-x-hidden">
+<body class="bg-white min-h-screen antialiased overflow-x-hidden btc-locked">
   <!-- Toast Container -->
   <div id="toastContainer" class="fixed top-4 right-4 z-[1200] flex flex-col gap-2 max-w-sm pointer-events-none"></div>
 
@@ -1202,7 +1220,13 @@
       </div>
       <form id="adminLoginForm" class="space-y-3.5">
         <input id="adminPinInput" type="password" required autofocus placeholder="Nhập mã PIN..." class="input-3d w-full px-4 py-3 text-sm font-bold tracking-wider text-center" />
+        <p id="adminPinErrorMsg" class="hidden text-xs font-bold text-rose-600 text-center bg-rose-50 border border-rose-200 rounded-lg py-2 px-3"></p>
         <button type="submit" class="btn-3d-ocean w-full py-3 rounded-xl text-sm font-extrabold">Đăng nhập</button>
+        <div class="pt-1 text-center">
+          <a href="../DangKy/" class="inline-flex items-center gap-1.5 text-xs font-bold text-slate-500 hover:text-[#0284C7] transition">
+            ← Quay lại Trang Đăng ký Khách mời
+          </a>
+        </div>
       </form>
     </div>
   </div>
@@ -2082,6 +2106,9 @@
         if (typeof data.totalRegistrations === 'number') {
           yr.totalRegistrations = data.totalRegistrations;
         }
+        if (typeof window.gemsIngestRegistryHashes === 'function') {
+          window.gemsIngestRegistryHashes(data);
+        }
         if (Array.isArray(data.prizes) && data.prizes.length > 0) {
           const bust = Date.now();
           yr.prizes = data.prizes.map(p => {
@@ -2261,12 +2288,27 @@
       if (logoutBtn) {
         logoutBtn.addEventListener('click', () => {
           appState.role = 'guest';
-          const realY = String(new Date().getFullYear());
-          appState.activeYear = realY;
-          const yrSel = document.getElementById('yearSelect');
-          if (yrSel && Array.from(yrSel.options).some(o => o.value === realY)) yrSel.value = realY;
-          switchTab('register');
-          showToast('Đã quay về giao diện Khách mời (năm thực tế ' + realY + ')');
+          appState.adminPin = '';
+          try {
+            localStorage.removeItem('gems_btc_logged_in');
+            localStorage.removeItem('gems_btc_pin');
+            sessionStorage.removeItem('gems_stage_pin');
+            sessionStorage.removeItem('gems_btc_pin');
+          } catch (e) {}
+          document.querySelectorAll('[data-admin-only="true"]').forEach(el => {
+            el.classList.add('hidden');
+            el.classList.remove('inline-flex', 'flex');
+          });
+          document.getElementById('btcQuickLinksBar')?.classList.add('hidden');
+          const pinInp = document.getElementById('adminPinInput');
+          if (pinInp) pinInp.value = '';
+          const m = document.getElementById('adminLoginModal');
+          if (m) {
+            m.classList.remove('hidden');
+            m.classList.add('flex');
+          }
+          showToast('Đã thoát phiên Ban Tổ Chức. Vui lòng nhập lại mã PIN để tiếp tục truy cập!');
+          setTimeout(() => { pinInp?.focus(); }, 100);
         });
       }
       // Role Auth Button
@@ -2285,6 +2327,10 @@
       });
 
       document.getElementById('btnCloseLoginModal')?.addEventListener('click', () => {
+        if (appState.role !== 'admin') {
+          window.location.href = '../DangKy/';
+          return;
+        }
         document.getElementById('adminLoginModal')?.classList.add('hidden');
         document.getElementById('adminLoginModal')?.classList.remove('flex');
       });
@@ -2312,6 +2358,7 @@
             appState.adminPin = pin;
             appState.role = 'admin';
             try { localStorage.setItem('gems_btc_pin', pin); localStorage.setItem('gems_btc_logged_in', '1'); } catch(err) {}
+            if (typeof window.gemsUnlockBtcPage === 'function') window.gemsUnlockBtcPage();
             const m = document.getElementById('adminLoginModal');
             if (m) { m.classList.add('hidden'); m.classList.remove('flex'); }
             const qbar = document.getElementById('btcQuickLinksBar'); if (qbar) qbar.classList.remove('hidden');
@@ -2611,7 +2658,7 @@
     window.addEventListener('DOMContentLoaded', () => {
       const savedPin = localStorage.getItem('gems_btc_pin') || '';
       const isLogged = localStorage.getItem('gems_btc_logged_in') === '1';
-      if (savedPin && isLogged) {
+      if (false && savedPin && isLogged) {
         appState.adminPin = savedPin;
         appState.role = 'admin';
         const m = document.getElementById('adminLoginModal');
@@ -3098,7 +3145,81 @@ window.addEventListener('DOMContentLoaded', function() {
   }
 
   // 2. Real-time inline red validation for Name, Phone, Email on BOTH main form & 3D popup form
-  const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
+  const EMAIL_RE = /^[a-zA-Z0-9._%+-]+@gmail\.com$/i;
+  window.GEMS_PHONE_HASHES = window.GEMS_PHONE_HASHES || new Set();
+  window.GEMS_EMAIL_HASHES = window.GEMS_EMAIL_HASHES || new Set();
+
+  async function gemsSha256(str) {
+    if (!str) return '';
+    try {
+      if (window.crypto && window.crypto.subtle) {
+        const buf = new TextEncoder().encode(String(str));
+        const hashBuf = await window.crypto.subtle.digest('SHA-256', buf);
+        return Array.from(new Uint8Array(hashBuf)).map(b => b.toString(16).padStart(2, '0')).join('');
+      }
+    } catch (e) {}
+    return '';
+  }
+
+  window.gemsNormalizePhoneKey = function(raw) {
+    let d = String(raw || '').trim().replace(/\D/g, '');
+    if (d.length === 11 && d.startsWith('84')) d = '0' + d.slice(2);
+    return d;
+  };
+
+  const LOCAL_HASH_KEY = 'gems_local_reg_hashes_v24';
+  (function loadLocalRegHashes() {
+    try {
+      const saved = JSON.parse(localStorage.getItem(LOCAL_HASH_KEY) || '{}');
+      if (Array.isArray(saved.p)) saved.p.forEach(h => h && window.GEMS_PHONE_HASHES.add(String(h).toLowerCase()));
+      if (Array.isArray(saved.e)) saved.e.forEach(h => h && window.GEMS_EMAIL_HASHES.add(String(h).toLowerCase()));
+    } catch (e) {}
+  })();
+
+  window.gemsRecordSubmittedHashes = async function(rawPhone, rawEmail) {
+    try {
+      const pKey = window.gemsNormalizePhoneKey(rawPhone);
+      const eKey = String(rawEmail || '').trim().toLowerCase();
+      const saved = JSON.parse(localStorage.getItem(LOCAL_HASH_KEY) || '{"p":[],"e":[]}');
+      if (!Array.isArray(saved.p)) saved.p = [];
+      if (!Array.isArray(saved.e)) saved.e = [];
+      if (pKey.length >= 7) {
+        const ph = await gemsSha256(pKey);
+        if (ph) {
+          window.GEMS_PHONE_HASHES.add(ph);
+          if (!saved.p.includes(ph)) saved.p.push(ph);
+        }
+      }
+      if (eKey && EMAIL_RE.test(eKey)) {
+        const eh = await gemsSha256(eKey);
+        if (eh) {
+          window.GEMS_EMAIL_HASHES.add(eh);
+          if (!saved.e.includes(eh)) saved.e.push(eh);
+        }
+      }
+      localStorage.setItem(LOCAL_HASH_KEY, JSON.stringify(saved));
+    } catch (e) {}
+  };
+
+  window.gemsIngestRegistryHashes = function(data) {
+    if (!data) return;
+    if (Array.isArray(data.registeredPhoneHashes)) {
+      data.registeredPhoneHashes.forEach(h => { if (h) window.GEMS_PHONE_HASHES.add(String(h).toLowerCase()); });
+    }
+    if (Array.isArray(data.registeredEmailHashes)) {
+      data.registeredEmailHashes.forEach(h => { if (h) window.GEMS_EMAIL_HASHES.add(String(h).toLowerCase()); });
+    }
+  };
+
+  // Preload pre-built GitHub CDN snapshot immediately for instant 0ms anti-spam & list checks
+  (async function preloadGithubSnapshot() {
+    try {
+      const r = await fetch('../data/public_snapshot.json?v=' + Date.now(), { cache: 'no-store' });
+      if (!r.ok) return;
+      const snap = await r.json();
+      window.gemsIngestRegistryHashes(snap);
+    } catch (e) {}
+  })();
   const VN_PHONE_RE = /^(0[35789]\d{8}|84[35789]\d{8})$/;
 
   function getOrCreateErrorEl(input) {
@@ -3166,7 +3287,7 @@ window.addEventListener('DOMContentLoaded', function() {
   function validatePhoneInput(input) {
     if (!input) return true;
     const raw = String(input.value || '').trim();
-    const digits = raw.replace(/\D/g, '');
+    const digits = window.gemsNormalizePhoneKey ? window.gemsNormalizePhoneKey(raw) : raw.replace(/\D/g, '');
     if (!raw) return setFieldError(input, 'Vui lòng nhập Số điện thoại / Zalo.');
     if (/[A-Za-zÀ-ỹà-ỹ]/.test(raw)) {
       return setFieldError(input, 'Số điện thoại không được chứa chữ cái.');
@@ -3175,10 +3296,16 @@ window.addEventListener('DOMContentLoaded', function() {
       if (digits.length < 7 || digits.length > 15) {
         return setFieldError(input, 'Số điện thoại quốc tế cần có từ 7 đến 15 chữ số (VD: +1 408 555 0199 hoặc +61 412 345 678).');
       }
+      if (input.dataset.dupPhoneError) {
+        return setFieldError(input, input.dataset.dupPhoneError);
+      }
       return setFieldError(input, '');
     }
     if (!VN_PHONE_RE.test(digits)) {
       return setFieldError(input, 'SĐT Việt Nam cần đúng 10 số đầu 03, 05, 07, 08, 09. Nếu bạn ở nước ngoài, hãy tick ô "Tôi đang ở nước ngoài".');
+    }
+    if (input.dataset.dupPhoneError) {
+      return setFieldError(input, input.dataset.dupPhoneError);
     }
     return setFieldError(input, '');
   }
@@ -3186,12 +3313,53 @@ window.addEventListener('DOMContentLoaded', function() {
   function validateEmailInput(input) {
     if (!input) return true;
     const v = String(input.value || '').trim();
-    if (!v) return setFieldError(input, ''); // Email optional; if entered must be valid
+    if (!v) return setFieldError(input, '');
     if (!EMAIL_RE.test(v)) {
-      return setFieldError(input, 'Định dạng email không hợp lệ (ví dụ: tenban@gmail.com).');
+      return setFieldError(input, 'Email chưa đúng định dạng @gmail.com (VD: tenban@gmail.com) – hệ thống chỉ gửi được thư xác nhận qua Gmail.');
+    }
+    if (input.dataset.dupEmailError) {
+      return setFieldError(input, input.dataset.dupEmailError);
     }
     return setFieldError(input, '');
   }
+
+  async function checkDuplicateInstant(input, type) {
+    if (!input) return true;
+    const raw = String(input.value || '').trim();
+    if (type === 'phone') {
+      input.dataset.dupPhoneError = '';
+      const digits = window.gemsNormalizePhoneKey ? window.gemsNormalizePhoneKey(raw) : raw.replace(/\D/g, '');
+      if (digits.length >= 7 && window.GEMS_PHONE_HASHES && window.GEMS_PHONE_HASHES.size > 0) {
+        const h = await gemsSha256(digits);
+        if (h && window.GEMS_PHONE_HASHES.has(h)) {
+          const msg = 'Số điện thoại này đã được đăng ký trước đó. Mỗi SĐT chỉ được đăng ký 1 lần để tránh spam!';
+          input.dataset.dupPhoneError = msg;
+          setFieldError(input, msg);
+          return false;
+        }
+      }
+    } else if (type === 'email') {
+      input.dataset.dupEmailError = '';
+      const lower = raw.toLowerCase();
+      if (lower && EMAIL_RE.test(lower) && window.GEMS_EMAIL_HASHES && window.GEMS_EMAIL_HASHES.size > 0) {
+        const h = await gemsSha256(lower);
+        if (h && window.GEMS_EMAIL_HASHES.has(h)) {
+          const msg = 'Địa chỉ Gmail này đã được đăng ký trước đó. Mỗi Gmail chỉ được đăng ký 1 lần để tránh spam!';
+          input.dataset.dupEmailError = msg;
+          setFieldError(input, msg);
+          return false;
+        }
+      }
+    }
+    return true;
+  }
+  window.gemsSetFieldErrorById = function(id, msg) {
+    const el = document.getElementById(id);
+    if (el) {
+      setFieldError(el, msg);
+      el.focus();
+    }
+  };
 
   function validateFormGroup(prefix) {
     const nameEl = document.getElementById(prefix === 'main' ? 'regName' : 'mRegName');
@@ -3206,6 +3374,15 @@ window.addEventListener('DOMContentLoaded', function() {
     return true;
   }
   window.gemsValidateRegForm = validateFormGroup;
+  window.gemsCheckDuplicateBeforeSubmit = async function(prefix) {
+    const phoneEl = document.getElementById(prefix === 'main' ? 'regPhone' : 'mRegPhone');
+    const emailEl = document.getElementById(prefix === 'main' ? 'regEmail' : 'mRegEmail');
+    const okP = await checkDuplicateInstant(phoneEl, 'phone');
+    if (!okP && phoneEl) { phoneEl.focus(); return false; }
+    const okE = await checkDuplicateInstant(emailEl, 'email');
+    if (!okE && emailEl) { emailEl.focus(); return false; }
+    return true;
+  };
 
   function bindValidationInputs() {
     [
@@ -3219,8 +3396,14 @@ window.addEventListener('DOMContentLoaded', function() {
       const el = document.getElementById(id);
       if (!el || el.dataset.valBound) return;
       el.dataset.valBound = '1';
-      el.addEventListener('blur', () => fn(el));
+      el.addEventListener('blur', async () => {
+        if (id === 'regPhone' || id === 'mRegPhone') { el.dataset.dupPhoneError = ''; await checkDuplicateInstant(el, 'phone'); }
+        if (id === 'regEmail' || id === 'mRegEmail') { el.dataset.dupEmailError = ''; await checkDuplicateInstant(el, 'email'); }
+        fn(el);
+      });
       el.addEventListener('input', () => {
+        el.dataset.dupPhoneError = '';
+        el.dataset.dupEmailError = '';
         if (el.classList.contains('gems-input-invalid') || String(el.value || '').trim().length >= 3) {
           fn(el);
         }
@@ -3478,31 +3661,163 @@ window.addEventListener('DOMContentLoaded', function() {
 
 <script id="gemsLogoHomeNav">
 (function(){
-  function bindLogoHome(){
-    const isDangKy = /\/DangKy\/?(index\.html)?$/i.test(window.location.pathname) || !!document.getElementById('panel-register');
-    const header = document.querySelector('header');
-    if (!header) return;
-    header.querySelectorAll('.logo-badge-3d, img[alt*="Logo"], img[alt*="GEMS"], img[alt*="LIMES"]').forEach(el => {
-      const target = el.closest('.logo-badge-3d') || el;
-      if (target.dataset.logoHomeBound) return;
-      target.dataset.logoHomeBound = '1';
+  function getDangKyTargetUrl() {
+    const p = window.location.pathname || '';
+    if (/\/YEP\//i.test(p) || window.location.protocol === 'http:' || window.location.protocol === 'https:') {
+      if (/\/DangKy\/?(index\.html)?$/i.test(p)) return './';
+      if (/\/(BanToChuc|Khachmoi|DaiSu|QuayThuong|BanDoDaiSu|DieuPhoiVideo)\//i.test(p)) return '../DangKy/';
+      return './DangKy/';
+    }
+    return null;
+  }
+
+  function isBrandLogoElement(el) {
+    if (!el) return false;
+    if (el.closest && el.closest('#prizeLightbox, #invitationModal, #embeddedInvitationCard')) return false;
+    const id = (el.id || '').toLowerCase();
+    if (id.includes('invitation') || id.includes('prize')) return false;
+    if (el.classList && el.classList.contains('logo-badge-3d')) return true;
+    if (el.tagName === 'IMG') {
+      const alt = (el.getAttribute('alt') || '').toLowerCase();
+      const src = (el.getAttribute('src') || '').toLowerCase();
+      if (src.includes('thu_moi') || alt.includes('thư mời') || alt.includes('giải thưởng')) return false;
+      if (alt.includes('logo') || alt.includes('gems') || alt.includes('limes') || src.includes('gems_logo') || src.includes('limes_logo')) {
+        return true;
+      }
+    }
+    return false;
+  }
+
+  function bindAllLogos(root) {
+    const scope = root || document;
+    const candidates = scope.querySelectorAll('.logo-badge-3d, img[alt*="Logo"], img[alt*="logo"], img[alt*="GEMS"], img[alt*="LIMES"], img[src*="gems_logo"], img[src*="limes_logo"]');
+    candidates.forEach(el => {
+      if (!isBrandLogoElement(el)) return;
+      const target = (el.closest && el.closest('.logo-badge-3d')) || el;
+      if (target.dataset.logoHomeBound === 'v24') return;
+      target.dataset.logoHomeBound = 'v24';
       target.style.cursor = 'pointer';
-      target.setAttribute('title', 'Về Trang Đăng ký tham dự');
+      if (!target.getAttribute('title')) {
+        target.setAttribute('title', 'Về Trang Đăng ký sự kiện GEMS - LIMES');
+      }
       target.addEventListener('click', (e) => {
         e.preventDefault();
-        if (isDangKy && typeof window.switchTab === 'function') {
+        e.stopPropagation();
+        const url = getDangKyTargetUrl();
+        const isOnDangKy = /\/DangKy\/?(index\.html)?$/i.test(window.location.pathname || '');
+        if (isOnDangKy && typeof window.switchTab === 'function' && document.getElementById('panel-register')) {
           window.switchTab('register');
           window.scrollTo({ top: 0, behavior: 'smooth' });
-        } else {
-          window.location.href = '../DangKy/';
+        } else if (url) {
+          window.location.href = url;
+        } else if (typeof window.switchTab === 'function' && document.getElementById('panel-register')) {
+          window.switchTab('register');
+          window.scrollTo({ top: 0, behavior: 'smooth' });
         }
       });
     });
   }
-  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', bindLogoHome);
-  else bindLogoHome();
+
+  function initLogoNav() {
+    bindAllLogos(document);
+    try {
+      const mo = new MutationObserver(() => bindAllLogos(document));
+      mo.observe(document.body, { childList: true, subtree: true });
+    } catch (e) {}
+  }
+
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', initLogoNav);
+  else initLogoNav();
 })();
 </script>
 
+<script id="gemsBtcStrictGateJs">
+(function(){
+  function lockBtcPage() {
+    document.body.classList.add('btc-locked');
+    document.querySelectorAll('[data-admin-only="true"]').forEach(el => {
+      el.classList.add('hidden');
+      el.classList.remove('inline-flex', 'flex');
+    });
+    const qbar = document.getElementById('btcQuickLinksBar');
+    if (qbar) qbar.classList.add('hidden');
+    const m = document.getElementById('adminLoginModal');
+    if (m) {
+      m.classList.remove('hidden');
+      m.classList.add('flex');
+    }
+    const pinInp = document.getElementById('adminPinInput');
+    if (pinInp) { pinInp.value = ''; setTimeout(() => pinInp.focus(), 60); }
+  }
+
+  function unlockBtcPage() {
+    document.body.classList.remove('btc-locked');
+    const m = document.getElementById('adminLoginModal');
+    if (m) {
+      m.classList.add('hidden');
+      m.classList.remove('flex');
+    }
+    const qbar = document.getElementById('btcQuickLinksBar');
+    if (qbar) qbar.classList.remove('hidden');
+  }
+
+  window.gemsLockBtcPage = lockBtcPage;
+  window.gemsUnlockBtcPage = unlockBtcPage;
+
+  // Prevent closing modal via Escape or backdrop click without valid PIN
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && document.body.classList.contains('btc-locked')) {
+      e.preventDefault();
+      e.stopPropagation();
+    }
+  }, true);
+
+  window.addEventListener('DOMContentLoaded', async () => {
+    // Watch logout button to guarantee immediate re-lock
+    const logoutBtn = document.getElementById('btnAdminLogout');
+    if (logoutBtn) {
+      logoutBtn.addEventListener('click', () => {
+        lockBtcPage();
+      });
+    }
+
+    // Never trust localStorage blindly: keep page locked until server verifies saved PIN
+    const savedPin = (localStorage.getItem('gems_btc_pin') || '').trim();
+    const isLogged = localStorage.getItem('gems_btc_logged_in') === '1';
+    if (!savedPin || !isLogged) {
+      lockBtcPage();
+      return;
+    }
+    lockBtcPage();
+    try {
+      const api = (typeof getApiUrl === 'function' ? getApiUrl() : '') ||
+        (window.GEMS_YEP_API_URL || (window.GEMS_YEP_CONFIG && window.GEMS_YEP_CONFIG.API_URL)) || '';
+      if (api && api.startsWith('https://')) {
+        const res = await fetch(api, {
+          method: 'POST',
+          redirect: 'follow',
+          headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+          body: JSON.stringify({ action: 'verifyPin', pin: savedPin })
+        });
+        const d = await res.json();
+        if (d && d.valid) {
+          if (typeof appState !== 'undefined') {
+            appState.adminPin = savedPin;
+            appState.role = 'admin';
+          }
+          unlockBtcPage();
+          return;
+        }
+      }
+    } catch (e) {}
+    // Invalid or expired saved PIN -> clear and keep locked
+    try {
+      localStorage.removeItem('gems_btc_pin');
+      localStorage.removeItem('gems_btc_logged_in');
+    } catch (e) {}
+    lockBtcPage();
+  });
+})();
+</script>
 </body>
 </html>

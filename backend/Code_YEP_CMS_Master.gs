@@ -479,6 +479,8 @@ function doGet(e) {
       ambassadors: ambassadors,
       prizes: (isAdmin || eventCfg.publicSettings.showPrizes) ? prizes : [],
       totalRegistrations: allGuests.filter(function(g){ return String(g.name || '').indexOf('[TEST]') === -1; }).length,
+      registeredPhoneHashes: buildGuestFieldHashes_(allGuests, 'phone'),
+      registeredEmailHashes: buildGuestFieldHashes_(allGuests, 'email'),
       participants: isAdmin ? allGuests : [],
       winners: safeWinners,
       archives: archives,
@@ -556,16 +558,38 @@ function doPost(e) {
       const rows = sGuests.getDataRange().getValues();
       const rawPhone = String(body.phone || '').trim();
       const normPhone = rawPhone.replace(/[^0-9]/g, '');
+      const rawEmail = String(body.email || '').trim();
+      const normEmail = rawEmail.toLowerCase();
+      if (rawEmail && !/^[a-zA-Z0-9._%+-]+@gmail\.com$/i.test(rawEmail)) {
+        return jsonResponse_({
+          status: 'error',
+          field: 'email',
+          message: 'Email chưa đúng định dạng @gmail.com (VD: tenban@gmail.com) – không thể gửi thư xác nhận qua Gmail!'
+        });
+      }
+      const existingCount = rows.slice(1).filter(x => String(x[1] || '').trim() === year && String(x[3] || '').indexOf('[TEST]') === -1).length;
       for (let r = 1; r < rows.length; r++) {
         const rYear = String(rows[r][1] || '').trim();
+        if (rYear !== year) continue;
         const rPhoneNorm = String(rows[r][4] || '').trim().replace(/[^0-9]/g, '');
-        if (rYear === year && normPhone && rPhoneNorm === normPhone) {
-          const existingCount = rows.slice(1).filter(x => String(x[1] || '').trim() === year && String(x[3] || '').indexOf('[TEST]') === -1).length;
+        const rEmailNorm = String(rows[r][5] || '').trim().toLowerCase();
+        const rCode = String(rows[r][2] || '').trim();
+        if (normPhone && rPhoneNorm && rPhoneNorm === normPhone) {
           return jsonResponse_({
             status: 'duplicate',
-            code: String(rows[r][2] || '').trim(),
+            field: 'phone',
+            code: rCode,
             totalRegistrations: existingCount,
-            message: 'Số điện thoại này đã đăng ký năm ' + year
+            message: 'Số điện thoại này đã đăng ký nhận mã ' + rCode + '. Mỗi SĐT chỉ được đăng ký 1 lần!'
+          });
+        }
+        if (normEmail && rEmailNorm && rEmailNorm === normEmail) {
+          return jsonResponse_({
+            status: 'duplicate',
+            field: 'email',
+            code: rCode,
+            totalRegistrations: existingCount,
+            message: 'Địa chỉ Gmail này đã đăng ký nhận mã ' + rCode + '. Mỗi Gmail chỉ được đăng ký 1 lần!'
           });
         }
       }
@@ -1812,6 +1836,7 @@ function buildPublicSnapshot_(ss, year) {
   const ambassadors = readAmbassadorsFull_(ss, false);
   const ambSchema = readAmbassadorSchema_(ss);
   const archives = readValidArchives_(ss, yrStr);
+  const allGuestsSnap = readGuests_(ss, yrStr);
   const allWinners = readWinners_(ss, yrStr);
   const publicWinners = (eventCfg && eventCfg.publicSettings && eventCfg.publicSettings.showWinners)
     ? allWinners.map(w => ({ ...w, phone: maskPhone_(w.phone) }))
@@ -1819,6 +1844,10 @@ function buildPublicSnapshot_(ss, year) {
 
   return {
     status: 'ok',
+    totalRegistrations: allGuestsSnap.filter(function(g){ return String(g.name || '').indexOf('[TEST]') === -1; }).length,
+    registeredPhoneHashes: buildGuestFieldHashes_(allGuestsSnap, 'phone'),
+    registeredEmailHashes: buildGuestFieldHashes_(allGuestsSnap, 'email'),
+    vipGuests: readVipGuests_(ss),
     snapshotVersion: 'v13',
     generatedAt: Utilities.formatDate(new Date(), 'Asia/Ho_Chi_Minh', 'yyyy-MM-dd HH:mm:ss'),
     year: yrStr,
@@ -1874,7 +1903,7 @@ function readVipGuests_(ss) {
  */
 function sendGuestConfirmationEmail_(ss, year, info) {
   const toEmail = String((info && info.email) || '').trim();
-  if (!toEmail || !/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(toEmail)) return false;
+  if (!toEmail || !/^[a-zA-Z0-9._%+-]+@gmail\.com$/i.test(toEmail)) return false;
 
   const cfg = readEventConfig_(ss, year) || {};
   const eventTitle = cfg.eventTitle || 'KẾT TINH HÀNH TRÌNH – VƯƠN TẦM SỨ MỆNH';
@@ -1946,4 +1975,27 @@ function sendGuestConfirmationEmail_(ss, year, info) {
     htmlBody: htmlBody
   });
   return true;
+}
+
+
+function sha256Hex_(str) {
+  const bytes = Utilities.computeDigest(Utilities.DigestAlgorithm.SHA_256, String(str || ''), Utilities.Charset.UTF_8);
+  return bytes.map(function(b) {
+    const v = (b < 0 ? b + 256 : b).toString(16);
+    return v.length === 1 ? '0' + v : v;
+  }).join('');
+}
+
+function buildGuestFieldHashes_(guests, field) {
+  const seen = {};
+  const out = [];
+  (guests || []).forEach(function(g) {
+    let val = '';
+    if (field === 'phone') val = String(g.phone || '').replace(/[^0-9]/g, '');
+    else if (field === 'email') val = String(g.email || '').trim().toLowerCase();
+    if (!val) return;
+    const h = sha256Hex_(val);
+    if (!seen[h]) { seen[h] = true; out.push(h); }
+  });
+  return out;
 }

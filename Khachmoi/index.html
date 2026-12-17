@@ -276,6 +276,11 @@
   }
 </style>
 
+<style id="gemsVnFontEnforce">
+  html, body, button, input, select, textarea, optgroup, option {
+    font-family: 'Be Vietnam Pro', 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif !important;
+  }
+</style>
 </head>
 <body class="flex flex-col">
   <!-- Header đối xứng 2 logo GEMS & LIMES trên nền xanh đêm trong suốt -->
@@ -706,29 +711,73 @@ document.addEventListener('DOMContentLoaded', () => {
 
 <script id="gemsLogoHomeNav">
 (function(){
-  function bindLogoHome(){
-    const isDangKy = /\/DangKy\/?(index\.html)?$/i.test(window.location.pathname) || !!document.getElementById('panel-register');
-    const header = document.querySelector('header');
-    if (!header) return;
-    header.querySelectorAll('.logo-badge-3d, img[alt*="Logo"], img[alt*="GEMS"], img[alt*="LIMES"]').forEach(el => {
-      const target = el.closest('.logo-badge-3d') || el;
-      if (target.dataset.logoHomeBound) return;
-      target.dataset.logoHomeBound = '1';
+  function getDangKyTargetUrl() {
+    const p = window.location.pathname || '';
+    if (/\/YEP\//i.test(p) || window.location.protocol === 'http:' || window.location.protocol === 'https:') {
+      if (/\/DangKy\/?(index\.html)?$/i.test(p)) return './';
+      if (/\/(BanToChuc|Khachmoi|DaiSu|QuayThuong|BanDoDaiSu|DieuPhoiVideo)\//i.test(p)) return '../DangKy/';
+      return './DangKy/';
+    }
+    return null;
+  }
+
+  function isBrandLogoElement(el) {
+    if (!el) return false;
+    if (el.closest && el.closest('#prizeLightbox, #invitationModal, #embeddedInvitationCard')) return false;
+    const id = (el.id || '').toLowerCase();
+    if (id.includes('invitation') || id.includes('prize')) return false;
+    if (el.classList && el.classList.contains('logo-badge-3d')) return true;
+    if (el.tagName === 'IMG') {
+      const alt = (el.getAttribute('alt') || '').toLowerCase();
+      const src = (el.getAttribute('src') || '').toLowerCase();
+      if (src.includes('thu_moi') || alt.includes('thư mời') || alt.includes('giải thưởng')) return false;
+      if (alt.includes('logo') || alt.includes('gems') || alt.includes('limes') || src.includes('gems_logo') || src.includes('limes_logo')) {
+        return true;
+      }
+    }
+    return false;
+  }
+
+  function bindAllLogos(root) {
+    const scope = root || document;
+    const candidates = scope.querySelectorAll('.logo-badge-3d, img[alt*="Logo"], img[alt*="logo"], img[alt*="GEMS"], img[alt*="LIMES"], img[src*="gems_logo"], img[src*="limes_logo"]');
+    candidates.forEach(el => {
+      if (!isBrandLogoElement(el)) return;
+      const target = (el.closest && el.closest('.logo-badge-3d')) || el;
+      if (target.dataset.logoHomeBound === 'v24') return;
+      target.dataset.logoHomeBound = 'v24';
       target.style.cursor = 'pointer';
-      target.setAttribute('title', 'Về Trang Đăng ký tham dự');
+      if (!target.getAttribute('title')) {
+        target.setAttribute('title', 'Về Trang Đăng ký sự kiện GEMS - LIMES');
+      }
       target.addEventListener('click', (e) => {
         e.preventDefault();
-        if (isDangKy && typeof window.switchTab === 'function') {
+        e.stopPropagation();
+        const url = getDangKyTargetUrl();
+        const isOnDangKy = /\/DangKy\/?(index\.html)?$/i.test(window.location.pathname || '');
+        if (isOnDangKy && typeof window.switchTab === 'function' && document.getElementById('panel-register')) {
           window.switchTab('register');
           window.scrollTo({ top: 0, behavior: 'smooth' });
-        } else {
-          window.location.href = '../DangKy/';
+        } else if (url) {
+          window.location.href = url;
+        } else if (typeof window.switchTab === 'function' && document.getElementById('panel-register')) {
+          window.switchTab('register');
+          window.scrollTo({ top: 0, behavior: 'smooth' });
         }
       });
     });
   }
-  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', bindLogoHome);
-  else bindLogoHome();
+
+  function initLogoNav() {
+    bindAllLogos(document);
+    try {
+      const mo = new MutationObserver(() => bindAllLogos(document));
+      mo.observe(document.body, { childList: true, subtree: true });
+    } catch (e) {}
+  }
+
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', initLogoNav);
+  else initLogoNav();
 })();
 </script>
 
