@@ -547,7 +547,9 @@
           const yrObj = saved.years && saved.years[state.year];
           if (yrObj) {
             if (Array.isArray(yrObj.prizes) && yrObj.prizes.length) state.prizes = yrObj.prizes;
-            if (Array.isArray(yrObj.participants) && yrObj.participants.length) state.participants = yrObj.participants;
+            if (Array.isArray(yrObj.participants) && yrObj.participants.length) {
+              state.participants = yrObj.participants.map(p => ({ ...p, status: normalizeStatus(p.status) }));
+            }
             if (Array.isArray(yrObj.winners)) state.winners = yrObj.winners;
           }
         }
@@ -588,7 +590,9 @@
         const data = await res.json();
         if (data.status !== 'ok') throw new Error(data.message || 'Lỗi tải dữ liệu');
         if (Array.isArray(data.prizes) && data.prizes.length) state.prizes = data.prizes;
-        if (Array.isArray(data.participants) && data.participants.length) state.participants = data.participants;
+        if (Array.isArray(data.participants) && data.participants.length) {
+          state.participants = data.participants.map(p => ({ ...p, status: normalizeStatus(p.status) }));
+        }
         if (Array.isArray(data.winners)) state.winners = data.winners;
         saveSharedData();
         renderSelectorsAndList();
@@ -623,13 +627,20 @@
       return String(ph || '').replace(/\D/g, '');
     }
 
+    function normalizeStatus(st) {
+      const s = String(st || '').trim().toLowerCase();
+      if (s === 'won' || s.includes('trúng') || s.includes('chốt')) return 'won';
+      if (s === 'absent' || s.includes('vắng') || s.includes('loại')) return 'absent';
+      return 'eligible';
+    }
+
     function getEligiblePool() {
       const wonCodes = new Set(state.winners.map(w => String(w.code || '').trim()).filter(Boolean));
       const wonPhones = new Set(state.winners.map(w => normalizePhone(w.phone)).filter(Boolean));
-      const absentPhones = new Set(state.participants.filter(p => p.status === 'absent').map(p => normalizePhone(p.phone)).filter(Boolean));
+      const absentPhones = new Set(state.participants.filter(p => normalizeStatus(p.status) === 'absent').map(p => normalizePhone(p.phone)).filter(Boolean));
       const seenPhones = new Set();
       return state.participants.filter(p => {
-        if (p.status !== 'eligible') return false;
+        if (normalizeStatus(p.status) !== 'eligible') return false;
         const code = String(p.code || '').trim();
         const phoneKey = normalizePhone(p.phone);
         if (code && wonCodes.has(code)) return false;
@@ -769,7 +780,7 @@
       const totalReg = state.participants.length;
       const eligible = getEligiblePool().length;
       const locked = state.winners.length;
-      const excluded = state.participants.filter(p => p.status === 'absent').length;
+      const excluded = state.participants.filter(p => normalizeStatus(p.status) === 'absent').length;
 
       document.getElementById('statTotalReg').textContent = totalReg;
       document.getElementById('statEligible').textContent = eligible;
@@ -1030,29 +1041,35 @@
     window.addEventListener('DOMContentLoaded', () => {
 
     document.getElementById('btnResetDrawTest')?.addEventListener('click', async () => {
-      const pin = prompt('Nhập mã PIN Ban Tổ Chức để Reset toàn bộ kết quả chốt giải chạy thử về 0:');
+      const savedPin = getAdminPin();
+      const pin = savedPin || prompt('Nhập mã PIN Ban Tổ Chức để làm mới toàn bộ sân khấu (đưa Đã chốt & Vắng mặt về 0):');
       if (!pin) return;
-      if (!confirm('Xác nhận xóa toàn bộ danh sách trúng thưởng chạy thử của năm ' + ACTIVE_YEAR + ' và mở lại trạng thái Chờ quay?')) return;
-      const api = (window.GEMS_YEP_API_URL || (window.GEMS_YEP_CONFIG && window.GEMS_YEP_CONFIG.API_URL)) || '';
+      if (!confirm('Xác nhận làm mới Sân khấu năm ' + state.year + ' về ban đầu? Toàn bộ danh sách Đã chốt nhận giải và Vắng mặt đã loại sẽ về 0.')) return;
+      const api = getApiUrl();
       if (api && api.startsWith('https://')) {
         try {
           const res = await fetch(api, {
             method: 'POST',
+            redirect: 'follow',
             headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-            body: JSON.stringify({ action: 'resetWinners', year: ACTIVE_YEAR, pin: pin.trim(), deleteTestGuests: false })
+            body: JSON.stringify({ action: 'resetWinners', year: state.year, pin: pin.trim(), deleteTestGuests: false })
           });
           const d = await res.json();
           if (d.status !== 'ok') { alert(d.message || 'Sai mã PIN hoặc lỗi kết nối!'); return; }
-          alert(d.message || 'Đã reset sạch kết quả chốt giải!');
-          location.reload();
+          state.winners = [];
+          state.participants.forEach(p => { p.status = 'eligible'; });
+          saveSharedData();
+          renderSelectorsAndList();
+          showToast('Đã làm mới Sân khấu về ban đầu (Vắng mặt & Đã chốt về 0)');
         } catch (e) {
-          alert('Lỗi reset: ' + e.message);
+          alert('Lỗi làm mới Sân khấu: ' + e.message);
         }
       } else {
-        winners = [];
-        absentIds = new Set();
-        if (typeof renderAll === 'function') renderAll();
-        alert('Đã reset sạch kết quả chốt giải cục bộ!');
+        state.winners = [];
+        state.participants.forEach(p => { p.status = 'eligible'; });
+        saveSharedData();
+        renderSelectorsAndList();
+        showToast('Đã làm mới Sân khấu về ban đầu cục bộ');
       }
     });
 

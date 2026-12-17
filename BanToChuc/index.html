@@ -1236,40 +1236,56 @@
       }
     }
 
-    async function executeResetWinners(deleteTestGuests) {
-      const msg = deleteTestGuests
-        ? 'XÁC NHẬN RESET SẠCH: Xóa toàn bộ danh sách Kết quả Chốt giải năm ' + appState.activeYear + ', khôi phục khách thật về Chờ quay và XÓA các khách mời mẫu [TEST]?'
-        : 'XÁC NHẬN RESET: Xóa toàn bộ danh sách Kết quả Chốt giải năm ' + appState.activeYear + ' và mở lại trạng thái Chờ quay cho tất cả khách mời?';
-      if (!confirm(msg)) return;
+    function normalizeGuestStatus(st) {
+      const s = String(st || '').trim().toLowerCase();
+      if (s === 'won' || s.includes('trúng') || s.includes('chốt')) return 'won';
+      if (s === 'absent' || s.includes('vắng') || s.includes('loại')) return 'absent';
+      return 'eligible';
+    }
+
+    async function executeResetWinners(deleteTestGuests, skipConfirm) {
+      if (!skipConfirm) {
+        const msg = deleteTestGuests
+          ? 'XÁC NHẬN RESET SẠCH: Xóa toàn bộ danh sách Kết quả Chốt giải năm ' + appState.activeYear + ', đưa Vắng mặt đã loại về 0 và XÓA các khách mời mẫu [TEST]?'
+          : 'XÁC NHẬN LÀM MỚI SÂN KHẤU: Đưa toàn bộ Đã chốt nhận giải và Vắng mặt đã loại của năm ' + appState.activeYear + ' về 0, khôi phục tất cả khách mời về Đủ điều kiện quay?';
+        if (!confirm(msg)) return false;
+      }
       const yr = getYr();
       yr.winners = [];
-      yr.guests.forEach(g => { g.status = 'Chờ quay'; });
+      (yr.participants || []).forEach(g => { g.status = 'eligible'; });
       if (deleteTestGuests) {
-        yr.guests = yr.guests.filter(g => !String(g.name || '').toUpperCase().includes('[TEST]'));
+        yr.participants = (yr.participants || []).filter(g => !String(g.name || '').toUpperCase().includes('[TEST]'));
       }
       saveState();
       renderAll();
 
       const api = (typeof getApiUrl === 'function' ? getApiUrl() : '') || (window.GEMS_YEP_API_URL || (window.GEMS_YEP_CONFIG && window.GEMS_YEP_CONFIG.API_URL)) || '';
+      const activePin = (appState.adminPin || localStorage.getItem('gems_btc_pin') || sessionStorage.getItem('gems_btc_pin') || '').trim();
       if (api && api.startsWith('https://')) {
         try {
           const res = await fetch(api, {
             method: 'POST',
+            redirect: 'follow',
             headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-            body: JSON.stringify({ action: 'resetWinners', year: appState.activeYear, pin: appState.adminPin, deleteTestGuests: Boolean(deleteTestGuests) })
+            body: JSON.stringify({ action: 'resetWinners', year: appState.activeYear, pin: activePin, deleteTestGuests: Boolean(deleteTestGuests) })
           });
           const d = await res.json();
           if (d.status !== 'ok') throw new Error(d.message || 'Lỗi reset trên Sheet');
           if (d.health) renderHealthAlerts(d.health);
-          showToast(d.message || 'Đã reset sạch kết quả chốt giải trên Google Sheet!');
+          if (typeof syncFromCms === 'function') await syncFromCms(true);
           const frame = document.getElementById('unifiedDrawIframe');
           if (frame) frame.src = '../QuayThuong/index.html?embed=1&t=' + Date.now();
-          if (typeof syncFromCms === 'function') await syncFromCms(true);
+          showToast('Đã làm mới Sân khấu về ban đầu (Đã chốt = 0, Vắng mặt đã loại = 0)!', 'success');
+          return true;
         } catch (e) {
-          showToast('Lỗi đồng bộ Reset: ' + e.message, 'error');
+          showToast('Lỗi đồng bộ làm mới Sân khấu: ' + e.message, 'error');
+          return false;
         }
       } else {
-        showToast('Đã reset sạch danh sách chốt giải trên trình duyệt!');
+        const frame = document.getElementById('unifiedDrawIframe');
+        if (frame) frame.src = '../QuayThuong/index.html?embed=1&t=' + Date.now();
+        showToast('Đã làm mới Sân khấu về ban đầu trên trình duyệt!', 'success');
+        return true;
       }
     }
 
@@ -1916,7 +1932,7 @@
           yr.prizes = data.prizes;
         }
         if (appState.role === 'admin' && Array.isArray(data.participants)) {
-          yr.participants = data.participants;
+          yr.participants = data.participants.map(p => ({ ...p, status: normalizeGuestStatus(p.status) }));
         }
         if (Array.isArray(data.winners)) {
           yr.winners = data.winners;
@@ -2361,7 +2377,19 @@
         if (typeof syncFromCms === 'function') { await syncFromCms(true); showToast('Đã quét lại toàn bộ cảnh báo hệ thống!'); }
       });
       const _reloadBtn = document.getElementById('btnReloadDrawFrame');
-      if (_reloadBtn) _reloadBtn.addEventListener('click', () => { const f = document.getElementById('unifiedDrawIframe'); if (f) f.src = '../QuayThuong/index.html?embed=1&t=' + Date.now(); });
+      if (_reloadBtn) _reloadBtn.addEventListener('click', async () => {
+        const ok = confirm('Làm mới Sân khấu về dữ liệu ban đầu?\nToàn bộ danh sách Đã chốt nhận giải và Vắng mặt đã loại của năm ' + appState.activeYear + ' sẽ được đưa về 0, khôi phục 100% khách mời về Đủ điều kiện quay.');
+        if (!ok) return;
+        const origText = _reloadBtn.textContent;
+        _reloadBtn.disabled = true;
+        _reloadBtn.textContent = 'Đang làm mới...';
+        try {
+          await executeResetWinners(false, true);
+        } finally {
+          _reloadBtn.disabled = false;
+          _reloadBtn.textContent = origText;
+        }
+      });
       document.getElementById('guestSearchInput').addEventListener('input', renderAdminGuestsTable);
 
       // Export CSVs
