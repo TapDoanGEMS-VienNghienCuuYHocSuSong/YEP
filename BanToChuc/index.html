@@ -489,75 +489,65 @@
       </div>
     </div>
 
-    <!-- Clean Centered Navigation Bar (Guests see ONLY 2 clean tabs; Admin controls appear ONLY after BTC login) -->
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 pb-3 pt-1 flex items-center justify-center">
+    <!-- Hàng 1: Thanh điều hướng chính Ban Tổ Chức (Hàng ngang gọn gàng, không trùng lặp) -->
+    <div class="max-w-7xl mx-auto px-3 sm:px-6 pb-2 pt-1 flex items-center justify-center">
       <div class="gems-nav-pillbar">
-      <button type="button" data-tab="register" class="nav-tab-3d active inline-flex items-center gap-1.5 px-4 py-2 rounded-xl text-xs sm:text-sm font-bold">
-        <i data-lucide="user-plus" class="w-4 h-4"></i> Đăng ký tham dự
-      </button>
-      <button type="button" data-tab="public-winners" class="nav-tab-3d inline-flex items-center gap-1.5 px-4 py-2 rounded-xl text-xs sm:text-sm font-bold">
-        <i data-lucide="trophy" class="w-4 h-4"></i> Danh sách Nhận thưởng
-      </button>
-      <a href="../Khachmoi/?btc=1" id="navLinkGuestWall" class="nav-tab-3d inline-flex items-center gap-1.5 px-4 py-2 rounded-xl text-xs sm:text-sm font-bold">
-        <i data-lucide="users" class="w-4 h-4"></i> Khách mời Danh dự
-      </a>
-      <button type="button" data-tab="archive" id="navTabArchive" class="nav-tab-3d inline-flex items-center gap-1.5 px-4 py-2 rounded-xl text-xs sm:text-sm font-bold">
-        <i data-lucide="film" class="w-4 h-4"></i> Tư liệu các năm trước
-      </button>
-
-      <!-- Admin-Only Tabs & Year Controls (Completely hidden in Guest mode) -->
-      <button type="button" data-tab="overview" data-admin-only="true" class="nav-tab-3d hidden items-center gap-1.5 px-4 py-2 rounded-xl text-xs sm:text-sm font-bold">
-        <i data-lucide="layout-dashboard" class="w-4 h-4"></i> Tổng quan BTC
-      </button>
-      <button type="button" data-tab="draw" data-admin-only="true" class="nav-tab-3d hidden items-center gap-1.5 px-4 py-2 rounded-xl text-xs sm:text-sm font-bold">
-        <i data-lucide="sparkles" class="w-4 h-4"></i> Quay thưởng
-      </button>
-      <button type="button" data-tab="lists" data-admin-only="true" class="nav-tab-3d hidden items-center gap-1.5 px-4 py-2 rounded-xl text-xs sm:text-sm font-bold">
-        <i data-lucide="users" class="w-4 h-4"></i> Danh sách &amp; Chốt giải
-      </button>
-      <button type="button" data-tab="daisu-admin" class="nav-tab admin-only px-3.5 py-2 rounded-xl text-xs font-extrabold transition flex items-center gap-1.5">
-        <i data-lucide="users" class="w-4 h-4"></i> Quản lý Đại sứ
-      </button>
-      <button type="button" data-tab="settings" data-admin-only="true" class="nav-tab-3d hidden items-center gap-1.5 px-4 py-2 rounded-xl text-xs sm:text-sm font-bold">
-        <i data-lucide="sliders-horizontal" class="w-4 h-4"></i> Phân quyền Public
-      </button>
-
-      <!-- Admin-Only Year Switcher & Logout -->
-      <div data-admin-only="true" class="hidden items-center gap-1.5 pl-2 border-l border-sky-200">
-        <select id="yearSelect" class="input-3d text-xs font-bold px-2.5 py-1.5 cursor-pointer">
-          <option value="2025">2025 → 2026 (Ngọ)</option>
-          <option value="2026" selected>2026 → 2027 (Mùi)</option>
-          <option value="2027">2027 → 2028 (Thân)</option>
-          <option value="2028">2028 → 2029 (Dậu)</option>
-          <option value="2029">2029 → 2030 (Tuất)</option>
-          <option value="2030">2030 → 2031 (Hợi)</option>
-          <option value="2031">2031 → 2032 (Tý)</option>
-          <option value="2032">2032 → 2033 (Sửu)</option>
-          <option value="2033">2033 → 2034 (Dần)</option>
-          <option value="2034">2034 → 2035 (Mão)</option>
-          <option value="2035">2035 → 2036 (Thìn)</option>
-          <option value="2036">2036 → 2037 (Tỵ)</option>
-        </select>
-        <button id="btnSyncRealTimeYear" type="button" title="Về năm thời gian thực" class="btn-3d-light px-2.5 py-1.5 rounded-xl text-xs font-extrabold">
-          Thực tế
+        <button type="button" data-tab="overview" data-admin-only="true" class="nav-tab-3d hidden items-center gap-1.5 text-xs sm:text-sm font-bold">
+          <i data-lucide="layout-dashboard" class="w-4 h-4"></i> Tổng quan BTC
         </button>
-        <button id="btnAdminLogout" type="button" class="btn-3d-danger px-3 py-1.5 rounded-xl text-xs font-extrabold">
-          Thoát BTC
+        <button type="button" data-tab="draw" data-admin-only="true" class="nav-tab-3d hidden items-center gap-1.5 text-xs sm:text-sm font-bold">
+          <i data-lucide="sparkles" class="w-4 h-4"></i> Quay thưởng
+        </button>
+        <button type="button" data-tab="lists" data-admin-only="true" class="nav-tab-3d hidden items-center gap-1.5 text-xs sm:text-sm font-bold">
+          <i data-lucide="clipboard-list" class="w-4 h-4"></i> Danh sách &amp; Chốt giải
+        </button>
+        <button type="button" data-tab="daisu-admin" data-admin-only="true" class="nav-tab-3d hidden items-center gap-1.5 text-xs sm:text-sm font-bold">
+          <i data-lucide="award" class="w-4 h-4"></i> Quản lý Đại sứ
+        </button>
+        <button type="button" data-tab="settings" data-admin-only="true" class="nav-tab-3d hidden items-center gap-1.5 text-xs sm:text-sm font-bold">
+          <i data-lucide="sliders-horizontal" class="w-4 h-4"></i> Phân quyền Public
+        </button>
+        <button type="button" data-tab="public-winners" class="nav-tab-3d inline-flex items-center gap-1.5 text-xs sm:text-sm font-bold">
+          <i data-lucide="trophy" class="w-4 h-4"></i> Danh sách Nhận thưởng
+        </button>
+        <button type="button" data-tab="archive" id="navTabArchive" class="nav-tab-3d inline-flex items-center gap-1.5 text-xs sm:text-sm font-bold">
+          <i data-lucide="film" class="w-4 h-4"></i> Tư liệu các năm trước
         </button>
       </div>
     </div>
 
-    <!-- Thanh truy cập nhanh các trang kiểm tra của Ban Tổ Chức (giữ nguyên phiên BTC) -->
-    <div id="btcQuickLinksBar" class="hidden border-t border-sky-100 bg-sky-50/90">
-      <div class="max-w-7xl mx-auto px-4 sm:px-6 py-2 flex flex-wrap items-center justify-center gap-2 text-xs font-bold">
-        <span class="text-[#0369A1] font-extrabold uppercase tracking-wider mr-1">Truy cập nhanh BTC:</span>
-        <a href="../DangKy/?btc=1" class="px-3 py-1 rounded-lg bg-white border border-sky-200 text-[#0369A1] hover:bg-sky-100 transition">Trang Đăng ký</a>
-        <a href="../Khachmoi/?btc=1" class="px-3 py-1 rounded-lg bg-white border border-sky-200 text-[#0369A1] hover:bg-sky-100 transition">Khách mời Danh dự</a>
-        <a href="../DaiSu/?btc=1" class="px-3 py-1 rounded-lg bg-white border border-sky-200 text-[#0369A1] hover:bg-sky-100 transition">Biểu mẫu Đại sứ</a>
-        <a href="../QuayThuong/?btc=1" class="px-3 py-1 rounded-lg bg-white border border-sky-200 text-[#0369A1] hover:bg-sky-100 transition">Sân khấu Quay thưởng</a>
-        <a href="../BanDoDaiSu/?btc=1" class="px-3 py-1 rounded-lg bg-white border border-sky-200 text-[#0369A1] hover:bg-sky-100 transition">Bản đồ Đại sứ</a>
-        <a href="../DieuPhoiVideo/?btc=1" class="px-3 py-1 rounded-lg bg-white border border-sky-200 text-[#0369A1] hover:bg-sky-100 transition">Điều phối Video</a>
-      </div>
+    <!-- Hàng 2: Điều khiển năm & Mở nhanh các cổng chuyên biệt (Không trùng lặp tên tab) -->
+    <div id="btcQuickLinksBar" class="hidden border-t border-sky-100 bg-slate-50/90">
+      <div class="max-w-7xl mx-auto px-3 sm:px-6 py-2 flex flex-wrap items-center justify-center gap-2 text-xs font-bold">
+        <div data-admin-only="true" class="hidden items-center gap-1.5 pr-2 border-r border-slate-200">
+          <select id="yearSelect" class="input-3d text-xs font-bold px-2.5 py-1.5 cursor-pointer bg-white">
+            <option value="2025">2025 → 2026 (Ngọ)</option>
+            <option value="2026" selected>2026 → 2027 (Mùi)</option>
+            <option value="2027">2027 → 2028 (Thân)</option>
+            <option value="2028">2028 → 2029 (Dậu)</option>
+            <option value="2029">2029 → 2030 (Tuất)</option>
+            <option value="2030">2030 → 2031 (Hợi)</option>
+            <option value="2031">2031 → 2032 (Tý)</option>
+            <option value="2032">2032 → 2033 (Sửu)</option>
+            <option value="2033">2033 → 2034 (Dần)</option>
+            <option value="2034">2034 → 2035 (Mão)</option>
+            <option value="2035">2035 → 2036 (Thìn)</option>
+            <option value="2036">2036 → 2037 (Tỵ)</option>
+          </select>
+          <button id="btnSyncRealTimeYear" type="button" title="Về năm thời gian thực" class="px-3 py-1.5 rounded-full bg-white border border-sky-200 text-[#0369A1] hover:bg-sky-50 transition font-extrabold">
+            Thực tế
+          </button>
+        </div>
+
+        <a href="../DangKy/?btc=1" class="px-3 py-1.5 rounded-full bg-white border border-slate-200 text-slate-700 hover:border-sky-300 hover:text-[#0284C7] transition">Cổng Đăng ký ↗</a>
+        <a href="../Khachmoi/?btc=1" id="navLinkGuestWall" class="px-3 py-1.5 rounded-full bg-white border border-slate-200 text-slate-700 hover:border-sky-300 hover:text-[#0284C7] transition">Khách mời Danh dự ↗</a>
+        <a href="../DaiSu/?btc=1" class="px-3 py-1.5 rounded-full bg-white border border-slate-200 text-slate-700 hover:border-sky-300 hover:text-[#0284C7] transition">Biểu mẫu Đại sứ ↗</a>
+        <a href="../BanDoDaiSu/?btc=1" class="px-3 py-1.5 rounded-full bg-white border border-slate-200 text-slate-700 hover:border-sky-300 hover:text-[#0284C7] transition">Bản đồ Đại sứ ↗</a>
+        <a href="../DieuPhoiVideo/?btc=1" class="px-3 py-1.5 rounded-full bg-white border border-slate-200 text-slate-700 hover:border-sky-300 hover:text-[#0284C7] transition">Điều phối Video ↗</a>
+
+        <button id="btnAdminLogout" type="button" class="ml-1 px-3.5 py-1.5 rounded-full bg-rose-600 hover:bg-rose-700 text-white font-extrabold shadow-sm transition cursor-pointer">
+          Thoát BTC
+        </button>
       </div>
     </div>
   </header>
@@ -825,6 +815,10 @@
               <div>
                 <label class="block text-xs font-extrabold text-[#0369A1] uppercase tracking-wide mb-1.5">Tỉnh / Thành phố</label>
                 <input id="regProvince" type="text" placeholder="VD: TP. Hồ Chí Minh, Hà Nội..." class="input-3d w-full px-4 py-2.5 text-sm font-medium" />
+                <label class="mt-2 inline-flex items-center gap-2 text-xs font-bold text-[#0369A1] cursor-pointer select-none">
+                  <input id="regOverseas" type="checkbox" class="w-4 h-4 rounded border-sky-300 text-sky-600 focus:ring-sky-500 cursor-pointer" />
+                  <span>Tôi đang ở nước ngoài (dùng SĐT quốc tế)</span>
+                </label>
               </div>
             </div>
 
@@ -1738,7 +1732,11 @@
       const statsBar = document.getElementById('publicStatsBar');
       if (appState.publicSettings.showStats) {
         statsBar.classList.remove('hidden');
-        document.getElementById('pubStatTotal').textContent = yr.participants.length;
+        const _realCnt = (typeof yr.totalRegistrations === 'number' && yr.totalRegistrations >= 0 && (yr.totalRegistrations > 0 || yr.participants.length === 0))
+          ? yr.totalRegistrations
+          : yr.participants.filter(p => !String(p.name || '').includes('[TEST]')).length;
+        const _pubEl = document.getElementById('pubStatTotal');
+        if (_pubEl) _pubEl.textContent = _realCnt;
         document.getElementById('pubStatPrizes').textContent = yr.prizes.reduce((s, p) => s + Number(p.qty || 0), 0);
       } else {
         statsBar.classList.add('hidden');
@@ -2081,8 +2079,17 @@
           renderAmbassadorTable(document.getElementById('ambTableSearch')?.value || '');
           if (typeof window.syncModalAmbassadorSelect === 'function') window.syncModalAmbassadorSelect();
         }
+        if (typeof data.totalRegistrations === 'number') {
+          yr.totalRegistrations = data.totalRegistrations;
+        }
         if (Array.isArray(data.prizes) && data.prizes.length > 0) {
-          yr.prizes = data.prizes;
+          const bust = Date.now();
+          yr.prizes = data.prizes.map(p => {
+            const np = Object.assign({}, p);
+            if (np.imageUrl) np.imageUrl = String(np.imageUrl).replace(/([?&])cb=\d+/g, '') + (String(np.imageUrl).includes('?') ? '&' : '?') + 'cb=' + bust;
+            if (np.fallbackUrl) np.fallbackUrl = String(np.fallbackUrl).split('?')[0] + '?v=' + bust;
+            return np;
+          });
         }
         if (appState.role === 'admin' && Array.isArray(data.participants)) {
           yr.participants = data.participants.map(p => ({ ...p, status: normalizeGuestStatus(p.status) }));
@@ -2664,6 +2671,10 @@
           <div>
             <label for="mRegProvince" class="block text-xs font-extrabold uppercase tracking-wider text-[#0369A1] mb-1">Tỉnh / Thành phố</label>
             <input id="mRegProvince" type="text" placeholder="Ví dụ: TP. Hồ Chí Minh, Hà Nội..." class="input-3d-modal w-full px-3.5 py-2.5 text-sm font-semibold text-[#0C4A6E]" />
+            <label class="mt-1.5 inline-flex items-center gap-2 text-xs font-bold text-[#0369A1] cursor-pointer select-none">
+              <input id="mRegOverseas" type="checkbox" class="w-4 h-4 rounded border-sky-300 text-sky-600 focus:ring-sky-500 cursor-pointer" />
+              <span>Tôi đang ở nước ngoài (dùng SĐT quốc tế)</span>
+            </label>
           </div>
         </div>
         <div>
@@ -2716,20 +2727,31 @@
         return num > 0 ? num.toLocaleString('vi-VN') + ' VNĐ' : '';
       }
 
+      const GEMS_IMG_SESSION_VER = Date.now();
+      function stampImgUrl(u) {
+        if (!u) return '';
+        const s = String(u).trim();
+        if (!s) return '';
+        if (s.includes('lh3.googleusercontent.com')) {
+          return s.split('?')[0] + '?v=' + GEMS_IMG_SESSION_VER;
+        }
+        return s.split('?')[0] + '?v=' + GEMS_IMG_SESSION_VER;
+      }
+
       function resolvePrizeImg(p) {
         if (p && p.imageUrl) {
           const m = String(p.imageUrl).match(/\/d\/([a-zA-Z0-9_-]+)/) || String(p.imageUrl).match(/[?&]id=([a-zA-Z0-9_-]+)/);
-          if (m) return 'https://lh3.googleusercontent.com/d/' + m[1] + '=w1200';
-          return p.imageUrl;
+          if (m) return 'https://lh3.googleusercontent.com/d/' + m[1] + '=w1200?v=' + GEMS_IMG_SESSION_VER;
+          return stampImgUrl(p.imageUrl);
         }
         const found = V12_PRIZES_2026.find(x => (p.name || '').toLowerCase().includes(x.name.toLowerCase()) || x.name.toLowerCase().includes((p.name || '').toLowerCase()));
-        return found ? found.imageUrl : '';
+        return found ? stampImgUrl(found.imageUrl) : '';
       }
 
       function resolvePrizeFallback(p) {
-        if (p && p.fallbackUrl) return p.fallbackUrl;
+        if (p && p.fallbackUrl) return stampImgUrl(p.fallbackUrl);
         const found = V12_PRIZES_2026.find(x => (p.name || '').toLowerCase().includes(x.name.toLowerCase()) || x.name.toLowerCase().includes((p.name || '').toLowerCase()));
-        return found ? found.fallbackUrl : '';
+        return found ? stampImgUrl(found.fallbackUrl) : '';
       }
 
       window.openPrizeLightbox = function(imgSrc, fallbackSrc, title, meta) {
@@ -2981,6 +3003,7 @@ window.addEventListener('DOMContentLoaded', function() {
 <script>
 (function(){
   const VN_63_PROVINCES = [
+    "Nước ngoài / Quốc tế (Overseas)",
     'An Giang', 'Bà Rịa - Vũng Tàu', 'Bạc Liêu', 'Bắc Giang', 'Bắc Kạn', 'Bắc Ninh', 'Bến Tre',
     'Bình Dương', 'Bình Định', 'Bình Phước', 'Bình Thuận', 'Cà Mau', 'Cao Bằng', 'Thành phố Cần Thơ',
     'Thành phố Đà Nẵng', 'Đắk Lắk', 'Đắk Nông', 'Điện Biên', 'Đồng Nai', 'Đồng Tháp', 'Gia Lai',
@@ -3114,13 +3137,48 @@ window.addEventListener('DOMContentLoaded', function() {
     return setFieldError(input, '');
   }
 
+  const FOREIGN_ADDR_HINTS = [
+    'nuoc ngoai', 'quoc te', 'overseas', 'foreign', 'usa', 'united states', 'america', 'my', 'hoa ky',
+    'australia', 'uc', 'canada', 'uk', 'united kingdom', 'anh', 'germany', 'duc', 'france', 'phap',
+    'japan', 'nhat', 'korea', 'han quoc', 'singapore', 'taiwan', 'dai loan', 'malaysia', 'thailand',
+    'thai lan', 'new zealand', 'czech', 'sec', 'poland', 'ba lan', 'russia', 'nga', 'switzerland',
+    'thuy si', 'netherlands', 'ha lan', 'belgium', 'bi', 'italy', 'spain', 'chau au', 'europe', 'hong kong'
+  ];
+
+  function isOverseasForInput(phoneInput) {
+    if (!phoneInput) return false;
+    const isModal = phoneInput.id === 'mRegPhone';
+    const cb = document.getElementById(isModal ? 'mRegOverseas' : 'regOverseas');
+    if (cb && cb.checked) return true;
+    const provEl = document.getElementById(isModal ? 'mRegProvince' : 'regProvince');
+    const provNorm = normVi(provEl ? provEl.value : '');
+    if (provNorm && FOREIGN_ADDR_HINTS.some(k => provNorm === k || provNorm.includes(k))) {
+      if (cb && !cb.checked) cb.checked = true;
+      return true;
+    }
+    const rawPh = String(phoneInput.value || '').trim();
+    if ((rawPh.startsWith('+') || rawPh.startsWith('00')) && !rawPh.replace(/\s+/g, '').startsWith('+84') && !rawPh.replace(/\s+/g, '').startsWith('0084')) {
+      return true;
+    }
+    return false;
+  }
+
   function validatePhoneInput(input) {
     if (!input) return true;
     const raw = String(input.value || '').trim();
     const digits = raw.replace(/\D/g, '');
     if (!raw) return setFieldError(input, 'Vui lòng nhập Số điện thoại / Zalo.');
+    if (/[A-Za-zÀ-ỹà-ỹ]/.test(raw)) {
+      return setFieldError(input, 'Số điện thoại không được chứa chữ cái.');
+    }
+    if (isOverseasForInput(input)) {
+      if (digits.length < 7 || digits.length > 15) {
+        return setFieldError(input, 'Số điện thoại quốc tế cần có từ 7 đến 15 chữ số (VD: +1 408 555 0199 hoặc +61 412 345 678).');
+      }
+      return setFieldError(input, '');
+    }
     if (!VN_PHONE_RE.test(digits)) {
-      return setFieldError(input, 'Số điện thoại không hợp lệ (cần đúng 10 số bắt đầu bằng 03, 05, 07, 08, 09).');
+      return setFieldError(input, 'SĐT Việt Nam cần đúng 10 số đầu 03, 05, 07, 08, 09. Nếu bạn ở nước ngoài, hãy tick ô "Tôi đang ở nước ngoài".');
     }
     return setFieldError(input, '');
   }
@@ -3169,7 +3227,21 @@ window.addEventListener('DOMContentLoaded', function() {
       });
     });
 
-    // Capture-phase validation guard on both forms so invalid phone/email NEVER submits
+    [['regOverseas', 'regPhone', 'regProvince'], ['mRegOverseas', 'mRegPhone', 'mRegProvince']].forEach(([cbId, phId, prId]) => {
+      const cb = document.getElementById(cbId);
+      const ph = document.getElementById(phId);
+      const pr = document.getElementById(prId);
+      const syncOverseasState = () => {
+        if (!ph) return;
+        const isOs = isOverseasForInput(ph);
+        ph.placeholder = isOs ? 'VD: +1 408 555 0199 hoặc +61 412 345 678' : 'VD: 0912345678';
+        if (String(ph.value || '').trim()) validatePhoneInput(ph);
+      };
+      if (cb && !cb.dataset.osBound) { cb.dataset.osBound = '1'; cb.addEventListener('change', syncOverseasState); }
+      if (pr && !pr.dataset.osBound) { pr.dataset.osBound = '1'; pr.addEventListener('change', syncOverseasState); pr.addEventListener('blur', syncOverseasState); }
+    });
+
+        // Capture-phase validation guard on both forms so invalid phone/email NEVER submits
     ['registerForm', 'popupReg3DForm'].forEach(formId => {
       const form = document.getElementById(formId);
       if (!form || form.dataset.valFormBound) return;

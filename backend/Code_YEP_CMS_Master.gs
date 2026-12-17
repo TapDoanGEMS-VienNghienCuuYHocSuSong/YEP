@@ -770,28 +770,43 @@ function scanPrizeDriveFolder_(folderIdOrUrl, year) {
   try {
     let targetFolder = DriveApp.getFolderById(rootId);
     map.folderUrl = targetFolder.getUrl();
-    // Tự động tìm thư mục con đúng năm (ví dụ: 2026, 2027...) nếu có
     const subs = targetFolder.getFoldersByName(String(year));
     if (subs.hasNext()) {
       targetFolder = subs.next();
       map.folderUrl = targetFolder.getUrl();
     }
+    // Thu thập tất cả ảnh và SẮP XẾP theo thời gian cập nhật TĂNG DẦN để ảnh MỚI NHẤT luôn ghi đè ảnh cũ
+    const fileList = [];
     const files = targetFolder.getFiles();
     while (files.hasNext()) {
       const f = files.next();
+      if (f.isTrashed()) continue;
       const mime = String(f.getMimeType() || '');
       const name = String(f.getName() || '');
       if (!mime.startsWith('image/') && !/\.(png|jpe?g|webp|gif)$/i.test(name)) continue;
-      const urls = buildDriveImageUrls_(f.getId());
-      const lower = name.toLowerCase();
-      const base = lower.replace(/\.[^.]+$/, '');
-      const slug = normalizeSlug_(base);
-      map.byName[lower] = urls;
-      map.byName[base] = urls;
-      map.byName[slug] = urls;
-      const prefix = base.split(/[_\-\s]+/)[0];
-      if (prefix && !map.byPrefix[prefix]) map.byPrefix[prefix] = urls;
+      fileList.push({ file: f, name: name, updatedMs: f.getLastUpdated().getTime() });
     }
+    fileList.sort(function(a, b) { return a.updatedMs - b.updatedMs; });
+    fileList.forEach(function(item) {
+      const f = item.file;
+      const name = item.name;
+      const urls = buildDriveImageUrls_(f.getId());
+      const ver = '&v=' + item.updatedMs;
+      const stamped = {
+        imageUrl: urls.imageUrl + (urls.imageUrl.indexOf('?') > -1 ? ver : '?v=' + item.updatedMs),
+        fallbackUrl: urls.fallbackUrl + (urls.fallbackUrl.indexOf('?') > -1 ? ver : '?v=' + item.updatedMs),
+        updatedMs: item.updatedMs,
+        fileName: name
+      };
+      const lower = name.toLowerCase();
+      const baseName = lower.replace(/\.[^.]+$/, '');
+      const slug = normalizeSlug_(baseName);
+      map.byName[lower] = stamped;
+      map.byName[baseName] = stamped;
+      map.byName[slug] = stamped;
+      const prefix = baseName.split(/[_\-\s]+/)[0];
+      if (prefix) map.byPrefix[prefix] = stamped;
+    });
   } catch (err) {
     // Bỏ qua nếu chưa cấp quyền Drive hoặc thư mục chưa tồn tại
   }
@@ -811,7 +826,25 @@ function readPrizes_(ss, year, driveFolderConfig) {
     let imageUrl = '';
     let fallbackUrl = '';
 
-    if (/^https?:\/\//i.test(rawImg)) {
+    // ƯU TIÊN SỐ 1: Luôn dò ảnh MỚI NHẤT trong thư mục Google Drive năm hiện tại theo tên/mã/số thứ tự giải thưởng
+    const pNum = String(id).replace(/\D/g, '');
+    const pPad = pNum ? ('0' + pNum).slice(-2) : '';
+    const nameSlug = normalizeSlug_(name);
+    let driveHit = null;
+    if (rawImg && !/^https?:\/\//i.test(rawImg)) {
+      driveHit = driveMap.byName[rawImg.toLowerCase()] || driveMap.byName[normalizeSlug_(rawImg)] || null;
+    }
+    if (!driveHit && pPad && driveMap.byPrefix[pPad]) driveHit = driveMap.byPrefix[pPad];
+    if (!driveHit && id && driveMap.byPrefix[id.toLowerCase()]) driveHit = driveMap.byPrefix[id.toLowerCase()];
+    if (!driveHit && nameSlug) {
+      Object.keys(driveMap.byName).forEach(function(k) {
+        if (!driveHit && k.indexOf(nameSlug) > -1) driveHit = driveMap.byName[k];
+      });
+    }
+    if (driveHit) {
+      imageUrl = driveHit.imageUrl;
+      fallbackUrl = driveHit.fallbackUrl;
+    } else if (/^https?:\/\//i.test(rawImg)) {
       const fid = extractDriveId_(rawImg);
       if (fid) {
         const u = buildDriveImageUrls_(fid);
@@ -820,10 +853,6 @@ function readPrizes_(ss, year, driveFolderConfig) {
       } else {
         imageUrl = rawImg;
       }
-    } else if (rawImg) {
-      const key = rawImg.toLowerCase();
-      const hit = driveMap.byName[key] || driveMap.byName[normalizeSlug_(rawImg)];
-      if (hit) { imageUrl = hit.imageUrl; fallbackUrl = hit.fallbackUrl; }
     }
 
     // Nếu ô ảnh để trống -> tự động dò khớp theo Mã giải (p1, p2, p5...) hoặc tên giải trong thư mục Google Drive của năm đó

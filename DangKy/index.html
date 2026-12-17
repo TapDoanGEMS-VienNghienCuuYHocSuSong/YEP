@@ -809,6 +809,10 @@
               <div>
                 <label class="block text-xs font-extrabold text-[#0369A1] uppercase tracking-wide mb-1.5">Tỉnh / Thành phố</label>
                 <input id="regProvince" type="text" placeholder="VD: TP. Hồ Chí Minh, Hà Nội..." class="input-3d w-full px-4 py-2.5 text-sm font-medium" />
+                <label class="mt-2 inline-flex items-center gap-2 text-xs font-bold text-[#0369A1] cursor-pointer select-none">
+                  <input id="regOverseas" type="checkbox" class="w-4 h-4 rounded border-sky-300 text-sky-600 focus:ring-sky-500 cursor-pointer" />
+                  <span>Tôi đang ở nước ngoài (dùng SĐT quốc tế)</span>
+                </label>
               </div>
             </div>
 
@@ -1731,7 +1735,11 @@
       const statsBar = document.getElementById('publicStatsBar');
       if (appState.publicSettings.showStats) {
         statsBar.classList.remove('hidden');
-        document.getElementById('pubStatTotal').textContent = yr.participants.length;
+        const _realCnt = (typeof yr.totalRegistrations === 'number' && yr.totalRegistrations >= 0 && (yr.totalRegistrations > 0 || yr.participants.length === 0))
+          ? yr.totalRegistrations
+          : yr.participants.filter(p => !String(p.name || '').includes('[TEST]')).length;
+        const _pubEl = document.getElementById('pubStatTotal');
+        if (_pubEl) _pubEl.textContent = _realCnt;
         document.getElementById('pubStatPrizes').textContent = yr.prizes.reduce((s, p) => s + Number(p.qty || 0), 0);
       } else {
         statsBar.classList.add('hidden');
@@ -2065,8 +2073,17 @@
           renderAmbassadorTable(document.getElementById('ambTableSearch')?.value || '');
           if (typeof window.syncModalAmbassadorSelect === 'function') window.syncModalAmbassadorSelect();
         }
+        if (typeof data.totalRegistrations === 'number') {
+          yr.totalRegistrations = data.totalRegistrations;
+        }
         if (Array.isArray(data.prizes) && data.prizes.length > 0) {
-          yr.prizes = data.prizes;
+          const bust = Date.now();
+          yr.prizes = data.prizes.map(p => {
+            const np = Object.assign({}, p);
+            if (np.imageUrl) np.imageUrl = String(np.imageUrl).replace(/([?&])cb=\d+/g, '') + (String(np.imageUrl).includes('?') ? '&' : '?') + 'cb=' + bust;
+            if (np.fallbackUrl) np.fallbackUrl = String(np.fallbackUrl).split('?')[0] + '?v=' + bust;
+            return np;
+          });
         }
         if (appState.role === 'admin' && Array.isArray(data.participants)) {
           yr.participants = data.participants;
@@ -2618,6 +2635,10 @@
           <div>
             <label for="mRegProvince" class="block text-xs font-extrabold uppercase tracking-wider text-[#0369A1] mb-1">Tỉnh / Thành phố</label>
             <input id="mRegProvince" type="text" placeholder="Ví dụ: TP. Hồ Chí Minh, Hà Nội..." class="input-3d-modal w-full px-3.5 py-2.5 text-sm font-semibold text-[#0C4A6E]" />
+            <label class="mt-1.5 inline-flex items-center gap-2 text-xs font-bold text-[#0369A1] cursor-pointer select-none">
+              <input id="mRegOverseas" type="checkbox" class="w-4 h-4 rounded border-sky-300 text-sky-600 focus:ring-sky-500 cursor-pointer" />
+              <span>Tôi đang ở nước ngoài (dùng SĐT quốc tế)</span>
+            </label>
           </div>
         </div>
         <div>
@@ -2670,20 +2691,31 @@
         return num > 0 ? num.toLocaleString('vi-VN') + ' VNĐ' : '';
       }
 
+      const GEMS_IMG_SESSION_VER = Date.now();
+      function stampImgUrl(u) {
+        if (!u) return '';
+        const s = String(u).trim();
+        if (!s) return '';
+        if (s.includes('lh3.googleusercontent.com')) {
+          return s.split('?')[0] + '?v=' + GEMS_IMG_SESSION_VER;
+        }
+        return s.split('?')[0] + '?v=' + GEMS_IMG_SESSION_VER;
+      }
+
       function resolvePrizeImg(p) {
         if (p && p.imageUrl) {
           const m = String(p.imageUrl).match(/\/d\/([a-zA-Z0-9_-]+)/) || String(p.imageUrl).match(/[?&]id=([a-zA-Z0-9_-]+)/);
-          if (m) return 'https://lh3.googleusercontent.com/d/' + m[1] + '=w1200';
-          return p.imageUrl;
+          if (m) return 'https://lh3.googleusercontent.com/d/' + m[1] + '=w1200?v=' + GEMS_IMG_SESSION_VER;
+          return stampImgUrl(p.imageUrl);
         }
         const found = V12_PRIZES_2026.find(x => (p.name || '').toLowerCase().includes(x.name.toLowerCase()) || x.name.toLowerCase().includes((p.name || '').toLowerCase()));
-        return found ? found.imageUrl : '';
+        return found ? stampImgUrl(found.imageUrl) : '';
       }
 
       function resolvePrizeFallback(p) {
-        if (p && p.fallbackUrl) return p.fallbackUrl;
+        if (p && p.fallbackUrl) return stampImgUrl(p.fallbackUrl);
         const found = V12_PRIZES_2026.find(x => (p.name || '').toLowerCase().includes(x.name.toLowerCase()) || x.name.toLowerCase().includes((p.name || '').toLowerCase()));
-        return found ? found.fallbackUrl : '';
+        return found ? stampImgUrl(found.fallbackUrl) : '';
       }
 
       window.openPrizeLightbox = function(imgSrc, fallbackSrc, title, meta) {
@@ -2969,6 +3001,7 @@ window.addEventListener('DOMContentLoaded', function() {
 <script>
 (function(){
   const VN_63_PROVINCES = [
+    "Nước ngoài / Quốc tế (Overseas)",
     'An Giang', 'Bà Rịa - Vũng Tàu', 'Bạc Liêu', 'Bắc Giang', 'Bắc Kạn', 'Bắc Ninh', 'Bến Tre',
     'Bình Dương', 'Bình Định', 'Bình Phước', 'Bình Thuận', 'Cà Mau', 'Cao Bằng', 'Thành phố Cần Thơ',
     'Thành phố Đà Nẵng', 'Đắk Lắk', 'Đắk Nông', 'Điện Biên', 'Đồng Nai', 'Đồng Tháp', 'Gia Lai',
@@ -3102,13 +3135,48 @@ window.addEventListener('DOMContentLoaded', function() {
     return setFieldError(input, '');
   }
 
+  const FOREIGN_ADDR_HINTS = [
+    'nuoc ngoai', 'quoc te', 'overseas', 'foreign', 'usa', 'united states', 'america', 'my', 'hoa ky',
+    'australia', 'uc', 'canada', 'uk', 'united kingdom', 'anh', 'germany', 'duc', 'france', 'phap',
+    'japan', 'nhat', 'korea', 'han quoc', 'singapore', 'taiwan', 'dai loan', 'malaysia', 'thailand',
+    'thai lan', 'new zealand', 'czech', 'sec', 'poland', 'ba lan', 'russia', 'nga', 'switzerland',
+    'thuy si', 'netherlands', 'ha lan', 'belgium', 'bi', 'italy', 'spain', 'chau au', 'europe', 'hong kong'
+  ];
+
+  function isOverseasForInput(phoneInput) {
+    if (!phoneInput) return false;
+    const isModal = phoneInput.id === 'mRegPhone';
+    const cb = document.getElementById(isModal ? 'mRegOverseas' : 'regOverseas');
+    if (cb && cb.checked) return true;
+    const provEl = document.getElementById(isModal ? 'mRegProvince' : 'regProvince');
+    const provNorm = normVi(provEl ? provEl.value : '');
+    if (provNorm && FOREIGN_ADDR_HINTS.some(k => provNorm === k || provNorm.includes(k))) {
+      if (cb && !cb.checked) cb.checked = true;
+      return true;
+    }
+    const rawPh = String(phoneInput.value || '').trim();
+    if ((rawPh.startsWith('+') || rawPh.startsWith('00')) && !rawPh.replace(/\s+/g, '').startsWith('+84') && !rawPh.replace(/\s+/g, '').startsWith('0084')) {
+      return true;
+    }
+    return false;
+  }
+
   function validatePhoneInput(input) {
     if (!input) return true;
     const raw = String(input.value || '').trim();
     const digits = raw.replace(/\D/g, '');
     if (!raw) return setFieldError(input, 'Vui lòng nhập Số điện thoại / Zalo.');
+    if (/[A-Za-zÀ-ỹà-ỹ]/.test(raw)) {
+      return setFieldError(input, 'Số điện thoại không được chứa chữ cái.');
+    }
+    if (isOverseasForInput(input)) {
+      if (digits.length < 7 || digits.length > 15) {
+        return setFieldError(input, 'Số điện thoại quốc tế cần có từ 7 đến 15 chữ số (VD: +1 408 555 0199 hoặc +61 412 345 678).');
+      }
+      return setFieldError(input, '');
+    }
     if (!VN_PHONE_RE.test(digits)) {
-      return setFieldError(input, 'Số điện thoại không hợp lệ (cần đúng 10 số bắt đầu bằng 03, 05, 07, 08, 09).');
+      return setFieldError(input, 'SĐT Việt Nam cần đúng 10 số đầu 03, 05, 07, 08, 09. Nếu bạn ở nước ngoài, hãy tick ô "Tôi đang ở nước ngoài".');
     }
     return setFieldError(input, '');
   }
@@ -3157,7 +3225,21 @@ window.addEventListener('DOMContentLoaded', function() {
       });
     });
 
-    // Capture-phase validation guard on both forms so invalid phone/email NEVER submits
+    [['regOverseas', 'regPhone', 'regProvince'], ['mRegOverseas', 'mRegPhone', 'mRegProvince']].forEach(([cbId, phId, prId]) => {
+      const cb = document.getElementById(cbId);
+      const ph = document.getElementById(phId);
+      const pr = document.getElementById(prId);
+      const syncOverseasState = () => {
+        if (!ph) return;
+        const isOs = isOverseasForInput(ph);
+        ph.placeholder = isOs ? 'VD: +1 408 555 0199 hoặc +61 412 345 678' : 'VD: 0912345678';
+        if (String(ph.value || '').trim()) validatePhoneInput(ph);
+      };
+      if (cb && !cb.dataset.osBound) { cb.dataset.osBound = '1'; cb.addEventListener('change', syncOverseasState); }
+      if (pr && !pr.dataset.osBound) { pr.dataset.osBound = '1'; pr.addEventListener('change', syncOverseasState); pr.addEventListener('blur', syncOverseasState); }
+    });
+
+        // Capture-phase validation guard on both forms so invalid phone/email NEVER submits
     ['registerForm', 'popupReg3DForm'].forEach(formId => {
       const form = document.getElementById(formId);
       if (!form || form.dataset.valFormBound) return;
