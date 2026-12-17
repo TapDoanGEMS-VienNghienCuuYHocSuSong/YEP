@@ -1,15 +1,13 @@
 {
   "status": "ok",
-  "totalRegistrations": 5,
+  "totalRegistrations": 4,
   "registeredPhoneHashes": [
-    "e1be7f0249e194c452eabd236229ce285916cd47d64c953ac9098506ab78f178",
     "41c9e6b50abd430e55973c0640dee3a5344a373110d5be4f802046497b4a5afe",
     "33cb05ca256ba6da397b4fbdf1746f8ae2bf532115058a5d10fc8be5604b4f2a",
     "90cd59563165bacff7867704ec50e4e0c62fb3ea5e9d7baa895ad71cec35c887",
     "5c14f767bb9cacd07f25c851d27b5b9d36ae335e84f0da9da1e00eda6361015d"
   ],
   "registeredEmailHashes": [
-    "22d7a8ccc264869b4a3d480ef8ff9dcf1d2effdd6dc453a8b775427aaa55d99a",
     "b3ce947bb497e131176132acce7656c36657209b8e3522006540f66a1aee62e7",
     "e3ef89b6afcd4b099dad4ad08efc79bc7e427e2e77d2774be07edb5f773c6a45",
     "a79ed385d2e1f71caf4b7075a9c71e9742546e8eb0a5ec565d8f0cd9641077e1",
@@ -284,7 +282,7 @@
     }
   ],
   "snapshotVersion": "v13",
-  "generatedAt": "2026-12-17 21:09:20",
+  "generatedAt": "2026-12-17 22:47:33",
   "year": "2026",
   "eventConfig": {
     "eventTitle": "CHƯƠNG TRÌNH TỔNG KẾT NĂM 2026 – ĐÓN XUÂN ĐINH MÙI 2027",
@@ -384,7 +382,7 @@
       "status": "Đang hoạt động",
       "photoUrl": "",
       "extra": {},
-      "updatedAt": "17/12/2026 21:03",
+      "updatedAt": "17/12/2026 22:33",
       "driveFileUrl": ""
     },
     {
@@ -401,7 +399,7 @@
       "status": "Đang hoạt động",
       "photoUrl": "",
       "extra": {},
-      "updatedAt": "17/12/2026 21:03",
+      "updatedAt": "17/12/2026 22:33",
       "driveFileUrl": ""
     },
     {
@@ -418,7 +416,7 @@
       "status": "Đang hoạt động",
       "photoUrl": "",
       "extra": {},
-      "updatedAt": "17/12/2026 21:03",
+      "updatedAt": "17/12/2026 22:33",
       "driveFileUrl": ""
     },
     {
@@ -435,7 +433,7 @@
       "status": "Đang hoạt động",
       "photoUrl": "",
       "extra": {},
-      "updatedAt": "17/12/2026 21:03",
+      "updatedAt": "17/12/2026 22:33",
       "driveFileUrl": ""
     },
     {
@@ -452,7 +450,7 @@
       "status": "Đang hoạt động",
       "photoUrl": "",
       "extra": {},
-      "updatedAt": "17/12/2026 21:03",
+      "updatedAt": "17/12/2026 22:33",
       "driveFileUrl": ""
     },
     {
@@ -469,7 +467,7 @@
       "status": "Đang hoạt động",
       "photoUrl": "",
       "extra": {},
-      "updatedAt": "17/12/2026 21:03",
+      "updatedAt": "17/12/2026 22:33",
       "driveFileUrl": ""
     },
     {
@@ -486,7 +484,7 @@
       "status": "Đang hoạt động",
       "photoUrl": "",
       "extra": {},
-      "updatedAt": "17/12/2026 21:03",
+      "updatedAt": "17/12/2026 22:33",
       "driveFileUrl": ""
     },
     {
@@ -503,7 +501,7 @@
       "status": "Đang hoạt động",
       "photoUrl": "",
       "extra": {},
-      "updatedAt": "17/12/2026 21:03",
+      "updatedAt": "17/12/2026 22:33",
       "driveFileUrl": ""
     },
     {
@@ -520,7 +518,7 @@
       "status": "Đang hoạt động",
       "photoUrl": "",
       "extra": {},
-      "updatedAt": "17/12/2026 21:03",
+      "updatedAt": "17/12/2026 22:33",
       "driveFileUrl": ""
     },
     {
@@ -537,7 +535,7 @@
       "status": "Đang hoạt động",
       "photoUrl": "",
       "extra": {},
-      "updatedAt": "17/12/2026 21:03",
+      "updatedAt": "17/12/2026 22:33",
       "driveFileUrl": ""
     },
     {
@@ -554,7 +552,7 @@
       "status": "Đang hoạt động",
       "photoUrl": "",
       "extra": {},
-      "updatedAt": "17/12/2026 21:03",
+      "updatedAt": "17/12/2026 22:33",
       "driveFileUrl": ""
     },
     {
@@ -571,7 +569,7 @@
       "status": "Đang hoạt động",
       "photoUrl": "",
       "extra": {},
-      "updatedAt": "17/12/2026 21:03",
+      "updatedAt": "17/12/2026 22:33",
       "driveFileUrl": ""
     },
     {
@@ -588,7 +586,7 @@
       "status": "Đang hoạt động",
       "photoUrl": "",
       "extra": {},
-      "updatedAt": "17/12/2026 21:03",
+      "updatedAt": "17/12/2026 22:33",
       "driveFileUrl": ""
     },
     {
@@ -605,7 +603,7 @@
       "status": "Đang hoạt động",
       "photoUrl": "",
       "extra": {},
-      "updatedAt": "17/12/2026 21:03",
+      "updatedAt": "17/12/2026 22:33",
       "driveFileUrl": ""
     },
     {
@@ -622,7 +620,7 @@
       "status": "Đang hoạt động",
       "photoUrl": "",
       "extra": {},
-      "updatedAt": "17/12/2026 21:03",
+      "updatedAt": "17/12/2026 22:33",
       "driveFileUrl": ""
     },
     {
@@ -639,7 +637,7 @@
       "status": "Đang hoạt động",
       "photoUrl": "",
       "extra": {},
-      "updatedAt": "17/12/2026 21:03",
+      "updatedAt": "17/12/2026 22:33",
       "driveFileUrl": ""
     },
     {
@@ -656,7 +654,7 @@
       "status": "Đang hoạt động",
       "photoUrl": "",
       "extra": {},
-      "updatedAt": "17/12/2026 21:03",
+      "updatedAt": "17/12/2026 22:33",
       "driveFileUrl": ""
     },
     {
@@ -673,7 +671,7 @@
       "status": "Đang hoạt động",
       "photoUrl": "",
       "extra": {},
-      "updatedAt": "17/12/2026 21:03",
+      "updatedAt": "17/12/2026 22:33",
       "driveFileUrl": ""
     },
     {
@@ -690,7 +688,7 @@
       "status": "Đang hoạt động",
       "photoUrl": "",
       "extra": {},
-      "updatedAt": "17/12/2026 21:03",
+      "updatedAt": "17/12/2026 22:33",
       "driveFileUrl": ""
     },
     {
@@ -707,7 +705,7 @@
       "status": "Đang hoạt động",
       "photoUrl": "",
       "extra": {},
-      "updatedAt": "17/12/2026 21:03",
+      "updatedAt": "17/12/2026 22:33",
       "driveFileUrl": ""
     },
     {
@@ -724,7 +722,7 @@
       "status": "Đang hoạt động",
       "photoUrl": "",
       "extra": {},
-      "updatedAt": "17/12/2026 21:03",
+      "updatedAt": "17/12/2026 22:33",
       "driveFileUrl": ""
     },
     {
@@ -741,7 +739,7 @@
       "status": "Đang hoạt động",
       "photoUrl": "",
       "extra": {},
-      "updatedAt": "17/12/2026 21:03",
+      "updatedAt": "17/12/2026 22:33",
       "driveFileUrl": ""
     },
     {
@@ -758,7 +756,7 @@
       "status": "Đang hoạt động",
       "photoUrl": "",
       "extra": {},
-      "updatedAt": "17/12/2026 21:03",
+      "updatedAt": "17/12/2026 22:33",
       "driveFileUrl": ""
     },
     {
@@ -775,7 +773,7 @@
       "status": "Đang hoạt động",
       "photoUrl": "",
       "extra": {},
-      "updatedAt": "17/12/2026 21:03",
+      "updatedAt": "17/12/2026 22:33",
       "driveFileUrl": ""
     },
     {
@@ -792,7 +790,7 @@
       "status": "Đang hoạt động",
       "photoUrl": "",
       "extra": {},
-      "updatedAt": "17/12/2026 21:03",
+      "updatedAt": "17/12/2026 22:33",
       "driveFileUrl": ""
     },
     {
@@ -809,7 +807,7 @@
       "status": "Đang hoạt động",
       "photoUrl": "",
       "extra": {},
-      "updatedAt": "17/12/2026 21:03",
+      "updatedAt": "17/12/2026 22:33",
       "driveFileUrl": ""
     },
     {
@@ -826,7 +824,7 @@
       "status": "Đang hoạt động",
       "photoUrl": "",
       "extra": {},
-      "updatedAt": "17/12/2026 21:03",
+      "updatedAt": "17/12/2026 22:33",
       "driveFileUrl": ""
     },
     {
@@ -843,7 +841,7 @@
       "status": "Đang hoạt động",
       "photoUrl": "",
       "extra": {},
-      "updatedAt": "17/12/2026 21:03",
+      "updatedAt": "17/12/2026 22:33",
       "driveFileUrl": ""
     },
     {
@@ -860,7 +858,7 @@
       "status": "Đang hoạt động",
       "photoUrl": "",
       "extra": {},
-      "updatedAt": "17/12/2026 21:03",
+      "updatedAt": "17/12/2026 22:33",
       "driveFileUrl": ""
     },
     {
@@ -877,7 +875,7 @@
       "status": "Đang hoạt động",
       "photoUrl": "",
       "extra": {},
-      "updatedAt": "17/12/2026 21:03",
+      "updatedAt": "17/12/2026 22:33",
       "driveFileUrl": ""
     },
     {
@@ -894,7 +892,7 @@
       "status": "Đang hoạt động",
       "photoUrl": "",
       "extra": {},
-      "updatedAt": "17/12/2026 21:03",
+      "updatedAt": "17/12/2026 22:33",
       "driveFileUrl": ""
     },
     {
@@ -911,7 +909,7 @@
       "status": "Đang hoạt động",
       "photoUrl": "",
       "extra": {},
-      "updatedAt": "17/12/2026 21:03",
+      "updatedAt": "17/12/2026 22:33",
       "driveFileUrl": ""
     },
     {
@@ -928,7 +926,7 @@
       "status": "Đang hoạt động",
       "photoUrl": "",
       "extra": {},
-      "updatedAt": "17/12/2026 21:03",
+      "updatedAt": "17/12/2026 22:33",
       "driveFileUrl": ""
     },
     {
@@ -945,7 +943,7 @@
       "status": "Đang hoạt động",
       "photoUrl": "",
       "extra": {},
-      "updatedAt": "17/12/2026 21:03",
+      "updatedAt": "17/12/2026 22:33",
       "driveFileUrl": ""
     },
     {
@@ -962,7 +960,7 @@
       "status": "Đang hoạt động",
       "photoUrl": "",
       "extra": {},
-      "updatedAt": "17/12/2026 21:03",
+      "updatedAt": "17/12/2026 22:33",
       "driveFileUrl": ""
     },
     {
@@ -979,7 +977,7 @@
       "status": "Đang hoạt động",
       "photoUrl": "",
       "extra": {},
-      "updatedAt": "17/12/2026 21:03",
+      "updatedAt": "17/12/2026 22:33",
       "driveFileUrl": ""
     },
     {
@@ -996,7 +994,7 @@
       "status": "Đang hoạt động",
       "photoUrl": "",
       "extra": {},
-      "updatedAt": "17/12/2026 21:03",
+      "updatedAt": "17/12/2026 22:33",
       "driveFileUrl": ""
     },
     {
@@ -1013,7 +1011,7 @@
       "status": "Đang hoạt động",
       "photoUrl": "",
       "extra": {},
-      "updatedAt": "17/12/2026 21:03",
+      "updatedAt": "17/12/2026 22:33",
       "driveFileUrl": ""
     },
     {
@@ -1030,7 +1028,7 @@
       "status": "Đang hoạt động",
       "photoUrl": "",
       "extra": {},
-      "updatedAt": "17/12/2026 21:03",
+      "updatedAt": "17/12/2026 22:33",
       "driveFileUrl": ""
     },
     {
@@ -1047,7 +1045,7 @@
       "status": "Đang hoạt động",
       "photoUrl": "",
       "extra": {},
-      "updatedAt": "17/12/2026 21:03",
+      "updatedAt": "17/12/2026 22:33",
       "driveFileUrl": ""
     },
     {
@@ -1064,7 +1062,7 @@
       "status": "Đang hoạt động",
       "photoUrl": "",
       "extra": {},
-      "updatedAt": "17/12/2026 21:03",
+      "updatedAt": "17/12/2026 22:33",
       "driveFileUrl": ""
     },
     {
@@ -1081,7 +1079,7 @@
       "status": "Đang hoạt động",
       "photoUrl": "",
       "extra": {},
-      "updatedAt": "17/12/2026 21:03",
+      "updatedAt": "17/12/2026 22:33",
       "driveFileUrl": ""
     },
     {
@@ -1098,7 +1096,7 @@
       "status": "Đang hoạt động",
       "photoUrl": "",
       "extra": {},
-      "updatedAt": "17/12/2026 21:03",
+      "updatedAt": "17/12/2026 22:33",
       "driveFileUrl": ""
     },
     {
@@ -1115,7 +1113,7 @@
       "status": "Đang hoạt động",
       "photoUrl": "",
       "extra": {},
-      "updatedAt": "17/12/2026 21:03",
+      "updatedAt": "17/12/2026 22:33",
       "driveFileUrl": ""
     },
     {
@@ -1132,7 +1130,7 @@
       "status": "Đang hoạt động",
       "photoUrl": "",
       "extra": {},
-      "updatedAt": "17/12/2026 21:03",
+      "updatedAt": "17/12/2026 22:33",
       "driveFileUrl": ""
     },
     {
@@ -1149,7 +1147,7 @@
       "status": "Đang hoạt động",
       "photoUrl": "",
       "extra": {},
-      "updatedAt": "17/12/2026 21:03",
+      "updatedAt": "17/12/2026 22:33",
       "driveFileUrl": ""
     }
   ],
