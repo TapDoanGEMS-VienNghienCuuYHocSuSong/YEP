@@ -1778,7 +1778,7 @@
 
     function startSpin() {
       const yr = getYr();
-      const prizeId = document.getElementById('prizeSelect').value;
+      const prizeId = (document.getElementById('prizeSelect')?.value || '');
       const prize = yr.prizes.find(p => p.id === prizeId);
       if (!prize) return showToast('Vui lòng chọn giải thưởng', 'error');
       const used = yr.winners.filter(w => w.prizeId === prize.id).length;
@@ -1789,24 +1789,24 @@
 
       clearInterval(spinTimer);
       currentCandidate = null;
-      document.getElementById('winnerVerifyBar').classList.add('hidden');
-      document.getElementById('winnerVerifyBar').classList.remove('flex');
-      document.getElementById('spinStatusLabel').textContent = 'ĐANG QUAY SỐ NGẪU NHIÊN...';
+      document.getElementById('winnerVerifyBar')?.classList.add('hidden');
+      document.getElementById('winnerVerifyBar')?.classList.remove('flex');
+      { const _e = document.getElementById('spinStatusLabel'); if (_e) _e.textContent = 'ĐANG QUAY SỐ NGẪU NHIÊN...'; }
 
       let ticks = 0;
       const totalTicks = 26;
       spinTimer = setInterval(() => {
         const pick = pool[Math.floor(Math.random() * pool.length)];
-        document.getElementById('spinCodeDisplay').textContent = pick.code;
-        document.getElementById('spinNameDisplay').textContent = pick.name;
-        document.getElementById('spinSubDisplay').textContent = pick.ambLabel;
+        { const _e = document.getElementById('spinCodeDisplay'); if (_e) _e.textContent = pick.code; }
+        { const _e = document.getElementById('spinNameDisplay'); if (_e) _e.textContent = pick.name; }
+        { const _e = document.getElementById('spinSubDisplay'); if (_e) _e.textContent = pick.ambLabel; }
         ticks++;
         if (ticks >= totalTicks) {
           clearInterval(spinTimer);
           currentCandidate = pick;
-          document.getElementById('spinStatusLabel').textContent = '🎉 XIN CHÚC MỪNG KHÁCH MỜI MAY MẮN!';
-          document.getElementById('winnerVerifyBar').classList.remove('hidden');
-          document.getElementById('winnerVerifyBar').classList.add('flex');
+          { const _e = document.getElementById('spinStatusLabel'); if (_e) _e.textContent = '🎉 XIN CHÚC MỪNG KHÁCH MỜI MAY MẮN!'; }
+          document.getElementById('winnerVerifyBar')?.classList.remove('hidden');
+          document.getElementById('winnerVerifyBar')?.classList.add('flex');
           if (window.confetti) confetti({ particleCount: 90, spread: 70, origin: { y: 0.6 } });
         }
       }, 75);
@@ -1815,7 +1815,7 @@
     function confirmWinner() {
       if (!currentCandidate) return;
       const yr = getYr();
-      const prize = yr.prizes.find(p => p.id === document.getElementById('prizeSelect').value);
+      const prize = yr.prizes.find(p => p.id === (document.getElementById('prizeSelect')?.value || ''));
       if (!prize) return;
 
       const pObj = yr.participants.find(p => p.code === currentCandidate.code);
@@ -1832,8 +1832,8 @@
         time: new Date().toLocaleTimeString('vi-VN')
       });
       currentCandidate = null;
-      document.getElementById('winnerVerifyBar').classList.add('hidden');
-      document.getElementById('winnerVerifyBar').classList.remove('flex');
+      document.getElementById('winnerVerifyBar')?.classList.add('hidden');
+      document.getElementById('winnerVerifyBar')?.classList.remove('flex');
       saveState();
       renderAll();
       postToCmsApi({ action: 'saveWinner', pin: appState.adminPin, year: appState.activeYear, prizeId: prize.id, prizeName: prize.name, batch: prize.batch, code: yr.winners[0].code, name: yr.winners[0].name, phone: yr.winners[0].phone, ambLabel: yr.winners[0].ambLabel });
@@ -2186,13 +2186,87 @@
       });
 
       // Registration Submit
+      window.gemsSubmitGuestRegistration = async function(regPayload, opts) {
+        opts = opts || {};
+        const yr = getYr();
+        const submitBtn = opts.submitBtn || null;
+        const origBtnHtml = submitBtn ? submitBtn.innerHTML : '';
+        if (submitBtn) {
+          submitBtn.disabled = true;
+          submitBtn.textContent = 'Đang gửi & cấp mã dự thưởng...';
+        }
+        try {
+          const api = getApiUrl();
+          if (!api || !api.startsWith('https://')) {
+            showToast('Chưa cấu hình đường dẫn Google Sheet trong config.js!', 'error');
+            return false;
+          }
+          const resp = await postToCmsApi(regPayload);
+          if (!resp || (resp.status !== 'ok' && resp.status !== 'duplicate') || !resp.code) {
+            showToast((resp && resp.message) || 'Không thể kết nối Google Sheet để cấp mã lúc này. Vui lòng thử lại sau vài giây!', 'error');
+            return false;
+          }
+
+          const finalCode = String(resp.code).trim();
+          if (typeof resp.totalRegistrations === 'number') {
+            yr.serverTotalRegistrations = resp.totalRegistrations;
+            const pubEl = document.getElementById('pubStatTotal');
+            if (pubEl) pubEl.textContent = String(resp.totalRegistrations);
+          }
+
+          const codeEl = document.getElementById('ticketCodeDisplay');
+          const ownerEl = document.getElementById('ticketOwnerDisplay');
+          const ticketEl = document.getElementById('regSuccessTicket');
+          if (codeEl) codeEl.textContent = finalCode;
+          if (ownerEl) ownerEl.textContent = `${regPayload.name} · ${regPayload.ambLabel}`;
+          if (ticketEl) ticketEl.classList.remove('hidden');
+
+          if (resp.status === 'duplicate') {
+            showToast('Số điện thoại này đã đăng ký trước đó. Mã dự thưởng của bạn là: ' + finalCode);
+            if (ticketEl) ticketEl.scrollIntoView({ behavior: 'smooth', block: 'center' });
+            return true;
+          }
+
+          const existsIdx = yr.participants.findIndex(p => p.code === finalCode);
+          const rec = {
+            code: finalCode,
+            name: regPayload.name,
+            phone: regPayload.phone,
+            email: regPayload.email || '',
+            province: regPayload.province || '',
+            ambLabel: regPayload.ambLabel || '',
+            wish: regPayload.wish || '',
+            status: 'eligible'
+          };
+          if (existsIdx >= 0) yr.participants[existsIdx] = rec;
+          else yr.participants.unshift(rec);
+
+          try { saveState(); } catch (e) {}
+          try { renderAll(); } catch (e) {}
+
+          if (typeof opts.onSuccess === 'function') opts.onSuccess(finalCode);
+          showToast('Đăng ký thành công! Mã dự thưởng của bạn là ' + finalCode, 'success');
+          if (ticketEl) ticketEl.scrollIntoView({ behavior: 'smooth', block: 'center' });
+          if (typeof syncLiveFromSheet === 'function') syncLiveFromSheet(true);
+          return true;
+        } catch (err) {
+          showToast('Lỗi gửi đăng ký: ' + (err && err.message ? err.message : 'Vui lòng thử lại!'), 'error');
+          return false;
+        } finally {
+          if (submitBtn) {
+            submitBtn.disabled = false;
+            submitBtn.innerHTML = origBtnHtml;
+          }
+        }
+      };
+
       document.getElementById('registerForm').addEventListener('submit', async (e) => {
         e.preventDefault();
-        const yr = getActiveYearObj();
         const mode = document.getElementById('regAmbMode').value;
         if (!mode) {
           showToast('Vui lòng chọn Đại sứ mời hoặc Khách tự do trước khi đăng ký!', 'error');
-          document.getElementById('ambDropdownPanel')?.classList.remove('hidden'); document.getElementById('ambDropdownBtn')?.focus();
+          document.getElementById('ambDropdownPanel')?.classList.remove('hidden');
+          document.getElementById('ambDropdownBtn')?.focus();
           return;
         }
         const name = document.getElementById('regName').value.trim().toUpperCase();
@@ -2208,76 +2282,30 @@
           ambLabel = ref ? `Khách tự do (Mời bởi: ${ref})` : `Khách tự do (${ch})`;
         }
 
-        const submitBtn = document.querySelector('#registerForm button[type="submit"]');
-        const origBtnHtml = submitBtn ? submitBtn.innerHTML : '';
-        if (submitBtn) {
-          submitBtn.disabled = true;
-          submitBtn.textContent = 'Đang cấp mã dự thưởng...';
-        }
-
         const regPayload = {
           action: 'register',
           year: appState.activeYear,
-          name, phone,
+          name,
+          phone,
           email: document.getElementById('regEmail').value.trim(),
           province: document.getElementById('regProvince').value.trim(),
           ambLabel,
           wish: document.getElementById('regWish').value.trim()
         };
 
-        try {
-          const resp = await postToCmsApi(regPayload);
-          if (!resp || (resp.status !== 'ok' && resp.status !== 'duplicate') || !resp.code) {
-            showToast((resp && resp.message) || 'Không thể kết nối hệ thống cấp mã lúc này. Vui lòng thử lại sau vài giây!', 'error');
-            return;
+        await window.gemsSubmitGuestRegistration(regPayload, {
+          submitBtn: document.querySelector('#registerForm button[type="submit"]'),
+          onSuccess: () => {
+            document.getElementById('registerForm').reset();
+            document.getElementById('regAmbMode').value = '';
+            const disp = document.getElementById('ambSelectedDisplay');
+            if (disp) {
+              disp.textContent = '-- Bấm để mở bảng danh sách 46 Đại sứ / Khách tự do --';
+              disp.className = 'text-sm font-semibold text-slate-500 truncate';
+            }
+            document.getElementById('freeGuestExtraBox')?.classList.add('hidden');
           }
-
-          const finalCode = String(resp.code).trim();
-          if (typeof resp.totalRegistrations === 'number') {
-            yr.serverTotalRegistrations = resp.totalRegistrations;
-            const pubEl = document.getElementById('pubStatTotal');
-            if (pubEl) pubEl.textContent = String(resp.totalRegistrations);
-          }
-
-          if (resp.status === 'duplicate') {
-            document.getElementById('ticketCodeDisplay').textContent = finalCode;
-            document.getElementById('ticketOwnerDisplay').textContent = `${name} · ${ambLabel}`;
-            document.getElementById('regSuccessTicket').classList.remove('hidden');
-            showToast('Số điện thoại này đã đăng ký trước đó. Mã dự thưởng của bạn là: ' + finalCode);
-            return;
-          }
-
-          const existsIdx = yr.participants.findIndex(p => p.code === finalCode);
-          const rec = {
-            code: finalCode, name, phone,
-            email: regPayload.email,
-            province: regPayload.province,
-            ambLabel,
-            wish: regPayload.wish,
-            status: 'eligible'
-          };
-          if (existsIdx >= 0) yr.participants[existsIdx] = rec;
-          else yr.participants.unshift(rec);
-
-          saveState();
-          renderAll();
-
-          document.getElementById('ticketCodeDisplay').textContent = finalCode;
-          document.getElementById('ticketOwnerDisplay').textContent = `${name} · ${ambLabel}`;
-          document.getElementById('regSuccessTicket').classList.remove('hidden');
-          document.getElementById('registerForm').reset();
-          document.getElementById('regAmbMode').value = '';
-          document.getElementById('ambSelectedDisplay').textContent = '-- Bấm để mở bảng danh sách 46 Đại sứ / Khách tự do --';
-          document.getElementById('ambSelectedDisplay').className = 'text-sm font-semibold text-slate-500 truncate';
-          document.getElementById('freeGuestExtraBox').classList.add('hidden');
-          showToast('Đăng ký thành công! Mã dự thưởng của bạn là ' + finalCode);
-          if (typeof syncLiveFromSheet === 'function') syncLiveFromSheet(true);
-        } finally {
-          if (submitBtn) {
-            submitBtn.disabled = false;
-            submitBtn.innerHTML = origBtnHtml;
-          }
-        }
+        });
       });
 
       // Draw controls
@@ -2685,39 +2713,37 @@
         });
 
         // Đồng bộ hoàn toàn Popup Form 3D -> Form đăng ký chính (không nhân bản logic!)
-        document.getElementById('popupReg3DForm')?.addEventListener('submit', (e) => {
+        document.getElementById('popupReg3DForm')?.addEventListener('submit', async (e) => {
           e.preventDefault();
-          const map = [
-            ['mRegName', 'regName'],
-            ['mRegPhone', 'regPhone'],
-            ['mRegEmail', 'regEmail'],
-            ['mRegProvince', 'regProvince'],
-            ['mRegWish', 'regWish']
-          ];
-          map.forEach(([mId, mainId]) => {
-            const mEl = document.getElementById(mId);
-            const mainEl = document.getElementById(mainId);
-            if (mEl && mainEl) mainEl.value = mEl.value;
-          });
-          const mAmbVal = (document.getElementById('mRegAmbassador')?.value || '').trim();
-          if (mAmbVal && !mAmbVal.toLowerCase().includes('khách tự do')) {
-            const modeEl = document.getElementById('regAmbMode');
-            const nameEl = document.getElementById('regAmbName');
-            if (modeEl) modeEl.value = 'ambassador';
-            if (nameEl) nameEl.value = mAmbVal;
-          } else {
-            const modeEl = document.getElementById('regAmbMode');
-            const nameEl = document.getElementById('regAmbName');
-            if (modeEl) modeEl.value = 'other';
-            if (nameEl) nameEl.value = 'Khách tự do';
+          const name = (document.getElementById('mRegName')?.value || '').trim().toUpperCase();
+          const phone = (document.getElementById('mRegPhone')?.value || '').trim();
+          const ambLabel = (document.getElementById('mRegAmbassador')?.value || '').trim();
+          if (!name || !phone) {
+            if (typeof showToast === 'function') showToast('Vui lòng nhập đầy đủ Họ tên và Số điện thoại!', 'error');
+            return;
           }
-          regModal?.classList.add('hidden');
-          const mainForm = document.getElementById('registerForm') || document.querySelector('#panel-register form');
-          if (mainForm) {
-            if (typeof mainForm.requestSubmit === 'function') mainForm.requestSubmit();
-            else mainForm.dispatchEvent(new Event('submit', { cancelable: true, bubbles: true }));
-            const ticketWrap = document.getElementById('registerForm');
-            if (ticketWrap) ticketWrap.scrollIntoView({ behavior: 'smooth', block: 'center' });
+          if (!ambLabel) {
+            if (typeof showToast === 'function') showToast('Vui lòng chọn Đại sứ mời hoặc Khách mời tự do!', 'error');
+            return;
+          }
+          const regPayload = {
+            action: 'register',
+            year: (typeof appState !== 'undefined' && appState.activeYear) ? appState.activeYear : String(new Date().getFullYear()),
+            name,
+            phone,
+            email: (document.getElementById('mRegEmail')?.value || '').trim(),
+            province: (document.getElementById('mRegProvince')?.value || '').trim(),
+            ambLabel,
+            wish: (document.getElementById('mRegWish')?.value || '').trim()
+          };
+          const ok = await window.gemsSubmitGuestRegistration(regPayload, {
+            submitBtn: document.querySelector('#popupReg3DForm button[type="submit"]'),
+            onSuccess: () => {
+              document.getElementById('popupReg3DForm')?.reset();
+            }
+          });
+          if (ok && regModal) {
+            regModal.classList.add('hidden');
           }
         });
       }
@@ -2760,5 +2786,88 @@ window.addEventListener('DOMContentLoaded', function() {
   }
 });
 </script>
+
+<!-- Gợi ý chọn nhanh đầy đủ 63 Tỉnh/Thành phố cũ (+ Hoàng Sa, Trường Sa) cho cả form Đăng ký chính và Popup 3D -->
+<script>
+(function(){
+  const VN_63_PROVINCES = [
+    'An Giang', 'Bà Rịa - Vũng Tàu', 'Bạc Liêu', 'Bắc Giang', 'Bắc Kạn', 'Bắc Ninh', 'Bến Tre',
+    'Bình Dương', 'Bình Định', 'Bình Phước', 'Bình Thuận', 'Cà Mau', 'Cao Bằng', 'Thành phố Cần Thơ',
+    'Thành phố Đà Nẵng', 'Đắk Lắk', 'Đắk Nông', 'Điện Biên', 'Đồng Nai', 'Đồng Tháp', 'Gia Lai',
+    'Hà Giang', 'Hà Nam', 'Thành phố Hà Nội', 'Hà Tĩnh', 'Hải Dương', 'Thành phố Hải Phòng', 'Hậu Giang',
+    'Hòa Bình', 'Hưng Yên', 'Khánh Hòa', 'Kiên Giang', 'Kon Tum', 'Lai Châu', 'Lạng Sơn', 'Lào Cai',
+    'Lâm Đồng', 'Long An', 'Nam Định', 'Nghệ An', 'Ninh Bình', 'Ninh Thuận', 'Phú Thọ', 'Phú Yên',
+    'Quảng Bình', 'Quảng Nam', 'Quảng Ngãi', 'Quảng Ninh', 'Quảng Trị', 'Sóc Trăng', 'Sơn La',
+    'Tây Ninh', 'Thái Bình', 'Thái Nguyên', 'Thanh Hóa', 'Thừa Thiên Huế', 'Tiền Giang',
+    'Thành phố Hồ Chí Minh', 'Trà Vinh', 'Tuyên Quang', 'Vĩnh Long', 'Vĩnh Phúc', 'Yên Bái',
+    'Quần đảo Hoàng Sa (Đà Nẵng)', 'Quần đảo Trường Sa (Khánh Hòa)'
+  ];
+
+  function normViProv(s) {
+    return String(s || '').toLowerCase()
+      .normalize('NFD').replace(/[\u0300-\u036f]/g, '')
+      .replace(/đ/g, 'd').replace(/[^a-z0-9\s]/g, ' ').replace(/\s+/g, ' ').trim();
+  }
+
+  function attachProvinceAutocomplete(inputId) {
+    const inp = document.getElementById(inputId);
+    if (!inp || inp.dataset.provAcBound === '1') return;
+    inp.dataset.provAcBound = '1';
+    inp.setAttribute('autocomplete', 'off');
+    if (!inp.placeholder || inp.placeholder.includes('VD:')) {
+      inp.placeholder = 'Gõ tên tỉnh/thành để chọn nhanh (63 tỉnh thành)...';
+    }
+
+    const parent = inp.parentElement;
+    if (parent && getComputedStyle(parent).position === 'static') {
+      parent.style.position = 'relative';
+    }
+
+    const box = document.createElement('div');
+    box.id = inputId + '_suggestBox';
+    box.className = 'hidden absolute left-0 right-0 top-full mt-1 max-h-60 overflow-y-auto bg-white border-2 border-sky-200 rounded-xl shadow-2xl z-[120] divide-y divide-sky-50 text-left';
+    parent.appendChild(box);
+
+    function renderList(query) {
+      const q = normViProv(query);
+      const qAlias = q === 'hcm' || q === 'tphcm' || q === 'sai gon' || q === 'sg' ? 'ho chi minh'
+        : (q === 'hn' ? 'ha noi' : (q === 'dn' ? 'da nang' : (q === 'hp' ? 'hai phong' : (q === 'ct' ? 'can tho' : q))));
+      const matches = VN_63_PROVINCES.filter(p => !qAlias || normViProv(p).includes(qAlias));
+      if (matches.length === 0) {
+        box.innerHTML = '<div class="px-3.5 py-2.5 text-xs text-slate-500 font-medium">Không tìm thấy trong 63 tỉnh thành — bạn có thể giữ nguyên nội dung vừa nhập.</div>';
+      } else {
+        box.innerHTML = matches.map(p =>
+          `<button type="button" data-prov="${p.replace(/"/g, '&quot;')}" class="w-full text-left px-3.5 py-2.5 text-xs sm:text-sm font-semibold text-[#0C4A6E] hover:bg-sky-50 hover:text-[#0284C7] transition flex items-center justify-between gap-2"><span>${p}</span><span class="text-[11px] font-bold text-[#0284C7] shrink-0">Chọn</span></button>`
+        ).join('');
+        box.querySelectorAll('button[data-prov]').forEach(btn => {
+          btn.addEventListener('mousedown', (ev) => {
+            ev.preventDefault();
+            inp.value = btn.getAttribute('data-prov');
+            box.classList.add('hidden');
+          });
+        });
+      }
+      box.classList.remove('hidden');
+    }
+
+    inp.addEventListener('focus', () => renderList(inp.value));
+    inp.addEventListener('input', () => renderList(inp.value));
+    inp.addEventListener('keydown', (ev) => {
+      if (ev.key === 'Escape') box.classList.add('hidden');
+    });
+    document.addEventListener('click', (ev) => {
+      if (ev.target !== inp && !box.contains(ev.target)) {
+        box.classList.add('hidden');
+      }
+    });
+  }
+
+  window.addEventListener('DOMContentLoaded', function() {
+    attachProvinceAutocomplete('regProvince');
+    attachProvinceAutocomplete('mRegProvince');
+  });
+})();
+</script>
+
 </body>
 </html>
