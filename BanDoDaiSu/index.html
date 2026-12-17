@@ -222,7 +222,7 @@
             <input id="editShortCode" type="text" required class="w-full px-3 py-2 border border-slate-300 rounded-lg focus:outline-none focus:border-[#0B3D6B]" />
           </div>
           <div>
-            <label class="block text-xs font-bold text-slate-600 mb-1">Nhóm Tổng Đại Sứ</label>
+            <label class="block text-xs font-bold text-slate-600 mb-1">Cụm / Nhóm</label>
             <select id="editGroup" class="w-full px-3 py-2 border border-slate-300 rounded-lg focus:outline-none focus:border-[#0B3D6B]">
               <option value="Nhóm Tổng Đại Sứ 01">Nhóm Tổng Đại Sứ 01</option>
               <option value="Nhóm Tổng Đại Sứ 02">Nhóm Tổng Đại Sứ 02</option>
@@ -655,7 +655,7 @@
           shortCode: r.code || r['Mã rút gọn'] || '',
           fullCode: r.fullCode || r['Mã nhân viên'] || '',
           name: r.name || r['Họ và tên'] || '',
-          group: r.group || r['Nhóm Tổng Đại Sứ'] || 'Cụm Mới',
+          group: r.group || r['Cụm / Nhóm'] || 'Cụm Mới',
           year: String(r['Năm cập nhật'] || '2026'),
           province: r['Tỉnh / Thành phố (64 tỉnh cũ)'] || '',
           address: r['Địa chỉ chi tiết'] || '',

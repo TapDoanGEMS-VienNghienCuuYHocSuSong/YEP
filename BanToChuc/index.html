@@ -717,15 +717,15 @@
             <div class="space-y-2.5 text-xs">
               <div class="p-3 rounded-xl bg-sky-50/80 border border-sky-100 flex items-center justify-between">
                 <div><p class="font-extrabold text-[#0369A1]">Đợt 1 · 19:45</p><p class="text-slate-600">Quay thưởng Giải Khuyến Khích &amp; Khởi động</p></div>
-                <span class="px-2.5 py-1 rounded-lg bg-[#0284C7] text-white font-bold">19:45</span>
+                <span class="px-2.5 py-1 rounded-lg bg-[#0284C7] text-white font-bold">20:09</span>
               </div>
               <div class="p-3 rounded-xl bg-sky-50/80 border border-sky-100 flex items-center justify-between">
                 <div><p class="font-extrabold text-[#0369A1]">Đợt 2 · 20:15</p><p class="text-slate-600">Quay thưởng Giải Ba &amp; Giải Nhì</p></div>
-                <span class="px-2.5 py-1 rounded-lg bg-[#0284C7] text-white font-bold">20:15</span>
+                <span class="px-2.5 py-1 rounded-lg bg-[#0284C7] text-white font-bold">20:44</span>
               </div>
               <div class="p-3 rounded-xl bg-sky-50/80 border border-sky-100 flex items-center justify-between">
                 <div><p class="font-extrabold text-[#0369A1]">Đợt 3 · 21:00</p><p class="text-slate-600">Quay thưởng Giải Nhất &amp; Giải Đặc Biệt</p></div>
-                <span class="px-2.5 py-1 rounded-lg bg-[#0284C7] text-white font-bold">21:00</span>
+                <span class="px-2.5 py-1 rounded-lg bg-[#0284C7] text-white font-bold">21:18</span>
               </div>
             </div>
           </div>
@@ -1897,8 +1897,11 @@
           activeArchives = data.archives;
         }
         if (Array.isArray(data.ambassadors) && data.ambassadors.length > 0) {
-          activeAmbassadors = data.ambassadors;
+          activeAmbassadors = data.ambassadors.map(a => Object.assign({}, a, {
+            group: String(a.group || '').replace(/^Cụm\s*/i, 'Nhóm Tổng Đại Sứ ')
+          }));
           renderAmbassadorTable(document.getElementById('ambTableSearch')?.value || '');
+          if (typeof window.syncModalAmbassadorSelect === 'function') window.syncModalAmbassadorSelect();
         }
         if (Array.isArray(data.prizes) && data.prizes.length > 0) {
           yr.prizes = data.prizes;
@@ -2088,17 +2091,17 @@
           switchTab('register');
           showToast('Đã thoát chế độ Ban Tổ Chức – Trở về giao diện Khách mời');
         } else {
-          document.getElementById('adminPinInput').value = '';
+          { const _el = document.getElementById('adminPinInput'); if (_el) _el.value = ''; }
           const m = document.getElementById('adminLoginModal');
           m.classList.remove('hidden');
           m.classList.add('flex');
-          document.getElementById('adminPinInput').focus();
+          document.getElementById('adminPinInput')?.focus();
         }
       });
 
       document.getElementById('btnCloseLoginModal')?.addEventListener('click', () => {
-        document.getElementById('adminLoginModal').classList.add('hidden');
-        document.getElementById('adminLoginModal').classList.remove('flex');
+        document.getElementById('adminLoginModal')?.classList.add('hidden');
+        document.getElementById('adminLoginModal')?.classList.remove('flex');
       });
 
       document.getElementById('adminLoginForm')?.addEventListener('submit', async (e) => {
@@ -2189,7 +2192,7 @@
         const mode = document.getElementById('regAmbMode').value;
         if (!mode) {
           showToast('Vui lòng chọn Đại sứ mời hoặc Khách tự do trước khi đăng ký!', 'error');
-          const dp = document.getElementById('ambDropdownPanel'); if (dp) dp.classList.remove('hidden');
+          document.getElementById('ambDropdownPanel')?.classList.remove('hidden'); document.getElementById('ambDropdownBtn')?.focus();
           return;
         }
         const name = document.getElementById('regName').value.trim().toUpperCase();
@@ -2445,13 +2448,9 @@
             <input id="mRegProvince" type="text" placeholder="Ví dụ: TP. Hồ Chí Minh, Hà Nội..." class="input-3d-modal w-full px-3.5 py-2.5 text-sm font-semibold text-[#0C4A6E]" />
           </div>
         </div>
-        <div class="relative">
+        <div>
           <label for="mRegAmbassador" class="block text-xs font-extrabold uppercase tracking-wider text-[#0369A1] mb-1">Người giới thiệu / Đại sứ GEMS *</label>
-          <div class="relative">
-            <input id="mRegAmbassador" type="text" required autocomplete="off" placeholder="Gõ tên Đại sứ để chọn nhanh hoặc chọn Khách tự do..." class="input-3d-modal w-full px-3.5 py-2.5 pr-9 text-sm font-bold text-[#0C4A6E]" />
-            <button type="button" id="btnToggleModalAmbList" aria-label="Mở danh sách Đại sứ" class="absolute right-2.5 top-1/2 -translate-y-1/2 text-[#0284C7] font-black text-xs px-1.5 py-1 rounded-lg hover:bg-sky-100">▼</button>
-          </div>
-          <div id="mRegAmbSuggestBox" class="hidden absolute left-0 right-0 top-full mt-1 max-h-56 overflow-y-auto bg-white border-2 border-sky-200 rounded-xl shadow-2xl z-[120] divide-y divide-sky-50"></div>
+          <select id="mRegAmbassador" required class="input-3d-modal w-full px-3.5 py-2.5 text-sm font-bold text-[#0C4A6E]"></select>
         </div>
         <div>
           <label for="mRegWish" class="block text-xs font-extrabold uppercase tracking-wider text-[#0369A1] mb-1">Lời chúc năm mới</label>
@@ -2620,77 +2619,27 @@
         el.textContent = realCount;
       }
 
-      
-      // Danh sách Đại sứ đồng bộ cho Popup Đăng ký 3D (gõ trực tiếp hoặc chọn từ bảng gợi ý)
-      function getPopupAmbassadorsList() {
-        if (typeof appState !== 'undefined' && Array.isArray(appState.ambassadors) && appState.ambassadors.length) {
-          return appState.ambassadors;
-        }
-        if (typeof AMBASSADORS_MASTER !== 'undefined' && Array.isArray(AMBASSADORS_MASTER)) {
-          return AMBASSADORS_MASTER;
-        }
-        return [];
-      }
-
-      function normViPopup(str) {
-        return String(str || '').toLowerCase()
-          .normalize('NFD').replace(/[\u0300-\u036f]/g, '')
-          .replace(/đ/g, 'd').replace(/\s+/g, ' ').trim();
-      }
-
-      function renderModalAmbSuggest(query) {
-        const box = document.getElementById('mRegAmbSuggestBox');
-        const inp = document.getElementById('mRegAmbassador');
-        if (!box || !inp) return;
-        const q = normViPopup(query);
-        const list = getPopupAmbassadorsList();
-        const filtered = list.filter(a => {
-          if (!q) return true;
-          const hay = normViPopup((a.code || '') + ' ' + (a.name || '') + ' ' + (a.group || ''));
-          return hay.includes(q);
-        });
-        let html = '<button type="button" data-amb-val="Khách tự do (Tự biết đến chương trình)" class="w-full text-left px-3.5 py-2.5 text-xs font-extrabold text-[#0284C7] bg-sky-50/80 hover:bg-sky-100 flex items-center justify-between gap-2"><span>Khách tự do (Tự biết đến chương trình)</span><span class="px-2 py-0.5 rounded-full bg-white border border-sky-200 text-[10px]">Khác</span></button>';
-        if (filtered.length === 0) {
-          html += '<div class="px-3.5 py-2.5 text-xs text-slate-500">Không có tên trùng trong danh sách — bạn vẫn có thể giữ nguyên tên vừa gõ để đăng ký.</div>';
-        } else {
-          html += filtered.map(a => {
-            const label = (a.code ? a.code + ' – ' : '') + (a.name || '') + (a.group ? ' (' + a.group + ')' : '');
-            const safeVal = label.replace(/"/g, '&quot;');
-            return '<button type="button" data-amb-val="' + safeVal + '" class="w-full text-left px-3.5 py-2 hover:bg-sky-50 text-xs flex items-center justify-between gap-2"><span class="font-bold text-[#0C4A6E]">' + (a.code ? '<span class="font-mono text-[#0284C7] mr-1.5">' + a.code + '</span>' : '') + (a.name || '') + '</span><span class="text-[11px] font-semibold text-slate-500 shrink-0">' + (a.group || '') + '</span></button>';
-          }).join('');
-        }
-        box.innerHTML = html;
-        box.classList.remove('hidden');
-        box.querySelectorAll('button[data-amb-val]').forEach(btn => {
-          btn.addEventListener('mousedown', (ev) => {
-            ev.preventDefault();
-            inp.value = btn.getAttribute('data-amb-val') || '';
-            box.classList.add('hidden');
-          });
-        });
-      }
-
       function syncModalAmbassadorSelect() {
-        const inp = document.getElementById('mRegAmbassador');
-        const box = document.getElementById('mRegAmbSuggestBox');
-        const btnToggle = document.getElementById('btnToggleModalAmbList');
-        if (!inp || !box || inp.dataset.ambBound === '1') return;
-        inp.dataset.ambBound = '1';
-        inp.addEventListener('focus', () => renderModalAmbSuggest(inp.value));
-        inp.addEventListener('click', () => renderModalAmbSuggest(inp.value));
-        inp.addEventListener('input', () => renderModalAmbSuggest(inp.value));
-        inp.addEventListener('blur', () => setTimeout(() => box.classList.add('hidden'), 180));
-        if (btnToggle) {
-          btnToggle.addEventListener('click', () => {
-            if (box.classList.contains('hidden')) {
-              inp.focus();
-              renderModalAmbSuggest('');
-            } else {
-              box.classList.add('hidden');
-            }
-          });
+        const modSel = document.getElementById('mRegAmbassador');
+        if (!modSel) return;
+        const prevVal = modSel.value;
+        const list = (typeof activeAmbassadors !== 'undefined' && Array.isArray(activeAmbassadors) && activeAmbassadors.length > 0)
+          ? activeAmbassadors
+          : (typeof AMBASSADORS_MASTER !== 'undefined' ? AMBASSADORS_MASTER : []);
+        const opts = ['<option value="">-- Chọn Đại sứ mời hoặc Khách tự do --</option>'];
+        opts.push('<option value="KHÁC – Khách mời tự do">KHÁC – Người tham gia tự do / Khách mời ngoài danh sách</option>');
+        list.forEach(a => {
+          const grp = String(a.group || '').replace(/^Cụm\s*/i, 'Nhóm Tổng Đại Sứ ');
+          const label = `${a.code} · ${a.name}${grp ? ' (' + grp + ')' : ''}`;
+          const esc = label.replace(/"/g, '&quot;');
+          opts.push(`<option value="${esc}">${label}</option>`);
+        });
+        modSel.innerHTML = opts.join('');
+        if (prevVal && Array.from(modSel.options).some(o => o.value === prevVal)) {
+          modSel.value = prevVal;
         }
       }
+      window.syncModalAmbassadorSelect = syncModalAmbassadorSelect;
 
       function initV12Popups() {
         const invModal = document.getElementById('invitationPopupModal');
@@ -2736,81 +2685,39 @@
         });
 
         // Đồng bộ hoàn toàn Popup Form 3D -> Form đăng ký chính (không nhân bản logic!)
-        document.getElementById('popupReg3DForm')?.addEventListener('submit', async (e) => {
+        document.getElementById('popupReg3DForm')?.addEventListener('submit', (e) => {
           e.preventDefault();
-          const name = (document.getElementById('mRegName')?.value || '').trim().toUpperCase();
-          const phone = (document.getElementById('mRegPhone')?.value || '').trim();
-          const email = (document.getElementById('mRegEmail')?.value || '').trim();
-          const province = (document.getElementById('mRegProvince')?.value || '').trim();
-          const ambLabel = (document.getElementById('mRegAmbassador')?.value || '').trim() || 'Khách tự do';
-          const wish = (document.getElementById('mRegWish')?.value || '').trim();
-
-          if (!name || !phone) {
-            if (typeof showToast === 'function') showToast('Vui lòng nhập đầy đủ Họ tên và Số điện thoại!', 'error');
-            return;
+          const map = [
+            ['mRegName', 'regName'],
+            ['mRegPhone', 'regPhone'],
+            ['mRegEmail', 'regEmail'],
+            ['mRegProvince', 'regProvince'],
+            ['mRegWish', 'regWish']
+          ];
+          map.forEach(([mId, mainId]) => {
+            const mEl = document.getElementById(mId);
+            const mainEl = document.getElementById(mainId);
+            if (mEl && mainEl) mainEl.value = mEl.value;
+          });
+          const mAmbVal = (document.getElementById('mRegAmbassador')?.value || '').trim();
+          if (mAmbVal && !mAmbVal.toLowerCase().includes('khách tự do')) {
+            const modeEl = document.getElementById('regAmbMode');
+            const nameEl = document.getElementById('regAmbName');
+            if (modeEl) modeEl.value = 'ambassador';
+            if (nameEl) nameEl.value = mAmbVal;
+          } else {
+            const modeEl = document.getElementById('regAmbMode');
+            const nameEl = document.getElementById('regAmbName');
+            if (modeEl) modeEl.value = 'other';
+            if (nameEl) nameEl.value = 'Khách tự do';
           }
-
-          const btn = document.querySelector('#popupReg3DForm button[type="submit"]');
-          const origTxt = btn ? btn.innerHTML : '';
-          if (btn) {
-            btn.disabled = true;
-            btn.textContent = 'Đang cấp mã dự thưởng...';
-          }
-
-          const regPayload = {
-            action: 'register',
-            year: (typeof appState !== 'undefined' && appState.activeYear) ? appState.activeYear : String(new Date().getFullYear()),
-            name, phone, email, province, ambLabel, wish
-          };
-
-          try {
-            const resp = await postToCmsApi(regPayload);
-            if (!resp || (resp.status !== 'ok' && resp.status !== 'duplicate') || !resp.code) {
-              if (typeof showToast === 'function') {
-                showToast((resp && resp.message) || 'Không thể kết nối hệ thống cấp mã lúc này. Vui lòng thử lại sau vài giây!', 'error');
-              }
-              return;
-            }
-
-            const finalCode = String(resp.code).trim();
-            const yr = typeof getActiveYearObj === 'function' ? getActiveYearObj() : null;
-            if (yr && typeof resp.totalRegistrations === 'number') {
-              yr.serverTotalRegistrations = resp.totalRegistrations;
-              const pubEl = document.getElementById('pubStatTotal');
-              if (pubEl) pubEl.textContent = String(resp.totalRegistrations);
-            }
-            if (yr && resp.status === 'ok') {
-              const rec = { code: finalCode, name, phone, email, province, ambLabel, wish, status: 'eligible' };
-              const idx = yr.participants.findIndex(p => p.code === finalCode);
-              if (idx >= 0) yr.participants[idx] = rec;
-              else yr.participants.unshift(rec);
-              if (typeof saveState === 'function') saveState();
-              if (typeof renderAll === 'function') renderAll();
-            }
-
-            const codeEl = document.getElementById('ticketCodeDisplay');
-            const ownerEl = document.getElementById('ticketOwnerDisplay');
-            const ticketCard = document.getElementById('regSuccessTicket');
-            if (codeEl) codeEl.textContent = finalCode;
-            if (ownerEl) ownerEl.textContent = name + ' · ' + ambLabel;
-            if (ticketCard) ticketCard.classList.remove('hidden');
-
-            document.getElementById('popupReg3DForm')?.reset();
-            regModal?.classList.add('hidden');
-            if (typeof switchTab === 'function') switchTab('register');
-            if (ticketCard) ticketCard.scrollIntoView({ behavior: 'smooth', block: 'center' });
-
-            if (typeof showToast === 'function') {
-              showToast(resp.status === 'duplicate'
-                ? ('Số điện thoại này đã đăng ký trước đó. Mã dự thưởng của bạn là: ' + finalCode)
-                : ('Đăng ký thành công! Mã dự thưởng của bạn là ' + finalCode));
-            }
-            if (typeof syncLiveFromSheet === 'function') syncLiveFromSheet(true);
-          } finally {
-            if (btn) {
-              btn.disabled = false;
-              btn.innerHTML = origTxt;
-            }
+          regModal?.classList.add('hidden');
+          const mainForm = document.getElementById('registerForm') || document.querySelector('#panel-register form');
+          if (mainForm) {
+            if (typeof mainForm.requestSubmit === 'function') mainForm.requestSubmit();
+            else mainForm.dispatchEvent(new Event('submit', { cancelable: true, bubbles: true }));
+            const ticketWrap = document.getElementById('registerForm');
+            if (ticketWrap) ticketWrap.scrollIntoView({ behavior: 'smooth', block: 'center' });
           }
         });
       }

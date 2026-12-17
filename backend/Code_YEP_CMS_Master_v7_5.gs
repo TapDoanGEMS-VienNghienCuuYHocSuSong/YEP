@@ -944,7 +944,7 @@ function initAmbassadorSchemaTab_(ss) {
       ['cccd', 'Số Căn cước công dân (CCCD)', 'text', 'TRUE', 'TRUE', '', 'Nhập đủ 12 số Căn cước công dân'],
       ['zalo', 'Số Zalo / Link Facebook', 'text', 'FALSE', 'TRUE', '', 'Nhập số Zalo hoặc link Facebook cá nhân'],
       ['address', 'Địa chỉ chi tiết (Phường/Xã, Quận/Huyện)', 'text', 'FALSE', 'TRUE', '', 'Ví dụ: TP. Thủ Đức, TP. Hồ Chí Minh'],
-      ['roleTitle', 'Vai trò / Cấp bậc Đại sứ', 'select', 'FALSE', 'TRUE', 'Đại Sứ GEMS|Tân Đại Sứ|Trưởng Nhóm Tổng Đại Sứ|Ban Điều Hành', 'Chọn vai trò hiện tại'],
+      ['roleTitle', 'Vai trò / Cấp bậc Đại sứ', 'select', 'FALSE', 'TRUE', 'Đại Sứ GEMS|Tân Đại Sứ|Trưởng Nhóm Tổng Đại Sứ / TS|Ban Điều Hành', 'Chọn vai trò hiện tại'],
       ['note', 'Ghi chú / Thông điệp năm mới', 'textarea', 'FALSE', 'TRUE', '', 'Chia sẻ ngắn gọn hoặc định hướng năm mới']
     ];
     s.getRange(2, 1, defaults.length, 7).setValues(defaults);
