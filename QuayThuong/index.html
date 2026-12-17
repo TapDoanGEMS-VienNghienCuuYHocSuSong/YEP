@@ -1112,5 +1112,24 @@
       });
     });
   </script>
+
+<!-- Thanh kiểm tra nhanh dành riêng cho Ban Tổ Chức (chỉ hiện trên máy đã đăng nhập BTC) -->
+<script>
+(function(){
+  try {
+    if (localStorage.getItem('gems_btc_logged_in') === '1' && localStorage.getItem('gems_btc_pin')) {
+      window.addEventListener('DOMContentLoaded', function() {
+        if (document.getElementById('gemsBtcInspectBar')) return;
+        const bar = document.createElement('div');
+        bar.id = 'gemsBtcInspectBar';
+        bar.style.cssText = 'position:fixed;bottom:14px;right:14px;z-index:9999;display:flex;flex-wrap:wrap;align-items:center;gap:8px;background:rgba(12,74,110,0.95);color:#fff;padding:8px 14px;border-radius:9999px;border:1.5px solid #F5D061;box-shadow:0 10px 28px rgba(0,0,0,0.35);font-family:Inter,sans-serif;font-size:12px;font-weight:700;backdrop-filter:blur(8px);';
+        bar.innerHTML = '<span style="color:#FCE8A6;">Chế độ kiểm tra BTC</span>'
+          + '<a href="../BanToChuc/" style="background:linear-gradient(180deg,#FCE8A6,#E5B946);color:#07193D;padding:5px 12px;border-radius:9999px;text-decoration:none;font-weight:900;">Về Cổng Ban Tổ Chức</a>';
+        document.body.appendChild(bar);
+      });
+    }
+  } catch (e) {}
+})();
+</script>
 </body>
 </html>
