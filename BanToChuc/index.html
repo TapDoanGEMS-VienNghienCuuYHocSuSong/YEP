@@ -310,6 +310,156 @@
   </style>
 
   <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:ital,wght@0,400;0,500;0,600;0,700;0,800;0,900;1,400;1,500&display=swap" rel="stylesheet" />
+  <link rel="icon" type="image/png" href="../assets/gems_logo.png" />
+  <link rel="apple-touch-icon" href="../assets/gems_logo.png" />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;800;900&display=swap" rel="stylesheet" />
+
+<style id="gemsPillHeaderStyle">
+  /* Header Nav Pill-Bar phong cách hiện đại đồng bộ mọi trang */
+  .gems-nav-pillbar {
+    display: inline-flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    gap: 4px;
+    background: #f8fafc;
+    border: 1px solid #e2e8f0;
+    border-radius: 9999px;
+    padding: 5px 6px;
+    box-shadow: 0 2px 10px rgba(15, 23, 42, 0.05);
+    max-width: 100%;
+  }
+  .gems-nav-pillbar .nav-tab-3d,
+  header .nav-tab-3d {
+    background: transparent !important;
+    border: 1px solid transparent !important;
+    border-radius: 9999px !important;
+    color: #1e293b !important;
+    font-weight: 600 !important;
+    box-shadow: none !important;
+    padding: 8px 16px !important;
+    transform: none !important;
+    transition: background-color 0.2s ease, color 0.2s ease, box-shadow 0.2s ease !important;
+    text-decoration: none !important;
+  }
+  .gems-nav-pillbar .nav-tab-3d svg,
+  .gems-nav-pillbar .nav-tab-3d i,
+  header .nav-tab-3d svg,
+  header .nav-tab-3d i {
+    color: #0284c7 !important;
+    stroke: #0284c7;
+  }
+  .gems-nav-pillbar .nav-tab-3d:hover,
+  header .nav-tab-3d:hover {
+    background: rgba(2, 132, 199, 0.07) !important;
+    color: #0284c7 !important;
+    transform: none !important;
+    box-shadow: none !important;
+  }
+  .gems-nav-pillbar .nav-tab-3d.active,
+  header .nav-tab-3d.active {
+    background: #ffffff !important;
+    color: #0284c7 !important;
+    font-weight: 700 !important;
+    border-color: #e2e8f0 !important;
+    box-shadow: 0 3px 12px rgba(15, 23, 42, 0.09), 0 1px 3px rgba(2, 132, 199, 0.08) !important;
+    transform: none !important;
+  }
+  .gems-nav-pillbar .nav-tab-3d.active svg,
+  .gems-nav-pillbar .nav-tab-3d.active i,
+  header .nav-tab-3d.active svg,
+  header .nav-tab-3d.active i {
+    color: #0284c7 !important;
+  }
+  @media (max-width: 640px) {
+    .gems-nav-pillbar {
+      border-radius: 20px;
+      padding: 6px;
+    }
+    .gems-nav-pillbar .nav-tab-3d,
+    header .nav-tab-3d {
+      padding: 7px 12px !important;
+      font-size: 12px !important;
+    }
+  }
+  /* Inline Red Field Validation */
+  .gems-input-invalid {
+    border-color: #dc2626 !important;
+    box-shadow: 0 0 0 3px rgba(220, 38, 38, 0.16) !important;
+    background-color: #fef2f2 !important;
+  }
+  .gems-field-error {
+    color: #dc2626;
+    font-size: 12px;
+    font-weight: 700;
+    margin-top: 5px;
+    line-height: 1.35;
+    display: flex;
+    align-items: center;
+    gap: 4px;
+  }
+  /* Pagination & Guest Honor Cards (embedded zero-lag tab) */
+  .font-royal { font-family: 'Playfair Display', 'Be Vietnam Pro', Georgia, serif; }
+  .guest-honor-card {
+    background: linear-gradient(155deg, rgba(16, 36, 82, 0.96) 0%, rgba(11, 27, 63, 0.98) 100%);
+    border: 1.5px solid rgba(243, 212, 128, 0.55);
+    border-radius: 18px;
+    box-shadow: 0 12px 28px rgba(0, 0, 0, 0.35), inset 0 1px 0 rgba(255, 245, 200, 0.28);
+    transition: transform 0.22s ease, border-color 0.22s ease, box-shadow 0.22s ease;
+  }
+  .guest-honor-card:hover {
+    transform: translateY(-3px);
+    border-color: rgba(252, 232, 166, 0.92);
+    box-shadow: 0 16px 34px rgba(0, 0, 0, 0.45), 0 0 18px rgba(243, 212, 128, 0.22);
+  }
+  .gold-divider {
+    width: 48px;
+    height: 2px;
+    background: linear-gradient(90deg, transparent, #F3D480, transparent);
+    margin: 0 auto;
+  }
+  .year-pill {
+    background: rgba(15, 23, 42, 0.72);
+    border: 1.5px solid rgba(243, 212, 128, 0.45);
+    color: #FDE68A;
+    transition: all 0.2s ease;
+  }
+  .year-pill:hover { border-color: #FCE8A6; background: rgba(15, 23, 42, 0.9); }
+  .year-pill.active {
+    background: linear-gradient(135deg, #FCE8A6 0%, #EAB308 100%);
+    color: #0B1B3F;
+    border-color: #FEF08A;
+    box-shadow: 0 4px 16px rgba(234, 179, 8, 0.45);
+  }
+  .gems-page-btn {
+    min-width: 38px;
+    height: 38px;
+    padding: 0 12px;
+    border-radius: 9999px;
+    font-size: 13px;
+    font-weight: 800;
+    border: 1.5px solid rgba(243, 212, 128, 0.5);
+    background: rgba(15, 23, 42, 0.78);
+    color: #FEF3C7;
+    transition: all 0.18s ease;
+    cursor: pointer;
+  }
+  .gems-page-btn:hover:not(:disabled) {
+    background: rgba(243, 212, 128, 0.22);
+    border-color: #FCE8A6;
+  }
+  .gems-page-btn.active {
+    background: linear-gradient(135deg, #FCE8A6 0%, #EAB308 100%);
+    color: #0B1B3F;
+    border-color: #FEF08A;
+    box-shadow: 0 4px 14px rgba(234, 179, 8, 0.45);
+  }
+  .gems-page-btn:disabled {
+    opacity: 0.4;
+    cursor: not-allowed;
+  }
+</style>
+
 </head>
 <body class="bg-white min-h-screen antialiased overflow-x-hidden">
   <!-- Toast Container -->
@@ -340,7 +490,8 @@
     </div>
 
     <!-- Clean Centered Navigation Bar (Guests see ONLY 2 clean tabs; Admin controls appear ONLY after BTC login) -->
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 pb-3 pt-1 flex flex-wrap items-center justify-center gap-2">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 pb-3 pt-1 flex items-center justify-center">
+      <div class="gems-nav-pillbar">
       <button type="button" data-tab="register" class="nav-tab-3d active inline-flex items-center gap-1.5 px-4 py-2 rounded-xl text-xs sm:text-sm font-bold">
         <i data-lucide="user-plus" class="w-4 h-4"></i> Đăng ký tham dự
       </button>
@@ -406,6 +557,7 @@
         <a href="../QuayThuong/?btc=1" class="px-3 py-1 rounded-lg bg-white border border-sky-200 text-[#0369A1] hover:bg-sky-100 transition">Sân khấu Quay thưởng</a>
         <a href="../BanDoDaiSu/?btc=1" class="px-3 py-1 rounded-lg bg-white border border-sky-200 text-[#0369A1] hover:bg-sky-100 transition">Bản đồ Đại sứ</a>
         <a href="../DieuPhoiVideo/?btc=1" class="px-3 py-1 rounded-lg bg-white border border-sky-200 text-[#0369A1] hover:bg-sky-100 transition">Điều phối Video</a>
+      </div>
       </div>
     </div>
   </header>
@@ -1341,6 +1493,7 @@
       } catch (e) {}
     }
 
+    window.switchTab = switchTab;
     function switchTab(tabId) {
       const adminOnly = ['overview', 'draw', 'lists', 'settings'];
       if (adminOnly.includes(tabId) && appState.role !== 'admin') {
@@ -2903,6 +3056,379 @@ window.addEventListener('DOMContentLoaded', function() {
     attachProvinceAutocomplete('regProvince');
     attachProvinceAutocomplete('mRegProvince');
   });
+})();
+</script>
+
+
+<script id="gemsV21UxRuntime">
+(function() {
+  // 1. Always bust cache on GitHub invitation & prize images so newly uploaded images appear immediately
+  const CACHE_BUST = 'v=' + Date.now();
+  function refreshGitHubImages() {
+    document.querySelectorAll('img').forEach(img => {
+      const src = img.getAttribute('src') || '';
+      if (src.includes('assets/thu_moi_gems_2026.jpg') || src.includes('assets/prizes/')) {
+        const clean = src.split('?')[0];
+        img.setAttribute('src', clean + '?' + CACHE_BUST);
+      }
+    });
+  }
+
+  // 2. Real-time inline red validation for Name, Phone, Email on BOTH main form & 3D popup form
+  const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
+  const VN_PHONE_RE = /^(0[35789]\d{8}|84[35789]\d{8})$/;
+
+  function getOrCreateErrorEl(input) {
+    if (!input || !input.parentNode) return null;
+    let err = input.parentNode.querySelector('.gems-field-error[data-for="' + input.id + '"]');
+    if (!err) {
+      err = document.createElement('p');
+      err.className = 'gems-field-error hidden';
+      err.setAttribute('data-for', input.id);
+      input.insertAdjacentElement('afterend', err);
+    }
+    return err;
+  }
+
+  function setFieldError(input, msg) {
+    if (!input) return true;
+    const err = getOrCreateErrorEl(input);
+    if (msg) {
+      input.classList.add('gems-input-invalid');
+      if (err) { err.textContent = msg; err.classList.remove('hidden'); }
+      return false;
+    } else {
+      input.classList.remove('gems-input-invalid');
+      if (err) { err.textContent = ''; err.classList.add('hidden'); }
+      return true;
+    }
+  }
+
+  function validateNameInput(input) {
+    if (!input) return true;
+    const v = String(input.value || '').trim();
+    if (!v) return setFieldError(input, 'Vui lòng nhập Họ và tên người tham dự.');
+    if (v.length < 2 || !/[A-Za-zÀ-ỹà-ỹ]/.test(v) || /^\d+$/.test(v)) {
+      return setFieldError(input, 'Họ và tên không hợp lệ (cần ít nhất 2 ký tự chữ cái).');
+    }
+    return setFieldError(input, '');
+  }
+
+  function validatePhoneInput(input) {
+    if (!input) return true;
+    const raw = String(input.value || '').trim();
+    const digits = raw.replace(/\D/g, '');
+    if (!raw) return setFieldError(input, 'Vui lòng nhập Số điện thoại / Zalo.');
+    if (!VN_PHONE_RE.test(digits)) {
+      return setFieldError(input, 'Số điện thoại không hợp lệ (cần đúng 10 số bắt đầu bằng 03, 05, 07, 08, 09).');
+    }
+    return setFieldError(input, '');
+  }
+
+  function validateEmailInput(input) {
+    if (!input) return true;
+    const v = String(input.value || '').trim();
+    if (!v) return setFieldError(input, ''); // Email optional; if entered must be valid
+    if (!EMAIL_RE.test(v)) {
+      return setFieldError(input, 'Định dạng email không hợp lệ (ví dụ: tenban@gmail.com).');
+    }
+    return setFieldError(input, '');
+  }
+
+  function validateFormGroup(prefix) {
+    const nameEl = document.getElementById(prefix === 'main' ? 'regName' : 'mRegName');
+    const phoneEl = document.getElementById(prefix === 'main' ? 'regPhone' : 'mRegPhone');
+    const emailEl = document.getElementById(prefix === 'main' ? 'regEmail' : 'mRegEmail');
+    const ok1 = validateNameInput(nameEl);
+    const ok2 = validatePhoneInput(phoneEl);
+    const ok3 = validateEmailInput(emailEl);
+    if (!ok1 && nameEl) { nameEl.focus(); return false; }
+    if (!ok2 && phoneEl) { phoneEl.focus(); return false; }
+    if (!ok3 && emailEl) { emailEl.focus(); return false; }
+    return true;
+  }
+  window.gemsValidateRegForm = validateFormGroup;
+
+  function bindValidationInputs() {
+    [
+      ['regName', validateNameInput],
+      ['regPhone', validatePhoneInput],
+      ['regEmail', validateEmailInput],
+      ['mRegName', validateNameInput],
+      ['mRegPhone', validatePhoneInput],
+      ['mRegEmail', validateEmailInput]
+    ].forEach(([id, fn]) => {
+      const el = document.getElementById(id);
+      if (!el || el.dataset.valBound) return;
+      el.dataset.valBound = '1';
+      el.addEventListener('blur', () => fn(el));
+      el.addEventListener('input', () => {
+        if (el.classList.contains('gems-input-invalid') || String(el.value || '').trim().length >= 3) {
+          fn(el);
+        }
+      });
+    });
+
+    // Capture-phase validation guard on both forms so invalid phone/email NEVER submits
+    ['registerForm', 'popupReg3DForm'].forEach(formId => {
+      const form = document.getElementById(formId);
+      if (!form || form.dataset.valFormBound) return;
+      form.dataset.valFormBound = '1';
+      form.setAttribute('novalidate', 'novalidate');
+      form.addEventListener('submit', (e) => {
+        const prefix = formId === 'registerForm' ? 'main' : 'modal';
+        if (!validateFormGroup(prefix)) {
+          e.preventDefault();
+          e.stopImmediatePropagation();
+          if (typeof showToast === 'function') showToast('Vui lòng kiểm tra lại các ô báo đỏ!', 'error');
+        }
+      }, true);
+    });
+  }
+
+  // 3. Embedded Zero-Lag Khách mời Danh dự (12 per page + invalid search alert + Google Sheet live sync)
+  const DK_KM_FALLBACK_2025 = [{"year": "2025", "order": 1, "name": "Ths. Vũ Thị Thảo", "title": "Hiệu trưởng Trường Cao Đẳng Y Dược Cộng Đồng"}, {"year": "2025", "order": 2, "name": "Đại tá - Bác Sĩ TTND Quách Văn Mích", "title": "Nguyên Giám Đốc Viện Y Học Hàng Không"}, {"year": "2025", "order": 3, "name": "Thầy Chân Không Không", "title": "Ủy viên BCH Trung Ương · Trưởng Ban Từ Thiện Hội Giáo Dục Chăm Sóc Sức Khỏe Cộng Đồng Việt Nam"}, {"year": "2025", "order": 4, "name": "Đại Đức Thích Minh Mẫn", "title": "Chủ nhiệm CLB Thiện Nguyện Sen Hồng"}, {"year": "2025", "order": 5, "name": "Thầy Phước Minh", "title": "Người sáng lập Cộng Đồng Tỉnh Thức Beli"}, {"year": "2025", "order": 6, "name": "Bùi Xuân Tiệp", "title": "Chủ phòng khám siêu âm"}, {"year": "2025", "order": 7, "name": "Anh Trường Đoàn", "title": "Sáng lập Mother Nature"}, {"year": "2025", "order": 8, "name": "Ngô Thuần Oanh", "title": "Bác sĩ Thuần Chay · Chuyên gia trị liệu tự nhiên"}, {"year": "2025", "order": 9, "name": "Bs. Đỗ Thị Hồng Hưởng", "title": "Phó Viện Trưởng Viện Y Dược Chữa Lành"}, {"year": "2025", "order": 10, "name": "Thầy Phạm Đức Định", "title": "Lương Y · Tác giả · Diễn giả · Kỷ lục gia"}, {"year": "2025", "order": 11, "name": "Lương Y Huyền Chân Tử", "title": "Khách mời Danh dự"}, {"year": "2025", "order": 12, "name": "Lê Thị Hồng Nhung", "title": "Nhà Giáo"}, {"year": "2025", "order": 13, "name": "Metta Coach Diệu Minh", "title": "Metta Coach"}, {"year": "2025", "order": 14, "name": "Đầu bếp Trần Cao Trí", "title": "Chuyên gia Ẩm thực"}, {"year": "2025", "order": 15, "name": "Phạm Thị Thu Hiền", "title": "Health Coach"}, {"year": "2025", "order": 16, "name": "Trần Thanh Nga", "title": "Bác sĩ Thuần Chay"}, {"year": "2025", "order": 17, "name": "Tiến sĩ Trần Thị Kim Liên", "title": "Health Coach"}, {"year": "2025", "order": 18, "name": "Đỗ Như Hoa", "title": "Chuyên gia Sức khỏe"}, {"year": "2025", "order": 19, "name": "Đặng Tiến Thành", "title": "Life Coach"}, {"year": "2025", "order": 20, "name": "Mr. Trần Việt Quân", "title": "Founder Viện Đào Tạo Bách Khoa BKE"}, {"year": "2025", "order": 21, "name": "Lương Y Cao Ngọc Lâm", "title": "Khách mời Danh dự"}, {"year": "2025", "order": 22, "name": "Phạm Nam Thanh", "title": "Nhà sáng lập thương hiệu Sữa Hạt Biết Ơn"}, {"year": "2025", "order": 23, "name": "Chị Mai Trần", "title": "Master Mentor Wit"}, {"year": "2025", "order": 24, "name": "Metta Hoài Song", "title": "Khách mời Danh dự"}, {"year": "2025", "order": 25, "name": "Thương Tuệ An", "title": "Master Tâm Y Dung"}, {"year": "2025", "order": 26, "name": "Lê Văn Trung", "title": "Khách mời Danh dự"}, {"year": "2025", "order": 27, "name": "Gs. Ts. Bs Nguyễn Công Khanh", "title": "Viện trưởng Viện IPPED"}, {"year": "2025", "order": 28, "name": "Lương Y Nguyễn Văn Chung", "title": "Khách mời Danh dự"}, {"year": "2025", "order": 29, "name": "Tiến sĩ Nguyễn Ngọc Tùng", "title": "Khách mời Danh dự"}, {"year": "2025", "order": 30, "name": "Mrs. Nguyễn Đoàn Kim Sơn", "title": "Khách mời Danh dự"}, {"year": "2025", "order": 31, "name": "Tiến sĩ Thích Đồng Lực", "title": "Trụ trì Chùa Giác Phong"}, {"year": "2025", "order": 32, "name": "Mrs. Phùng Thị Thùy Dung", "title": "Giám đốc Trung tâm An Việt"}, {"year": "2025", "order": 33, "name": "Mrs. Trần Thị Thủy", "title": "Khách mời Danh dự"}, {"year": "2025", "order": 34, "name": "Mrs. Vương Lợi", "title": "Master Mentor Wit"}, {"year": "2025", "order": 35, "name": "Mrs. Tại Thị Minh Huệ", "title": "CEO Công ty Cổ phần TMĐT 5K"}, {"year": "2025", "order": 36, "name": "Mrs. Lan Ý", "title": "Phó Tổng Giám đốc Công ty Cổ phần TMĐT 5K"}, {"year": "2025", "order": 37, "name": "Mr. Lê Thế Công", "title": "Nhà sáng lập Công ty Cổ phần TMĐT 5K"}, {"year": "2025", "order": 38, "name": "Thầy Thích Diệu Quang", "title": "Trụ trì Chùa Quán Thế Âm Thế Trạch Hà Nội"}];
+  const DK_KM_PAGE_SIZE = 12;
+  let dkKmAll = DK_KM_FALLBACK_2025.slice();
+  let dkKmYear = '2025';
+  let dkKmPage = 1;
+  let dkKmShowWall = true;
+  const dkKmSubtitles = {
+    '2025': 'CHƯƠNG TRÌNH “NHẬT KÝ CHIẾN BINH GIEO TRỒNG SỰ SỐNG” · 28.12.2025',
+    '2026': 'CHƯƠNG TRÌNH TỔNG KẾT NĂM 2026 – ĐỊNH HƯỚNG NĂM 2027'
+  };
+
+  function normVi(s) {
+    return String(s || '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/đ/g, 'd').trim();
+  }
+  function escHtml(s) {
+    return String(s || '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+  }
+
+  function renderDkKmYears() {
+    const wrap = document.getElementById('dkKmYearTabs');
+    if (!wrap) return;
+    const set = new Set([String(new Date().getFullYear()), '2026', '2025']);
+    dkKmAll.forEach(g => { if (g.year) set.add(String(g.year)); });
+    const years = Array.from(set).sort((a, b) => Number(b) - Number(a));
+    wrap.innerHTML = years.map(y => {
+      const cnt = dkKmAll.filter(g => String(g.year) === String(y)).length;
+      const active = String(y) === String(dkKmYear);
+      return '<button type="button" data-km-year="' + escHtml(y) + '" class="year-pill ' + (active ? 'active' : '') + ' px-5 py-2 rounded-full text-xs sm:text-sm font-extrabold cursor-pointer">Năm ' + escHtml(y) + (cnt > 0 ? ' (' + cnt + ')' : '') + '</button>';
+    }).join('');
+    wrap.querySelectorAll('button[data-km-year]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        dkKmYear = btn.getAttribute('data-km-year');
+        dkKmPage = 1;
+        renderDkKmAll();
+      });
+    });
+  }
+
+  function renderDkKmGrid() {
+    const grid = document.getElementById('dkKmGrid');
+    const emptyBox = document.getElementById('dkKmEmptyBox');
+    const invalidBox = document.getElementById('dkKmInvalidBox');
+    const invalidMsg = document.getElementById('dkKmInvalidMsg');
+    const pagBox = document.getElementById('dkKmPagination');
+    const countEl = document.getElementById('dkKmCountText');
+    const searchEl = document.getElementById('dkKmSearchInput');
+    if (!grid) return;
+
+    const rawQ = String(searchEl ? searchEl.value : '').trim();
+    const q = normVi(rawQ);
+    const yearList = dkKmAll
+      .filter(g => String(g.year) === String(dkKmYear))
+      .sort((a, b) => (Number(a.order) || 999) - (Number(b.order) || 999));
+
+    const yearLabel = document.getElementById('dkKmYearLabel');
+    const subEl = document.getElementById('dkKmSubtitle');
+    if (yearLabel) yearLabel.textContent = dkKmYear;
+    if (subEl) subEl.textContent = dkKmSubtitles[dkKmYear] || ('CHƯƠNG TRÌNH TỔNG KẾT NĂM ' + dkKmYear);
+
+    const hasInvalidChars = rawQ && (!/[A-Za-zÀ-ỹà-ỹ]/.test(rawQ) || /[^A-Za-zÀ-ỹà-ỹ0-9\s\.\-\(\)\/&,]/.test(rawQ));
+    const filtered = hasInvalidChars ? [] : yearList.filter(g => !q || normVi(g.name + ' ' + g.title).includes(q));
+
+    if (rawQ && (hasInvalidChars || filtered.length === 0)) {
+      grid.classList.add('hidden');
+      emptyBox?.classList.add('hidden');
+      pagBox?.classList.add('hidden');
+      invalidBox?.classList.remove('hidden');
+      if (invalidMsg) {
+        invalidMsg.textContent = hasInvalidChars
+          ? 'Từ khóa "' + rawQ + '" chứa ký tự không hợp lệ. Vui lòng nhập đúng họ tên hoặc chức danh khách mời.'
+          : 'Không tìm thấy khách mời nào khớp với "' + rawQ + '" trong danh sách năm ' + dkKmYear + '. Vui lòng kiểm tra lại tên.';
+      }
+      if (countEl) countEl.textContent = '';
+      return;
+    }
+
+    invalidBox?.classList.add('hidden');
+
+    if (filtered.length === 0) {
+      grid.classList.add('hidden');
+      pagBox?.classList.add('hidden');
+      emptyBox?.classList.remove('hidden');
+      const ey = document.getElementById('dkKmEmptyYear');
+      if (ey) ey.textContent = dkKmYear;
+      if (countEl) countEl.textContent = '';
+      return;
+    }
+
+    emptyBox?.classList.add('hidden');
+    grid.classList.remove('hidden');
+
+    const totalPages = Math.max(1, Math.ceil(filtered.length / DK_KM_PAGE_SIZE));
+    if (dkKmPage > totalPages) dkKmPage = totalPages;
+    if (dkKmPage < 1) dkKmPage = 1;
+    const startIdx = (dkKmPage - 1) * DK_KM_PAGE_SIZE;
+    const pageItems = filtered.slice(startIdx, startIdx + DK_KM_PAGE_SIZE);
+
+    if (countEl) {
+      countEl.textContent = 'Hiển thị ' + (startIdx + 1) + '–' + (startIdx + pageItems.length) + ' / ' + filtered.length + ' Khách mời Danh dự năm ' + dkKmYear;
+    }
+
+    grid.innerHTML = pageItems.map(g => {
+      const titleHtml = g.title
+        ? '<div class="gold-divider my-2.5"></div><p class="text-xs sm:text-sm italic font-medium text-slate-100/95 leading-relaxed text-center">' + escHtml(g.title) + '</p>'
+        : '';
+      return (
+        '<article class="guest-honor-card px-5 py-6 flex flex-col items-center justify-center text-center min-h-[136px]">' +
+          '<h3 class="font-royal text-lg sm:text-xl font-black text-[#FCE8A6] tracking-wide leading-snug text-center uppercase">' + escHtml(g.name) + '</h3>' +
+          titleHtml +
+        '</article>'
+      );
+    }).join('');
+
+    if (pagBox) {
+      if (totalPages <= 1) {
+        pagBox.classList.add('hidden');
+      } else {
+        pagBox.classList.remove('hidden');
+        let btns = '<button type="button" class="gems-page-btn" data-km-page="' + (dkKmPage - 1) + '"' + (dkKmPage <= 1 ? ' disabled' : '') + '>‹ Trước</button>';
+        for (let p = 1; p <= totalPages; p++) {
+          btns += '<button type="button" class="gems-page-btn ' + (p === dkKmPage ? 'active' : '') + '" data-km-page="' + p + '">' + p + '</button>';
+        }
+        btns += '<button type="button" class="gems-page-btn" data-km-page="' + (dkKmPage + 1) + '"' + (dkKmPage >= totalPages ? ' disabled' : '') + '>Sau ›</button>';
+        pagBox.innerHTML = btns;
+        pagBox.querySelectorAll('button[data-km-page]').forEach(b => {
+          b.addEventListener('click', () => {
+            const np = Number(b.getAttribute('data-km-page'));
+            if (np >= 1 && np <= totalPages) {
+              dkKmPage = np;
+              renderDkKmGrid();
+              document.getElementById('panel-khachmoi')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            }
+          });
+        });
+      }
+    }
+  }
+
+  function renderDkKmAll() {
+    const locked = document.getElementById('dkKmLocked');
+    const open = document.getElementById('dkKmOpen');
+    if (!locked || !open) return;
+    const isBtc = localStorage.getItem('gems_btc_logged_in') === '1';
+    if (!dkKmShowWall && !isBtc) {
+      locked.classList.remove('hidden');
+      open.classList.add('hidden');
+      return;
+    }
+    locked.classList.add('hidden');
+    open.classList.remove('hidden');
+    renderDkKmYears();
+    renderDkKmGrid();
+  }
+
+  async function preloadVipGuestsOnce() {
+    if (!document.getElementById('panel-khachmoi')) return;
+    const api = (window.GEMS_YEP_API_URL || window.GEMS_API_URL || (window.GEMS_YEP_CONFIG && window.GEMS_YEP_CONFIG.API_URL) || '').trim();
+    if (!api || !api.startsWith('https://')) { renderDkKmAll(); return; }
+    try {
+      const res = await fetch(api + '?action=getVipGuests&year=' + encodeURIComponent(String(new Date().getFullYear())), { cache: 'no-store' });
+      const data = await res.json();
+      if (data && data.eventConfig && data.eventConfig.publicSettings && typeof data.eventConfig.publicSettings.showGuestWall === 'boolean') {
+        dkKmShowWall = data.eventConfig.publicSettings.showGuestWall;
+      }
+      if (data && Array.isArray(data.vipGuests) && data.vipGuests.length > 0) {
+        dkKmAll = data.vipGuests;
+        const has2026 = dkKmAll.some(g => String(g.year) === '2026');
+        dkKmYear = has2026 ? '2026' : '2025';
+      }
+    } catch (e) {}
+    renderDkKmAll();
+  }
+
+  function initDkKmBindings() {
+    const sIn = document.getElementById('dkKmSearchInput');
+    const sBtn = document.getElementById('dkKmSearchBtn');
+    const clrBtn = document.getElementById('dkKmClearSearchBtn');
+    const v25Btn = document.getElementById('dkKmView2025Btn');
+    if (sIn) {
+      sIn.addEventListener('input', () => { dkKmPage = 1; renderDkKmGrid(); });
+      sIn.addEventListener('keydown', (e) => { if (e.key === 'Enter') { e.preventDefault(); dkKmPage = 1; renderDkKmGrid(); } });
+    }
+    if (sBtn) sBtn.addEventListener('click', () => { dkKmPage = 1; renderDkKmGrid(); });
+    if (clrBtn) clrBtn.addEventListener('click', () => { if (sIn) sIn.value = ''; dkKmPage = 1; renderDkKmGrid(); });
+    if (v25Btn) v25Btn.addEventListener('click', () => { dkKmYear = '2025'; dkKmPage = 1; if (sIn) sIn.value = ''; renderDkKmAll(); });
+  }
+
+  // 4. Auto-open Invitation Popup smoothly on landing (unless hash targets another tab or ?no_popup=1)
+  function autoOpenInvitePopup() {
+    const invModal = document.getElementById('invitationPopupModal');
+    if (!invModal) return;
+    const isBtcPage = /\/BanToChuc\/?/i.test(window.location.pathname);
+    if (isBtcPage) return;
+    const params = new URLSearchParams(window.location.search);
+    if (params.get('no_popup') === '1') return;
+    const hash = (window.location.hash || '').replace(/^#/, '');
+    if (['public-winners', 'khachmoi', 'archive'].includes(hash)) return;
+    setTimeout(() => {
+      invModal.classList.remove('hidden');
+    }, 320);
+  }
+
+  window.addEventListener('DOMContentLoaded', () => {
+    refreshGitHubImages();
+    bindValidationInputs();
+    initDkKmBindings();
+    preloadVipGuestsOnce();
+    autoOpenInvitePopup();
+    // Preload hash #khachmoi if visited via hash
+    if ((window.location.hash || '') === '#khachmoi' && typeof window.switchTab === 'function') {
+      window.switchTab('khachmoi');
+    }
+  });
+})();
+</script>
+
+
+<script id="gemsLogoHomeNav">
+(function(){
+  function bindLogoHome(){
+    const isDangKy = /\/DangKy\/?(index\.html)?$/i.test(window.location.pathname) || !!document.getElementById('panel-register');
+    const header = document.querySelector('header');
+    if (!header) return;
+    header.querySelectorAll('.logo-badge-3d, img[alt*="Logo"], img[alt*="GEMS"], img[alt*="LIMES"]').forEach(el => {
+      const target = el.closest('.logo-badge-3d') || el;
+      if (target.dataset.logoHomeBound) return;
+      target.dataset.logoHomeBound = '1';
+      target.style.cursor = 'pointer';
+      target.setAttribute('title', 'Về Trang Đăng ký tham dự');
+      target.addEventListener('click', (e) => {
+        e.preventDefault();
+        if (isDangKy && typeof window.switchTab === 'function') {
+          window.switchTab('register');
+          window.scrollTo({ top: 0, behavior: 'smooth' });
+        } else {
+          window.location.href = '../DangKy/';
+        }
+      });
+    });
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', bindLogoHome);
+  else bindLogoHome();
 })();
 </script>
 
