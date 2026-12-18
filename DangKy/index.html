@@ -1696,6 +1696,7 @@
           if (snap.eventConfig.zoomPass !== undefined) yr.zoomPass = String(snap.eventConfig.zoomPass || '').trim();
           if (snap.eventConfig.zoomUrl !== undefined) yr.zoomUrl = String(snap.eventConfig.zoomUrl || '').trim();
           if (snap.eventConfig.publicSettings) appState.publicSettings = { ...appState.publicSettings, ...snap.eventConfig.publicSettings };
+          if (typeof window.applyDynamicInvitationImage === 'function') window.applyDynamicInvitationImage(snap.eventConfig, snap.year || appState.activeYear);
         }
         if (Array.isArray(snap.ambassadors) && snap.ambassadors.length > 0) {
           activeAmbassadors = snap.ambassadors;
@@ -2344,6 +2345,7 @@
           if (data.eventConfig.zoomId !== undefined) yr.zoomId = String(data.eventConfig.zoomId || '').trim();
           if (data.eventConfig.zoomPass !== undefined) yr.zoomPass = String(data.eventConfig.zoomPass || '').trim();
           if (data.eventConfig.zoomUrl !== undefined) yr.zoomUrl = String(data.eventConfig.zoomUrl || '').trim();
+          if (typeof window.applyDynamicInvitationImage === 'function') window.applyDynamicInvitationImage(data.eventConfig, data.year || appState.activeYear);
           if (data.eventConfig.publicSettings) {
             appState.publicSettings = { ...appState.publicSettings, ...data.eventConfig.publicSettings };
           }
@@ -2886,7 +2888,7 @@
         X
       </button>
       <div class="rounded-2xl overflow-hidden border border-[#E3BE62]/60 shadow-inner bg-[#07193D]">
-        <img src="../assets/thu_moi_gems_2026.jpg" alt="Thư mời Chương trình Kết Tinh Hành Trình - Vươn Tầm Sứ Mệnh" class="w-full h-auto max-h-[72vh] object-contain mx-auto block" />
+        <img id="popupInvitationImg" src="../assets/thu_moi_gems_2026.jpg" alt="Thư mời Chương trình Kết Tinh Hành Trình - Vươn Tầm Sứ Mệnh" class="w-full h-auto max-h-[72vh] object-contain mx-auto block" />
       </div>
       <div class="pb-1 flex items-center justify-center">
         <button type="button" id="btnOpen3DRegFromInvite" class="btn-3d-royal-gold w-full sm:w-auto min-w-[240px] px-9 py-3.5 rounded-2xl text-sm sm:text-base font-black uppercase tracking-wider cursor-pointer">
@@ -3134,6 +3136,52 @@
         }
       }
       window.syncModalAmbassadorSelect = syncModalAmbassadorSelect;
+
+
+    window.applyDynamicInvitationImage = function(eventCfg, yearVal) {
+      try {
+        const yNum = Number(yearVal || (window.appState && window.appState.activeYear) || new Date().getFullYear());
+        const nextY = yNum + 1;
+        const primaryUrl = (eventCfg && eventCfg.invitationImageUrl) ? String(eventCfg.invitationImageUrl).trim() : '';
+        const fallbackUrl = (eventCfg && eventCfg.invitationFallbackUrl) ? String(eventCfg.invitationFallbackUrl).trim() : '';
+        const localFallback = '../assets/thu_moi_gems_2026.jpg?v=' + Date.now();
+        const targetSrc = primaryUrl || localFallback;
+        const altText = 'Thư mời Chương trình Tổng kết ' + yNum + ' - Định hướng ' + nextY + ' GEMS & LIMES';
+        const lightboxTitle = 'THƯ MỜI CHƯƠNG TRÌNH TỔNG KẾT NĂM ' + yNum;
+        const lightboxSub = (eventCfg && eventCfg.eventTitle ? eventCfg.eventTitle : ('TỔNG KẾT ' + yNum + ' – ĐỊNH HƯỚNG ' + nextY)) +
+          (eventCfg && eventCfg.eventTime ? (' · ' + eventCfg.eventTime) : '');
+
+        ['embeddedInvitationImg', 'popupInvitationImg'].forEach(function(imgId) {
+          const img = document.getElementById(imgId);
+          if (!img) return;
+          img.alt = altText;
+          img.onerror = function() {
+            if (!this.dataset.triedFallback && fallbackUrl) {
+              this.dataset.triedFallback = '1';
+              this.src = fallbackUrl;
+            } else if (!this.dataset.triedLocal) {
+              this.dataset.triedLocal = '1';
+              this.src = localFallback;
+            }
+          };
+          if (primaryUrl && img.src !== targetSrc) {
+            delete img.dataset.triedFallback;
+            delete img.dataset.triedLocal;
+            img.src = targetSrc;
+          }
+        });
+
+        const zoomBtn = document.getElementById('btnZoomEmbeddedInvite');
+        if (zoomBtn) {
+          zoomBtn.onclick = function() {
+            const curSrc = (document.getElementById('embeddedInvitationImg') || {}).src || targetSrc;
+            if (typeof window.openPrizeLightbox === 'function') {
+              window.openPrizeLightbox(curSrc, fallbackUrl || localFallback, lightboxTitle, lightboxSub);
+            }
+          };
+        }
+      } catch (e) {}
+    };
 
       function initV12Popups() {
         const invModal = document.getElementById('invitationPopupModal');
