@@ -1195,7 +1195,9 @@
             <p id="healthSummaryLine" class="text-xs text-slate-600 mt-0.5">Tự động phát hiện thông tin thiếu trên Google Sheet &amp; Drive trước giờ lên sóng Zoom.</p>
           </div>
           <div class="flex flex-wrap items-center gap-2">
-            <button id="btnSyncMasterAmb" type="button" class="btn-3d-light px-3.5 py-2 rounded-xl text-xs font-extrabold">Đồng bộ Dữ liệu gốc Đại sứ</button>
+            <span id="adminSystemVersionBadge" class="inline-flex items-center px-3 py-1.5 rounded-xl bg-emerald-50 border border-emerald-200 text-emerald-800 text-[11px] font-extrabold">Phiên bản: v7.17</span>
+            <button id="btnSyncLatestVersion" type="button" class="px-3.5 py-2 rounded-xl text-xs font-extrabold text-white bg-gradient-to-b from-emerald-500 to-emerald-700 hover:from-emerald-400 hover:to-emerald-600 shadow-md border-b-2 border-emerald-900 transition cursor-pointer">Cập nhật &amp; Đồng bộ Phiên bản Mới nhất</button>
+            <button id="btnSyncMasterAmb" type="button" class="btn-3d-light px-3.5 py-2 rounded-xl text-xs font-extrabold">Đồng bộ 2 chiều Đại sứ</button>
             <button id="btnRecheckHealth" type="button" class="btn-3d-ocean px-3.5 py-2 rounded-xl text-xs font-extrabold">Kiểm tra lại hệ thống</button>
           </div>
         </div>
@@ -1655,6 +1657,12 @@
           const d = await res.json();
           if (d.status !== 'ok') throw new Error(d.message || 'Lỗi reset trên Sheet');
           if (d.health) renderHealthAlerts(d.health);
+        try {
+          const _vb = document.getElementById('adminSystemVersionBadge');
+          if (_vb && d.systemVersion) {
+            _vb.textContent = 'Phiên bản: ' + d.systemVersion + (d.lastSyncedAt ? (' · ' + d.lastSyncedAt) : '');
+          }
+        } catch (_e) {}
           if (typeof syncFromCms === 'function') await syncFromCms(true);
           const frame = document.getElementById('unifiedDrawIframe');
           if (frame) frame.src = '../QuayThuong/index.html?embed=1&t=' + Date.now();
@@ -2835,7 +2843,51 @@
           showToast(d.message || 'Đã đồng bộ dữ liệu gốc Đại sứ!');
           if (typeof syncFromCms === 'function') await syncFromCms(true);
         } catch (e) { showToast('Lỗi đồng bộ: ' + e.message, 'error'); }
-        finally { _btnSyncAmb.disabled = false; _btnSyncAmb.textContent = 'Đồng bộ Dữ liệu gốc Đại sứ'; }
+        finally { _btnSyncAmb.disabled = false; _btnSyncAmb.textContent = 'Đồng bộ 2 chiều Đại sứ'; }
+      });
+      const _btnSyncVer = document.getElementById('btnSyncLatestVersion');
+      if (_btnSyncVer) _btnSyncVer.addEventListener('click', async () => {
+        const api = (typeof getApiUrl === 'function' ? getApiUrl() : '') || (window.GEMS_YEP_API_URL || (window.GEMS_YEP_CONFIG && window.GEMS_YEP_CONFIG.API_URL)) || '';
+        if (!api || !api.startsWith('https://')) { showToast('Chưa gắn link /exec vào config.js', 'error'); return; }
+        _btnSyncVer.disabled = true;
+        _btnSyncVer.textContent = 'Đang đồng bộ phiên bản mới...';
+        try {
+          const res = await fetch(api, {
+            method: 'POST',
+            headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+            body: JSON.stringify({ action: 'syncLatestVersion', year: appState.activeYear, pin: appState.adminPin })
+          });
+          const d = await res.json();
+          if (d.status !== 'ok') {
+            showToast(d.message || 'Không thể đồng bộ phiên bản mới!', 'error');
+            return;
+          }
+          if (d.health) renderHealthAlerts(d.health);
+          const badge = document.getElementById('adminSystemVersionBadge');
+          if (badge) {
+            badge.textContent = 'Phiên bản: ' + (d.systemVersion || 'v7.17') + (d.lastSyncedAt ? (' · ' + d.lastSyncedAt) : '');
+          }
+          // Lưu dấu phiên bản mới nhất (giữ nguyên đăng nhập BTC) và tải lại bản sạch không dính cache cũ
+          try {
+            if (d.buildTimestamp) {
+              const stamp = String(d.systemVersion || 'v7.17') + '::' + String(d.buildTimestamp);
+              localStorage.setItem('gems_yep_live_build_v1', stamp);
+              sessionStorage.setItem('gems_yep_reloaded_for_build', stamp);
+            }
+          } catch (e) {}
+          showToast(d.message || 'Đã cập nhật & đồng bộ phiên bản mới nhất thành công!');
+          if (typeof syncFromCms === 'function') await syncFromCms(true);
+          setTimeout(() => {
+            const u = new URL(window.location.href);
+            u.searchParams.set('v', String(d.buildTimestamp || Date.now()));
+            window.location.replace(u.toString());
+          }, 1200);
+        } catch (e) {
+          showToast('Lỗi cập nhật phiên bản: ' + e.message, 'error');
+        } finally {
+          _btnSyncVer.disabled = false;
+          _btnSyncVer.textContent = 'Cập nhật & Đồng bộ Phiên bản Mới nhất';
+        }
       });
       renderQaChecklist();
       const _btnSeedTest = document.getElementById('btnSeedTestGuests');

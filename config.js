@@ -1,7 +1,52 @@
 /**
- * CẤU HÌNH KẾT NỐI DUY NHẤT (ZERO-MAINTENANCE CMS v7.5 - ĐỒNG BỘ TOÀN HỆ THỐNG)
+ * CẤU HÌNH KẾT NỐI DUY NHẤT (ZERO-MAINTENANCE CMS v7.17 - ĐỒNG BỘ TỰ ĐỘNG TOÀN HỆ THỐNG)
  * Tập Đoàn GEMS - Viện Nghiên Cứu Y Học Sự Sống
  */
-window.GEMS_YEP_API_URL = "https://script.google.com/macros/s/AKfycbwuxXoAQ2ipY5p7VYzVPi2Xx4yLCwL4UV3XsSu3oq7vwj58c_HDH-UKPZCOLZ0ZaHNk9A/exec";
+window.GEMS_YEP_API_URL = "https://script.google.com/macros/s/AKfycbzS5nVQ5hSPri0CPoGMoRThkHELprniDluIm3dqUaRa-3efJTVl9yQy1A9QGk5F6ENmZg/exec";
 window.GEMS_API_URL = window.GEMS_YEP_API_URL;
-window.GEMS_YEP_CONFIG = { API_URL: window.GEMS_YEP_API_URL };
+window.GEMS_YEP_CONFIG = {
+  API_URL: window.GEMS_YEP_API_URL,
+  WEB_VERSION: "v27"
+};
+
+/**
+ * Tự động kiểm tra & đồng bộ phiên bản mới nhất trên trình duyệt người xem
+ * sau mỗi lần Ban Tổ Chức nâng cấp sửa lỗi và bấm nút "Cập nhật & Đồng bộ Phiên bản Mới nhất".
+ */
+(function initGemsAutoVersionSync() {
+  const VER_KEY = "gems_yep_live_build_v1";
+  const RELOAD_GUARD_KEY = "gems_yep_reloaded_for_build";
+  window.GEMS_APPLY_VERSION_META = function(meta) {
+    try {
+      if (!meta || (!meta.buildTimestamp && !meta.systemVersion)) return;
+      const stamp = String(meta.systemVersion || "") + "::" + String(meta.buildTimestamp || "");
+      const prev = localStorage.getItem(VER_KEY);
+      if (!prev) {
+        localStorage.setItem(VER_KEY, stamp);
+        return;
+      }
+      if (prev !== stamp) {
+        localStorage.setItem(VER_KEY, stamp);
+        // Tránh vòng lặp tải lại vô hạn trên cùng một phiên bản
+        if (sessionStorage.getItem(RELOAD_GUARD_KEY) === stamp) return;
+        sessionStorage.setItem(RELOAD_GUARD_KEY, stamp);
+        const url = new URL(window.location.href);
+        url.searchParams.set("v", String(meta.buildTimestamp || Date.now()));
+        window.location.replace(url.toString());
+      }
+    } catch (e) {}
+  };
+  // Kiểm tra nhẹ từ public_snapshot.json không dùng cache trình duyệt
+  try {
+    const isRoot = !/\/(BanToChuc|Khachmoi|DangKy|DaiSu|QuayThuong|BanDoDaiSu|DieuPhoiVideo)\//i.test(window.location.pathname);
+    const snapPath = (isRoot ? "./data/public_snapshot.json" : "../data/public_snapshot.json") + "?v=" + Date.now();
+    fetch(snapPath, { cache: "no-store" })
+      .then(function(r) { return r.ok ? r.json() : null; })
+      .then(function(d) {
+        if (d && (d.buildTimestamp || d.systemVersion)) {
+          window.GEMS_APPLY_VERSION_META(d);
+        }
+      })
+      .catch(function() {});
+  } catch (e) {}
+})();
