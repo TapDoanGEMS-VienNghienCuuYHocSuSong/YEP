@@ -1,28 +1,40 @@
 /**
- * CẤU HÌNH KẾT NỐI DUY NHẤT (ZERO-MAINTENANCE CMS v7.21 - CHỐNG TẢI LẠI VÒNG LẶP)
+ * CẤU HÌNH KẾT NỐI DUY NHẤT (ZERO-MAINTENANCE CMS v33 - TẮT TRIỆT ĐỂ TẢI LẠI TRANG TỰ ĐỘNG)
  * Tập Đoàn GEMS - Viện Nghiên Cứu Y Học Sự Sống
  */
 window.GEMS_YEP_API_URL = "https://script.google.com/macros/s/AKfycbwqVHnRBq2g45vaVJ0xu3OiYDVj267uWiOKJmeo7zsBi_XC5aVRTskfmKVL_jtJlWcHwA/exec";
 window.GEMS_API_URL = window.GEMS_YEP_API_URL;
 window.GEMS_YEP_CONFIG = {
   API_URL: window.GEMS_YEP_API_URL,
-  WEB_VERSION: "v32"
+  WEB_VERSION: "v33"
 };
 
 /**
- * Tự động kiểm tra phiên bản mới nhất một cách an toàn (tuyệt đối KHÔNG tải lại trang liên tục):
- * - Chỉ tải lại khi buildTimestamp MỚI HƠN HẲN bản đang lưu (không bao giờ tải lại ngược về bản snapshot cũ hơn).
- * - Khóa thời gian chờ tối thiểu 5 phút giữa 2 lần tải lại trong cùng phiên trình duyệt.
+ * Cơ chế đồng bộ phiên bản không tải lại trang (Zero-Reload Sync):
+ * - Dữ liệu mới nhất đã được tải trực tiếp bằng fetch(..., { cache: 'no-store' }) + _t=Date.now() và cập nhật thẳng lên giao diện.
+ * - Tuyệt đối KHÔNG gọi window.location.replace / window.location.reload hay gắn ?v=... gây lặp tải trang.
+ * - Tự động làm sạch tham số ?v=... cũ trên thanh địa chỉ bằng history.replaceState (không tải lại trang).
  */
-(function initGemsAutoVersionSync() {
-  const TS_KEY = "gems_yep_live_build_ts_v31";
-  const COOLDOWN_KEY = "gems_yep_last_reload_at_v31";
-  const MIN_RELOAD_INTERVAL_MS = 5 * 60 * 1000;
+(function initGemsZeroReloadSync() {
+  const TS_KEY = "gems_yep_live_build_ts_v33";
 
-  // Dọn key phiên bản cũ từng gây vòng lặp ping-pong giữa snapshot và live API
+  // Dọn toàn bộ key cũ có thể gây xung đột cache
   try {
     localStorage.removeItem("gems_yep_live_build_v1");
+    localStorage.removeItem("gems_yep_live_build_ts_v31");
     sessionStorage.removeItem("gems_yep_reloaded_for_build");
+    sessionStorage.removeItem("gems_yep_last_reload_at_v31");
+  } catch (e) {}
+
+  // Làm sạch tham số ?v=... cũ trên thanh địa chỉ mà KHÔNG tải lại trang
+  try {
+    if (window.history && typeof window.history.replaceState === "function") {
+      const cleanUrl = new URL(window.location.href);
+      if (cleanUrl.searchParams.has("v")) {
+        cleanUrl.searchParams.delete("v");
+        window.history.replaceState(null, "", cleanUrl.toString());
+      }
+    }
   } catch (e) {}
 
   window.GEMS_APPLY_VERSION_META = function(meta) {
@@ -32,28 +44,14 @@ window.GEMS_YEP_CONFIG = {
       if (incomingTs <= 0) return;
 
       const prevTs = Number(localStorage.getItem(TS_KEY) || "0") || 0;
-      if (prevTs <= 0) {
-        localStorage.setItem(TS_KEY, String(incomingTs));
-        return;
-      }
-
-      // Chỉ kích hoạt cập nhật khi timestamp mới LỚN HƠN HẲN timestamp đã lưu
       if (incomingTs > prevTs) {
         localStorage.setItem(TS_KEY, String(incomingTs));
+        // Chỉ xóa cache dữ liệu cũ trong localStorage để lần đọc kế tiếp luôn lấy bản mới nhất, KHÔNG tải lại trang
         try {
           Object.keys(localStorage).forEach(function(k) {
             if (/^gems_(yep_v|local_reg_hashes)/i.test(k)) localStorage.removeItem(k);
           });
         } catch (ce) {}
-
-        const lastReload = Number(sessionStorage.getItem(COOLDOWN_KEY) || "0") || 0;
-        if (Date.now() - lastReload < MIN_RELOAD_INTERVAL_MS) return;
-        sessionStorage.setItem(COOLDOWN_KEY, String(Date.now()));
-
-        const url = new URL(window.location.href);
-        if (url.searchParams.get("v") === String(incomingTs)) return;
-        url.searchParams.set("v", String(incomingTs));
-        window.location.replace(url.toString());
       }
     } catch (e) {}
   };
