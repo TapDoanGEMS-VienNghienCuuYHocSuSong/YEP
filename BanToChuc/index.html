@@ -925,17 +925,87 @@
           </div>
 
           <form id="registerForm" class="space-y-4">
-            <!-- Hidden Ambassador auto-match fields (v29: bỏ chọn đại sứ thủ công, tự động fill theo tên) -->
-            <input type="hidden" id="regAmbCode" value="" />
-            <input type="hidden" id="regAmbName" value="" />
-            <input type="hidden" id="regAmbMode" value="auto" />
+            <!-- 3D Ambassador Table-Dropdown Selector -->
+            <div class="relative" id="ambDropdownWrapper">
+              <label class="block text-xs font-extrabold text-[#0369A1] uppercase tracking-wide mb-1.5">
+                Chọn Đại sứ (hoặc chọn Khác nếu là Khách mời tự do) *
+              </label>
+              <button id="ambDropdownBtn" type="button" class="input-3d w-full px-4 py-3 text-left flex items-center justify-between gap-2 cursor-pointer">
+                <span id="ambSelectedDisplay" class="text-sm font-semibold text-slate-500 truncate">-- Bấm để mở bảng danh sách 46 Đại sứ / Khách tự do --</span>
+                <i data-lucide="chevron-down" class="w-5 h-5 text-[#0284C7] shrink-0"></i>
+              </button>
+              <input type="hidden" id="regAmbCode" value="" />
+              <input type="hidden" id="regAmbName" value="" />
+              <input type="hidden" id="regAmbMode" value="" />
+
+              <!-- Floating 3D Table Dropdown -->
+              <div id="ambDropdownPanel" class="dropdown-3d-panel hidden absolute left-0 right-0 mt-2 z-50 overflow-hidden">
+                <div class="bg-gradient-to-r from-[#0284C7] to-[#0369A1] text-white px-4 py-3 flex items-center justify-between gap-2">
+                  <span class="text-xs font-extrabold uppercase tracking-wide flex items-center gap-1.5">
+                    <i data-lucide="table-2" class="w-4 h-4"></i> Danh sách Đại sứ GEMS (46 Đại sứ chuẩn gốc)
+                  </span>
+                  <button id="btnCloseAmbDropdown" type="button" class="text-white/80 hover:text-white"><i data-lucide="x" class="w-4 h-4"></i></button>
+                </div>
+                <div class="p-3 bg-sky-50/70 border-b border-sky-100">
+                  <div class="relative">
+                    <i data-lucide="search" class="w-4 h-4 text-[#0284C7] absolute left-3 top-1/2 -translate-y-1/2"></i>
+                    <input id="ambTableSearch" type="text" placeholder="Tìm nhanh theo mã số (VD: 0120DS), họ tên, Nhóm Tổng Đại Sứ..." class="input-3d w-full pl-9 pr-3 py-2 text-xs font-medium" />
+                  </div>
+                </div>
+                <!-- Highlighted "Khác" Row for Free Guests -->
+                <div class="p-2 bg-white border-b border-sky-100">
+                  <button id="btnSelectOtherGuest" type="button" class="w-full text-left px-3 py-2.5 rounded-xl bg-sky-50 hover:bg-sky-100 border border-sky-200 flex items-center justify-between gap-2 transition">
+                    <div class="flex items-center gap-2">
+                      <span class="px-2 py-0.5 rounded-md bg-[#0284C7] text-white text-[11px] font-extrabold">KHÁC</span>
+                      <span class="text-xs font-extrabold text-[#0369A1]">Người tham gia tự do / Khách mời ngoài danh sách</span>
+                    </div>
+                    <span class="text-[11px] font-bold text-[#0284C7]">Chọn mục này →</span>
+                  </button>
+                </div>
+                <!-- 3D Scrollable Table -->
+                <div class="max-h-64 overflow-y-auto bg-white">
+                  <table class="w-full text-left border-collapse text-xs">
+                    <thead class="bg-sky-50 text-[#0369A1] sticky top-0 z-10 border-b border-sky-100">
+                      <tr>
+                        <th class="py-2 px-3 font-extrabold">Mã số</th>
+                        <th class="py-2 px-3 font-extrabold">Họ và tên Đại sứ</th>
+                        <th class="py-2 px-3 font-extrabold">Nhóm Tổng Đại Sứ</th>
+                        <th class="py-2 px-3 font-extrabold text-right">Chọn</th>
+                      </tr>
+                    </thead>
+                    <tbody id="ambTableBody" class="divide-y divide-sky-50"></tbody>
+                  </table>
+                </div>
+              </div>
+            </div>
+
+            <!-- Extra 3D Input Frame when "Khác (Người tham gia tự do)" is chosen -->
+            <div id="freeGuestExtraBox" class="hidden p-4 rounded-2xl bg-sky-50/70 border-2 border-sky-200 space-y-3">
+              <p class="text-xs font-extrabold text-[#0369A1] flex items-center gap-1.5">
+                <i data-lucide="user-check" class="w-4 h-4 text-[#0284C7]"></i> Thông tin dành cho Người tham gia tự do
+              </p>
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                <div>
+                  <label class="block text-xs font-bold text-slate-600 mb-1">Người giới thiệu (nếu có)</label>
+                  <input id="regReferrer" type="text" placeholder="Tên người mời hoặc ghi Tự do" class="input-3d w-full px-3.5 py-2.5 text-sm" />
+                </div>
+                <div>
+                  <label class="block text-xs font-bold text-slate-600 mb-1">Kênh biết đến chương trình</label>
+                  <select id="regSourceChannel" class="input-3d w-full px-3.5 py-2.5 text-sm">
+                    <option value="Cộng đồng GEMS / Zalo">Cộng đồng GEMS / Zalo</option>
+                    <option value="YouTube / Facebook GEMS">YouTube / Facebook GEMS</option>
+                    <option value="Bạn bè / Học viên giới thiệu">Bạn bè / Học viên giới thiệu</option>
+                    <option value="Khác">Khác</option>
+                  </select>
+                </div>
+              </div>
+            </div>
 
             <!-- 3D Inputs Grid -->
             <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-              <div class="relative">
+              <div>
                 <label class="block text-xs font-extrabold text-[#0369A1] uppercase tracking-wide mb-1.5">Họ và tên người tham dự *</label>
-                <input id="regName" type="text" required autocomplete="off" placeholder="Gõ họ tên (tự động điền nếu là Đại sứ)..." class="input-3d w-full px-4 py-2.5 text-sm font-medium" />
-                <div id="regNameAmbBadge" class="hidden mt-1 text-[11px] font-bold text-[#0284C7]"></div>
+                <input id="regName" type="text" required placeholder="VD: Nguyễn Văn A" class="input-3d w-full px-4 py-2.5 text-sm font-medium" />
               </div>
               <div>
                 <label class="block text-xs font-extrabold text-[#0369A1] uppercase tracking-wide mb-1.5">Số điện thoại / Zalo *</label>
@@ -1428,7 +1498,7 @@
     let currentCandidate = null;
 
     function loadState() {
-      // v29: Luôn khởi tạo sạch và ưu tiên dữ liệu trực tiếp mới nhất từ Google Sheet, không nạp cache cũ từ localStorage
+      // v30: Luôn khởi tạo sạch và ưu tiên dữ liệu trực tiếp mới nhất từ Google Sheet, không nạp cache cũ từ localStorage
       try {
         if (window.GEMS_DEFAULT_ROUTE_MODE === 'admin') {
           const raw = localStorage.getItem(STORAGE_KEY);
@@ -1736,10 +1806,7 @@
           disp.className = 'text-sm font-extrabold text-[#0369A1] truncate';
           document.getElementById('freeGuestExtraBox').classList.add('hidden');
           document.getElementById('ambDropdownPanel').classList.add('hidden');
-          // Pre-fill name if empty
-          if (!document.getElementById('regName').value.trim()) {
-            document.getElementById('regName').value = name;
-          }
+          // v30: Giữ nguyên tự động điền thông tin Đại sứ, KHÔNG tự động điền tên người tham dự
         });
       });
     }
@@ -2291,7 +2358,6 @@
 
 
     let activeAmbassadors = [...AMBASSADORS_MASTER];
-    window.GEMS_ACTIVE_AMBASSADORS = activeAmbassadors;
 
     function getApiUrl() {
       return (window.GEMS_YEP_API_URL || window.GEMS_API_URL || (window.GEMS_YEP_CONFIG && window.GEMS_YEP_CONFIG.API_URL) || appState.gasUrl || '').trim();
@@ -2326,11 +2392,12 @@
         if (Array.isArray(data.archives)) {
           activeArchives = data.archives;
         }
-        if (Array.isArray(data.ambassadors)) {
+        if (Array.isArray(data.ambassadors) && data.ambassadors.length > 0) {
           activeAmbassadors = data.ambassadors.map(a => Object.assign({}, a, {
             group: String(a.group || '').replace(/^Cụm\s*/i, 'Nhóm Tổng Đại Sứ ')
           }));
-          window.GEMS_ACTIVE_AMBASSADORS = activeAmbassadors;
+          renderAmbassadorTable(document.getElementById('ambTableSearch')?.value || '');
+          if (typeof window.syncModalAmbassadorSelect === 'function') window.syncModalAmbassadorSelect();
         }
         if (typeof data.totalRegistrations === 'number') {
           yr.totalRegistrations = data.totalRegistrations;
@@ -2619,7 +2686,32 @@
         }
       });
 
-      // v29: Đã bỏ dropdown chọn Đại sứ thủ công, tự động gợi ý & fill theo ô Họ và tên
+      // 3D Ambassador Dropdown
+      const panel = document.getElementById('ambDropdownPanel');
+      document.getElementById('ambDropdownBtn').addEventListener('click', () => {
+        panel.classList.toggle('hidden');
+        if (!panel.classList.contains('hidden')) {
+          renderAmbassadorTable(document.getElementById('ambTableSearch').value);
+          document.getElementById('ambTableSearch').focus();
+        }
+      });
+      document.getElementById('btnCloseAmbDropdown').addEventListener('click', () => panel.classList.add('hidden'));
+      document.getElementById('ambTableSearch').addEventListener('input', (e) => renderAmbassadorTable(e.target.value));
+
+      document.getElementById('btnSelectOtherGuest').addEventListener('click', () => {
+        document.getElementById('regAmbCode').value = 'KHAC';
+        document.getElementById('regAmbName').value = 'Khách mời tự do';
+        document.getElementById('regAmbMode').value = 'other';
+        const disp = document.getElementById('ambSelectedDisplay');
+        disp.textContent = 'KHÁC – Người tham gia tự do / Khách mời ngoài danh sách';
+        disp.className = 'text-sm font-extrabold text-[#0284C7] truncate';
+        document.getElementById('freeGuestExtraBox').classList.remove('hidden');
+        panel.classList.add('hidden');
+      });
+
+      document.addEventListener('click', (e) => {
+        if (!e.target.closest('#ambDropdownWrapper')) panel.classList.add('hidden');
+      });
 
       // Registration Submit
       window.gemsSubmitGuestRegistration = async function(regPayload, opts) {
@@ -2679,7 +2771,7 @@
                 message: resp.message || ('Thông tin này đã được đăng ký trước đó. Mỗi người chỉ được đăng ký 1 lần.'),
                 code: finalCode,
                 codeLabel: 'Mã dự thưởng đã cấp trước đó',
-                owner: regPayload.name,
+                owner: `${regPayload.name} · ${regPayload.ambLabel}`,
                 subtext: 'Bạn không cần đăng ký lại. Vui lòng giữ nguyên mã dự thưởng này để tham gia quay số trên Zoom.',
                 buttonText: 'Đã hiểu'
               });
@@ -2694,9 +2786,7 @@
           }
 
           if (codeEl) codeEl.textContent = finalCode;
-          if (ownerEl) ownerEl.textContent = regPayload.ambLabel && regPayload.ambLabel !== 'Khách mời tham dự'
-            ? `${regPayload.name} · ${regPayload.ambLabel}`
-            : `${regPayload.name}`;
+          if (ownerEl) ownerEl.textContent = `${regPayload.name} · ${regPayload.ambLabel}`;
           if (ticketEl) ticketEl.classList.remove('hidden');
 
           const existsIdx = yr.participants.findIndex(p => p.code === finalCode);
@@ -2706,7 +2796,7 @@
             phone: regPayload.phone,
             email: regPayload.email || '',
             province: regPayload.province || '',
-            ambLabel: regPayload.ambLabel || 'Khách mời tham dự',
+            ambLabel: regPayload.ambLabel || '',
             wish: regPayload.wish || '',
             status: 'eligible'
           };
@@ -2723,9 +2813,7 @@
               message: 'Thông tin tham dự của bạn đã được cập nhật và gửi đi thành công.',
               code: finalCode,
               codeLabel: 'Mã dự thưởng của bạn',
-              owner: regPayload.ambLabel && regPayload.ambLabel !== 'Khách mời tham dự'
-                ? `${regPayload.name} · ${regPayload.ambLabel}`
-                : regPayload.name,
+              owner: `${regPayload.name} · ${regPayload.ambLabel}`,
               subtext: 'Vui lòng lưu lại mã này và có mặt trên Zoom đúng khung giờ quay số để xác nhận nhận giải.',
               buttonText: 'Đã hiểu'
             });
@@ -2754,17 +2842,25 @@
           const notDup = await window.gemsCheckDuplicateBeforeSubmit('main');
           if (!notDup) return;
         }
+        const mode = document.getElementById('regAmbMode').value;
+        if (!mode) {
+          showToast('Vui lòng chọn Đại sứ mời hoặc Khách tự do trước khi đăng ký!', 'error');
+          document.getElementById('ambDropdownPanel')?.classList.remove('hidden');
+          document.getElementById('ambDropdownBtn')?.focus();
+          return;
+        }
         const name = document.getElementById('regName').value.trim().toUpperCase();
         const phone = document.getElementById('regPhone').value.trim();
         if (!name || !phone) {
           showToast('Vui lòng nhập đầy đủ Họ tên và Số điện thoại!', 'error');
           return;
         }
-        let ambLabel = (document.getElementById('regAmbName')?.value || '').trim();
-        if (!ambLabel && typeof window.gemsMatchAmbassadorLabelByName === 'function') {
-          ambLabel = window.gemsMatchAmbassadorLabelByName(name);
+        let ambLabel = document.getElementById('regAmbName').value;
+        if (mode === 'other') {
+          const ref = document.getElementById('regReferrer').value.trim();
+          const ch = document.getElementById('regSourceChannel').value;
+          ambLabel = ref ? `Khách tự do (Mời bởi: ${ref})` : `Khách tự do (${ch})`;
         }
-        if (!ambLabel) ambLabel = 'Khách mời tham dự';
 
         const regPayload = {
           action: 'register',
@@ -2782,9 +2878,13 @@
           submitBtn: document.querySelector('#registerForm button[type="submit"]'),
           onSuccess: () => {
             document.getElementById('registerForm').reset();
-            const cEl = document.getElementById('regAmbCode'); if (cEl) cEl.value = '';
-            const nEl = document.getElementById('regAmbName'); if (nEl) nEl.value = '';
-            const bEl = document.getElementById('regNameAmbBadge'); if (bEl) { bEl.textContent = ''; bEl.classList.add('hidden'); }
+            document.getElementById('regAmbMode').value = '';
+            const disp = document.getElementById('ambSelectedDisplay');
+            if (disp) {
+              disp.textContent = '-- Bấm để mở bảng danh sách 46 Đại sứ / Khách tự do --';
+              disp.className = 'text-sm font-semibold text-slate-500 truncate';
+            }
+            document.getElementById('freeGuestExtraBox')?.classList.add('hidden');
           }
         });
       });
@@ -2994,11 +3094,9 @@
       </div>
       <form id="popupReg3DForm" class="space-y-3.5">
         <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
-          <div class="relative">
+          <div>
             <label for="mRegName" class="block text-xs font-extrabold uppercase tracking-wider text-[#0369A1] mb-1">Họ và tên *</label>
-            <input id="mRegName" type="text" required autocomplete="off" placeholder="Gõ họ tên (tự động điền nếu là Đại sứ)..." class="input-3d-modal w-full px-3.5 py-2.5 text-sm font-bold text-[#0C4A6E]" />
-            <input type="hidden" id="mRegAmbLabel" value="" />
-            <div id="mRegNameAmbBadge" class="hidden mt-1 text-[11px] font-bold text-[#0284C7]"></div>
+            <input id="mRegName" type="text" required placeholder="Nhập họ và tên của bạn..." class="input-3d-modal w-full px-3.5 py-2.5 text-sm font-bold text-[#0C4A6E]" />
           </div>
           <div>
             <label for="mRegPhone" class="block text-xs font-extrabold uppercase tracking-wider text-[#0369A1] mb-1">Số điện thoại / Zalo *</label>
@@ -3019,7 +3117,10 @@
             </label>
           </div>
         </div>
-        <!-- v29: Đã bỏ chọn Đại sứ thủ công, tự động điền theo Họ và tên -->
+        <div>
+          <label for="mRegAmbassador" class="block text-xs font-extrabold uppercase tracking-wider text-[#0369A1] mb-1">Người giới thiệu / Đại sứ GEMS *</label>
+          <select id="mRegAmbassador" required class="input-3d-modal w-full px-3.5 py-2.5 text-sm font-bold text-[#0C4A6E]"></select>
+        </div>
         <div>
           <label for="mRegWish" class="block text-xs font-extrabold uppercase tracking-wider text-[#0369A1] mb-1">Lời chúc năm mới</label>
           <textarea id="mRegWish" rows="2" placeholder="Gửi lời chúc tốt đẹp đến cộng đồng GEMS - LIMES..." class="input-3d-modal w-full px-3.5 py-2 text-sm text-[#0C4A6E]"></textarea>
@@ -3309,7 +3410,7 @@
           if (e.target === lbModal) lbModal.classList.add('hidden');
         });
 
-        // Đồng bộ hoàn toàn Popup Form 3D -> Form đăng ký chính (v29: tự động điền Đại sứ + kiểm tra trùng SĐT & Email)
+        // Đồng bộ hoàn toàn Popup Form 3D -> Form đăng ký chính (không nhân bản logic!)
         document.getElementById('popupReg3DForm')?.addEventListener('submit', async (e) => {
           e.preventDefault();
           if (typeof window.gemsValidateRegForm === 'function' && !window.gemsValidateRegForm('modal')) {
@@ -3321,15 +3422,15 @@
           }
           const name = (document.getElementById('mRegName')?.value || '').trim().toUpperCase();
           const phone = (document.getElementById('mRegPhone')?.value || '').trim();
+          const ambLabel = (document.getElementById('mRegAmbassador')?.value || '').trim();
           if (!name || !phone) {
             if (typeof showToast === 'function') showToast('Vui lòng nhập đầy đủ Họ tên và Số điện thoại!', 'error');
             return;
           }
-          let ambLabel = (document.getElementById('mRegAmbLabel')?.value || '').trim();
-          if (!ambLabel && typeof window.gemsMatchAmbassadorLabelByName === 'function') {
-            ambLabel = window.gemsMatchAmbassadorLabelByName(name);
+          if (!ambLabel) {
+            if (typeof showToast === 'function') showToast('Vui lòng chọn Đại sứ mời hoặc Khách mời tự do!', 'error');
+            return;
           }
-          if (!ambLabel) ambLabel = 'Khách mời tham dự';
           const regPayload = {
             action: 'register',
             year: (typeof appState !== 'undefined' && appState.activeYear) ? appState.activeYear : String(new Date().getFullYear()),
@@ -3345,8 +3446,6 @@
             submitBtn: document.querySelector('#popupReg3DForm button[type="submit"]'),
             onSuccess: () => {
               document.getElementById('popupReg3DForm')?.reset();
-              const hEl = document.getElementById('mRegAmbLabel'); if (hEl) hEl.value = '';
-              const bEl = document.getElementById('mRegNameAmbBadge'); if (bEl) { bEl.textContent = ''; bEl.classList.add('hidden'); }
             }
           });
           if (ok && regModal) {
@@ -3515,7 +3614,7 @@ window.addEventListener('DOMContentLoaded', function() {
     return d;
   };
 
-  // v29: Xóa cache hash cũ trong localStorage để luôn kiểm tra theo danh sách mới nhất từ Google Sheet
+  // v30: Xóa cache hash cũ trong localStorage để luôn kiểm tra theo danh sách mới nhất từ Google Sheet
   try { localStorage.removeItem('gems_local_reg_hashes_v24'); } catch (e) {}
   window.__GEMS_LIVE_HASHES_LOADED = false;
 
@@ -4029,139 +4128,9 @@ window.addEventListener('DOMContentLoaded', function() {
     }, 320);
   }
 
-
-  // v29: Tự động gợi ý & điền Họ tên theo danh sách Đại sứ (bỏ bước chọn Đại sứ riêng)
-  function getLiveAmbList() {
-    if (Array.isArray(window.GEMS_ACTIVE_AMBASSADORS) && window.GEMS_ACTIVE_AMBASSADORS.length > 0) {
-      return window.GEMS_ACTIVE_AMBASSADORS;
-    }
-    if (typeof AMBASSADORS_MASTER !== 'undefined' && Array.isArray(AMBASSADORS_MASTER)) {
-      return AMBASSADORS_MASTER;
-    }
-    return [];
-  }
-
-  function formatAmbLabel(a) {
-    const grp = String(a.group || '').replace(/^Cụm\s*/i, 'Nhóm Tổng Đại Sứ ');
-    return `${a.code} · ${a.name}${grp ? ' (' + grp + ')' : ''}`;
-  }
-
-  window.gemsMatchAmbassadorLabelByName = function(rawName) {
-    const target = normVi(rawName);
-    if (!target) return '';
-    const found = getLiveAmbList().find(a => normVi(a.name) === target);
-    return found ? formatAmbLabel(found) : '';
-  };
-
-  function attachAmbassadorNameAutocomplete(inputId, mode) {
-    const inp = document.getElementById(inputId);
-    if (!inp || inp.dataset.ambAutoBound) return;
-    inp.dataset.ambAutoBound = '1';
-    const parent = inp.parentElement;
-    if (parent && getComputedStyle(parent).position === 'static') {
-      parent.style.position = 'relative';
-    }
-    const box = document.createElement('div');
-    box.className = 'hidden absolute left-0 right-0 top-full mt-1 max-h-60 overflow-y-auto bg-white border-2 border-sky-200 rounded-xl shadow-2xl z-[120] divide-y divide-sky-50';
-    parent.appendChild(box);
-
-    const badgeId = mode === 'modal' ? 'mRegNameAmbBadge' : 'regNameAmbBadge';
-    const provId = mode === 'modal' ? 'mRegProvince' : 'regProvince';
-
-    function applyAmbMatch(a) {
-      const label = formatAmbLabel(a);
-      inp.value = String(a.name || '').toUpperCase();
-      if (mode === 'modal') {
-        const h = document.getElementById('mRegAmbLabel');
-        if (h) h.value = label;
-      } else {
-        const cEl = document.getElementById('regAmbCode'); if (cEl) cEl.value = a.code || '';
-        const nEl = document.getElementById('regAmbName'); if (nEl) nEl.value = label;
-        const mEl = document.getElementById('regAmbMode'); if (mEl) mEl.value = 'amb';
-      }
-      const provEl = document.getElementById(provId);
-      if (provEl && !provEl.value.trim() && a.province) {
-        provEl.value = a.province;
-      }
-      const badge = document.getElementById(badgeId);
-      if (badge) {
-        badge.textContent = 'Đã nhận diện Đại sứ GEMS: ' + label;
-        badge.classList.remove('hidden');
-      }
-      validateNameInput(inp);
-    }
-
-    function clearAmbMatch() {
-      if (mode === 'modal') {
-        const h = document.getElementById('mRegAmbLabel');
-        if (h) h.value = '';
-      } else {
-        const cEl = document.getElementById('regAmbCode'); if (cEl) cEl.value = '';
-        const nEl = document.getElementById('regAmbName'); if (nEl) nEl.value = '';
-        const mEl = document.getElementById('regAmbMode'); if (mEl) mEl.value = 'auto';
-      }
-      const badge = document.getElementById(badgeId);
-      if (badge) {
-        badge.textContent = '';
-        badge.classList.add('hidden');
-      }
-    }
-
-    function renderAmbSuggestions(query) {
-      const q = normVi(query);
-      const list = getLiveAmbList();
-      const matched = list.filter(a => {
-        if (!q) return true;
-        return normVi((a.name || '') + ' ' + (a.code || '') + ' ' + (a.group || '')).includes(q);
-      });
-      if (matched.length === 0) {
-        box.classList.add('hidden');
-        return;
-      }
-      const headerHtml = '<div class="px-3 py-1.5 bg-sky-50 text-[10px] font-black uppercase tracking-wider text-[#0369A1]">Gợi ý tự động điền theo Danh sách Đại sứ GEMS</div>';
-      const itemsHtml = matched.slice(0, 20).map(a => {
-        const grp = String(a.group || '').replace(/^Cụm\s*/i, 'Nhóm Tổng Đại Sứ ');
-        return '<button type="button" data-amb-code="' + escHtml(a.code) + '" class="w-full text-left px-3.5 py-2.5 hover:bg-sky-50 transition flex items-center justify-between gap-2 cursor-pointer">' +
-          '<div>' +
-            '<p class="text-sm font-extrabold text-[#0C4A6E]">' + escHtml(a.name) + '</p>' +
-            '<p class="text-[11px] font-semibold text-slate-500">' + escHtml(a.code) + (grp ? ' · ' + escHtml(grp) : '') + '</p>' +
-          '</div>' +
-          '<span class="text-xs font-extrabold text-[#0284C7] shrink-0">Chọn</span>' +
-        '</button>';
-      }).join('');
-      box.innerHTML = headerHtml + itemsHtml;
-      box.querySelectorAll('button[data-amb-code]').forEach(btn => {
-        btn.addEventListener('mousedown', (ev) => {
-          ev.preventDefault();
-          const code = btn.getAttribute('data-amb-code');
-          const found = list.find(x => String(x.code) === String(code));
-          if (found) applyAmbMatch(found);
-          box.classList.add('hidden');
-        });
-      });
-      box.classList.remove('hidden');
-    }
-
-    inp.addEventListener('focus', () => renderAmbSuggestions(inp.value));
-    inp.addEventListener('input', () => {
-      const exact = getLiveAmbList().find(a => normVi(a.name) === normVi(inp.value));
-      if (exact) applyAmbMatch(exact);
-      else clearAmbMatch();
-      renderAmbSuggestions(inp.value);
-    });
-    inp.addEventListener('keydown', (ev) => {
-      if (ev.key === 'Escape') box.classList.add('hidden');
-    });
-    document.addEventListener('click', (ev) => {
-      if (ev.target !== inp && !box.contains(ev.target)) box.classList.add('hidden');
-    });
-  }
-
   window.addEventListener('DOMContentLoaded', () => {
     refreshGitHubImages();
     bindValidationInputs();
-    attachAmbassadorNameAutocomplete('regName', 'main');
-    attachAmbassadorNameAutocomplete('mRegName', 'modal');
     initDkKmBindings();
     preloadVipGuestsOnce();
     autoOpenInvitePopup();
@@ -4545,7 +4514,7 @@ window.addEventListener('DOMContentLoaded', function() {
 })();
 </script>
 
-  <!-- POPUP THÔNG BÁO CHÍNH GIỮA MÀN HÌNH (v29) -->
+  <!-- POPUP THÔNG BÁO CHÍNH GIỮA MÀN HÌNH (v30) -->
   <div id="gemsCenterNotifyModal" class="hidden fixed inset-0 z-[160] bg-[#041028]/78 backdrop-blur-sm flex items-center justify-center p-4" role="dialog" aria-modal="true">
     <div id="gemsCenterNotifyCard" class="relative max-w-md w-full rounded-3xl bg-white border-2 border-[#0284C7] shadow-[0_24px_70px_rgba(3,105,161,0.45)] p-6 sm:p-7 text-center space-y-4">
       <button type="button" id="btnCloseCenterNotifyX" aria-label="Đóng thông báo" class="absolute top-3.5 right-3.5 w-9 h-9 rounded-full bg-slate-100 hover:bg-rose-600 text-slate-600 hover:text-white font-black text-sm flex items-center justify-center transition cursor-pointer">X</button>

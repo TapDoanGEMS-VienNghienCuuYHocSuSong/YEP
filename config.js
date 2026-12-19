@@ -6,7 +6,7 @@ window.GEMS_YEP_API_URL = "https://script.google.com/macros/s/AKfycbzCMAEDw9P80R
 window.GEMS_API_URL = window.GEMS_YEP_API_URL;
 window.GEMS_YEP_CONFIG = {
   API_URL: window.GEMS_YEP_API_URL,
-  WEB_VERSION: "v29"
+  WEB_VERSION: "v30"
 };
 
 /**
