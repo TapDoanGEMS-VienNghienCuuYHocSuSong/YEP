@@ -699,7 +699,7 @@
       const lbl = document.getElementById('syncLabel');
       if (lbl) lbl.textContent = 'Đang đồng bộ...';
       try {
-        const res = await fetch(`${api}?year=${encodeURIComponent(state.year)}&pin=${encodeURIComponent(pin)}`);
+        const res = await fetch(`${api}?year=${encodeURIComponent(state.year)}&pin=${encodeURIComponent(pin)}&_t=${Date.now()}`, { cache: 'no-store' });
         const data = await res.json();
         if (data.status !== 'ok') throw new Error(data.message || 'Lỗi tải dữ liệu');
         if (Array.isArray(data.prizes) && data.prizes.length) state.prizes = data.prizes;

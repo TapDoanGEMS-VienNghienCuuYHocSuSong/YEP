@@ -722,7 +722,7 @@
       }
       try {
         const pinParam = adminUnlocked && adminPin ? '&pin=' + encodeURIComponent(adminPin) : '';
-        const res = await fetch(`${api}?year=${encodeURIComponent(REAL_YEAR)}${pinParam}`);
+        const res = await fetch(`${api}?year=${encodeURIComponent(REAL_YEAR)}${pinParam}&_t=${Date.now()}`, { cache: 'no-store' });
         const data = await res.json();
         if (data.status !== 'ok') throw new Error(data.message || 'Lỗi tải dữ liệu');
         if (Array.isArray(data.ambassadors) && data.ambassadors.length) {

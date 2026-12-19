@@ -652,7 +652,7 @@
       saveState();
       showToast('Đang đồng bộ dữ liệu từ Google Sheet...');
       try {
-        const res = await fetch(url);
+        const res = await fetch(url + (url.includes('?') ? '&' : '?') + '_t=' + Date.now(), { cache: 'no-store' });
         if (!res.ok) throw new Error('HTTP ' + res.status);
         const json = await res.json();
         const rows = Array.isArray(json.ambassadors) ? json.ambassadors : (Array.isArray(json.data) ? json.data : (Array.isArray(json) ? json : []));

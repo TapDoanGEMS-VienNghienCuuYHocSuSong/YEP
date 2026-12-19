@@ -906,87 +906,17 @@
           </div>
 
           <form id="registerForm" class="space-y-4">
-            <!-- 3D Ambassador Table-Dropdown Selector -->
-            <div class="relative" id="ambDropdownWrapper">
-              <label class="block text-xs font-extrabold text-[#0369A1] uppercase tracking-wide mb-1.5">
-                Chọn Đại sứ (hoặc chọn Khác nếu là Khách mời tự do) *
-              </label>
-              <button id="ambDropdownBtn" type="button" class="input-3d w-full px-4 py-3 text-left flex items-center justify-between gap-2 cursor-pointer">
-                <span id="ambSelectedDisplay" class="text-sm font-semibold text-slate-500 truncate">-- Bấm để mở bảng danh sách 46 Đại sứ / Khách tự do --</span>
-                <i data-lucide="chevron-down" class="w-5 h-5 text-[#0284C7] shrink-0"></i>
-              </button>
-              <input type="hidden" id="regAmbCode" value="" />
-              <input type="hidden" id="regAmbName" value="" />
-              <input type="hidden" id="regAmbMode" value="" />
-
-              <!-- Floating 3D Table Dropdown -->
-              <div id="ambDropdownPanel" class="dropdown-3d-panel hidden absolute left-0 right-0 mt-2 z-50 overflow-hidden">
-                <div class="bg-gradient-to-r from-[#0284C7] to-[#0369A1] text-white px-4 py-3 flex items-center justify-between gap-2">
-                  <span class="text-xs font-extrabold uppercase tracking-wide flex items-center gap-1.5">
-                    <i data-lucide="table-2" class="w-4 h-4"></i> Danh sách Đại sứ GEMS (46 Đại sứ chuẩn gốc)
-                  </span>
-                  <button id="btnCloseAmbDropdown" type="button" class="text-white/80 hover:text-white"><i data-lucide="x" class="w-4 h-4"></i></button>
-                </div>
-                <div class="p-3 bg-sky-50/70 border-b border-sky-100">
-                  <div class="relative">
-                    <i data-lucide="search" class="w-4 h-4 text-[#0284C7] absolute left-3 top-1/2 -translate-y-1/2"></i>
-                    <input id="ambTableSearch" type="text" placeholder="Tìm nhanh theo mã số (VD: 0120DS), họ tên, Nhóm Tổng Đại Sứ..." class="input-3d w-full pl-9 pr-3 py-2 text-xs font-medium" />
-                  </div>
-                </div>
-                <!-- Highlighted "Khác" Row for Free Guests -->
-                <div class="p-2 bg-white border-b border-sky-100">
-                  <button id="btnSelectOtherGuest" type="button" class="w-full text-left px-3 py-2.5 rounded-xl bg-sky-50 hover:bg-sky-100 border border-sky-200 flex items-center justify-between gap-2 transition">
-                    <div class="flex items-center gap-2">
-                      <span class="px-2 py-0.5 rounded-md bg-[#0284C7] text-white text-[11px] font-extrabold">KHÁC</span>
-                      <span class="text-xs font-extrabold text-[#0369A1]">Người tham gia tự do / Khách mời ngoài danh sách</span>
-                    </div>
-                    <span class="text-[11px] font-bold text-[#0284C7]">Chọn mục này →</span>
-                  </button>
-                </div>
-                <!-- 3D Scrollable Table -->
-                <div class="max-h-64 overflow-y-auto bg-white">
-                  <table class="w-full text-left border-collapse text-xs">
-                    <thead class="bg-sky-50 text-[#0369A1] sticky top-0 z-10 border-b border-sky-100">
-                      <tr>
-                        <th class="py-2 px-3 font-extrabold">Mã số</th>
-                        <th class="py-2 px-3 font-extrabold">Họ và tên Đại sứ</th>
-                        <th class="py-2 px-3 font-extrabold">Nhóm Tổng Đại Sứ</th>
-                        <th class="py-2 px-3 font-extrabold text-right">Chọn</th>
-                      </tr>
-                    </thead>
-                    <tbody id="ambTableBody" class="divide-y divide-sky-50"></tbody>
-                  </table>
-                </div>
-              </div>
-            </div>
-
-            <!-- Extra 3D Input Frame when "Khác (Người tham gia tự do)" is chosen -->
-            <div id="freeGuestExtraBox" class="hidden p-4 rounded-2xl bg-sky-50/70 border-2 border-sky-200 space-y-3">
-              <p class="text-xs font-extrabold text-[#0369A1] flex items-center gap-1.5">
-                <i data-lucide="user-check" class="w-4 h-4 text-[#0284C7]"></i> Thông tin dành cho Người tham gia tự do
-              </p>
-              <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-                <div>
-                  <label class="block text-xs font-bold text-slate-600 mb-1">Người giới thiệu (nếu có)</label>
-                  <input id="regReferrer" type="text" placeholder="Tên người mời hoặc ghi Tự do" class="input-3d w-full px-3.5 py-2.5 text-sm" />
-                </div>
-                <div>
-                  <label class="block text-xs font-bold text-slate-600 mb-1">Kênh biết đến chương trình</label>
-                  <select id="regSourceChannel" class="input-3d w-full px-3.5 py-2.5 text-sm">
-                    <option value="Cộng đồng GEMS / Zalo">Cộng đồng GEMS / Zalo</option>
-                    <option value="YouTube / Facebook GEMS">YouTube / Facebook GEMS</option>
-                    <option value="Bạn bè / Học viên giới thiệu">Bạn bè / Học viên giới thiệu</option>
-                    <option value="Khác">Khác</option>
-                  </select>
-                </div>
-              </div>
-            </div>
+            <!-- Hidden Ambassador auto-match fields (v29: bỏ chọn đại sứ thủ công, tự động fill theo tên) -->
+            <input type="hidden" id="regAmbCode" value="" />
+            <input type="hidden" id="regAmbName" value="" />
+            <input type="hidden" id="regAmbMode" value="auto" />
 
             <!-- 3D Inputs Grid -->
             <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-              <div>
+              <div class="relative">
                 <label class="block text-xs font-extrabold text-[#0369A1] uppercase tracking-wide mb-1.5">Họ và tên người tham dự *</label>
-                <input id="regName" type="text" required placeholder="VD: Nguyễn Văn A" class="input-3d w-full px-4 py-2.5 text-sm font-medium" />
+                <input id="regName" type="text" required autocomplete="off" placeholder="Gõ họ tên (tự động điền nếu là Đại sứ)..." class="input-3d w-full px-4 py-2.5 text-sm font-medium" />
+                <div id="regNameAmbBadge" class="hidden mt-1 text-[11px] font-bold text-[#0284C7]"></div>
               </div>
               <div>
                 <label class="block text-xs font-extrabold text-[#0369A1] uppercase tracking-wide mb-1.5">Số điện thoại / Zalo *</label>
@@ -1036,7 +966,7 @@
               <i data-lucide="info" class="w-5 h-5 text-[#0284C7]"></i> Quy định tham gia Quay thưởng
             </h3>
             <ul class="text-xs sm:text-sm text-slate-600 space-y-2.5 leading-relaxed">
-              <li class="flex items-start gap-2"><span class="w-5 h-5 rounded-full bg-sky-100 text-[#0284C7] font-extrabold text-xs flex items-center justify-center shrink-0 mt-0.5">1</span> Mỗi số điện thoại chỉ đăng ký 1 mã dự thưởng duy nhất trong năm.</li>
+              <li class="flex items-start gap-2"><span class="w-5 h-5 rounded-full bg-sky-100 text-[#0284C7] font-extrabold text-xs flex items-center justify-center shrink-0 mt-0.5">1</span> Mỗi số điện thoại và email chỉ đăng ký 1 mã dự thưởng duy nhất trong năm.</li>
               <li class="flex items-start gap-2"><span class="w-5 h-5 rounded-full bg-sky-100 text-[#0284C7] font-extrabold text-xs flex items-center justify-center shrink-0 mt-0.5">2</span> Khách mời cần có mặt trực tiếp trong phòng Zoom khi BTC công bố kết quả; nếu vắng mặt, BTC sẽ quay lại ngay để tìm chủ nhân mới.</li>
               <li class="flex items-start gap-2"><span class="w-5 h-5 rounded-full bg-sky-100 text-[#0284C7] font-extrabold text-xs flex items-center justify-center shrink-0 mt-0.5">3</span><span>Danh sách nhận thưởng chính thức sẽ được mở công khai tại mục <strong>Danh sách Nhận thưởng</strong> sau khi chương trình kết thúc.</span></li>
             </ul>
@@ -1496,11 +1426,16 @@
     let currentCandidate = null;
 
     function loadState() {
+      // v29: Luôn khởi tạo sạch và ưu tiên dữ liệu trực tiếp mới nhất từ Google Sheet, không nạp cache cũ từ localStorage
       try {
-        const raw = localStorage.getItem(STORAGE_KEY);
-        if (raw) {
-          const saved = JSON.parse(raw);
-          appState = { ...appState, ...saved, role: 'guest', activeTab: 'register' };
+        if (window.GEMS_DEFAULT_ROUTE_MODE === 'admin') {
+          const raw = localStorage.getItem(STORAGE_KEY);
+          if (raw) {
+            const saved = JSON.parse(raw);
+            if (saved && saved.activeYear) appState.activeYear = saved.activeYear;
+          }
+        } else {
+          localStorage.removeItem(STORAGE_KEY);
         }
       } catch (e) {}
     }
@@ -1684,7 +1619,7 @@
     
     async function loadFastCdnSnapshot() {
       try {
-        const r = await fetch('../data/public_snapshot.json?t=' + Math.floor(Date.now() / 60000));
+        const r = await fetch('../data/public_snapshot.json?v=' + Date.now(), { cache: 'no-store' });
         if (!r.ok) return;
         const snap = await r.json();
         if (snap.status !== 'ok') return;
@@ -2323,6 +2258,7 @@
 
 
     let activeAmbassadors = [...AMBASSADORS_MASTER];
+    window.GEMS_ACTIVE_AMBASSADORS = activeAmbassadors;
 
     function getApiUrl() {
       return (window.GEMS_YEP_API_URL || window.GEMS_API_URL || (window.GEMS_YEP_CONFIG && window.GEMS_YEP_CONFIG.API_URL) || appState.gasUrl || '').trim();
@@ -2333,10 +2269,12 @@
       if (!api || !api.startsWith('https://')) return false;
       try {
         const pinParam = appState.role === 'admin' ? '&pin=' + encodeURIComponent(appState.adminPin) : '';
-        const res = await fetch(`${api}?year=${encodeURIComponent(appState.activeYear)}${pinParam}`);
+        const res = await fetch(`${api}?year=${encodeURIComponent(appState.activeYear)}${pinParam}&_t=${Date.now()}`, { cache: 'no-store' });
         if (!res.ok) throw new Error('HTTP ' + res.status);
         const data = await res.json();
         if (data.status !== 'ok') throw new Error(data.message || 'Lỗi đồng bộ Sheet');
+        window.__GEMS_LIVE_DATA_LOADED = true;
+        if (typeof window.GEMS_APPLY_VERSION_META === 'function') window.GEMS_APPLY_VERSION_META(data);
 
         const yr = getYr();
         if (data.eventConfig) {
@@ -2355,20 +2293,19 @@
         if (Array.isArray(data.archives)) {
           activeArchives = data.archives;
         }
-        if (Array.isArray(data.ambassadors) && data.ambassadors.length > 0) {
+        if (Array.isArray(data.ambassadors)) {
           activeAmbassadors = data.ambassadors.map(a => Object.assign({}, a, {
             group: String(a.group || '').replace(/^Cụm\s*/i, 'Nhóm Tổng Đại Sứ ')
           }));
-          renderAmbassadorTable(document.getElementById('ambTableSearch')?.value || '');
-          if (typeof window.syncModalAmbassadorSelect === 'function') window.syncModalAmbassadorSelect();
+          window.GEMS_ACTIVE_AMBASSADORS = activeAmbassadors;
         }
         if (typeof data.totalRegistrations === 'number') {
           yr.totalRegistrations = data.totalRegistrations;
         }
         if (typeof window.gemsIngestRegistryHashes === 'function') {
-          window.gemsIngestRegistryHashes(data);
+          window.gemsIngestRegistryHashes(data, true);
         }
-        if (Array.isArray(data.prizes) && data.prizes.length > 0) {
+        if (Array.isArray(data.prizes)) {
           const bust = Date.now();
           yr.prizes = data.prizes.map(p => {
             const np = Object.assign({}, p);
@@ -2628,32 +2565,7 @@
         }
       });
 
-      // 3D Ambassador Dropdown
-      const panel = document.getElementById('ambDropdownPanel');
-      document.getElementById('ambDropdownBtn').addEventListener('click', () => {
-        panel.classList.toggle('hidden');
-        if (!panel.classList.contains('hidden')) {
-          renderAmbassadorTable(document.getElementById('ambTableSearch').value);
-          document.getElementById('ambTableSearch').focus();
-        }
-      });
-      document.getElementById('btnCloseAmbDropdown').addEventListener('click', () => panel.classList.add('hidden'));
-      document.getElementById('ambTableSearch').addEventListener('input', (e) => renderAmbassadorTable(e.target.value));
-
-      document.getElementById('btnSelectOtherGuest').addEventListener('click', () => {
-        document.getElementById('regAmbCode').value = 'KHAC';
-        document.getElementById('regAmbName').value = 'Khách mời tự do';
-        document.getElementById('regAmbMode').value = 'other';
-        const disp = document.getElementById('ambSelectedDisplay');
-        disp.textContent = 'KHÁC – Người tham gia tự do / Khách mời ngoài danh sách';
-        disp.className = 'text-sm font-extrabold text-[#0284C7] truncate';
-        document.getElementById('freeGuestExtraBox').classList.remove('hidden');
-        panel.classList.add('hidden');
-      });
-
-      document.addEventListener('click', (e) => {
-        if (!e.target.closest('#ambDropdownWrapper')) panel.classList.add('hidden');
-      });
+      // v29: Đã bỏ dropdown chọn Đại sứ thủ công, tự động gợi ý & fill theo ô Họ và tên
 
       // Registration Submit
       window.gemsSubmitGuestRegistration = async function(regPayload, opts) {
@@ -2687,15 +2599,51 @@
           const codeEl = document.getElementById('ticketCodeDisplay');
           const ownerEl = document.getElementById('ticketOwnerDisplay');
           const ticketEl = document.getElementById('regSuccessTicket');
-          if (codeEl) codeEl.textContent = finalCode;
-          if (ownerEl) ownerEl.textContent = `${regPayload.name} · ${regPayload.ambLabel}`;
-          if (ticketEl) ticketEl.classList.remove('hidden');
 
           if (resp.status === 'duplicate') {
-            showToast('Số điện thoại này đã đăng ký trước đó. Mã dự thưởng của bạn là: ' + finalCode);
-            if (ticketEl) ticketEl.scrollIntoView({ behavior: 'smooth', block: 'center' });
-            return true;
+            if (typeof window.gemsRecordSubmittedHashes === 'function') {
+              await window.gemsRecordSubmittedHashes(regPayload.phone, regPayload.email);
+            }
+            const dupField = resp.field || 'phone';
+            const prefix = opts.formPrefix || 'main';
+            const phId = prefix === 'modal' ? 'mRegPhone' : 'regPhone';
+            const emId = prefix === 'modal' ? 'mRegEmail' : 'regEmail';
+            if (dupField === 'phone' || dupField === 'both') {
+              if (typeof window.gemsSetFieldErrorById === 'function') {
+                window.gemsSetFieldErrorById(phId, 'Tài khoản đã tồn tại: Số điện thoại này đã được đăng ký trước đó (Mã: ' + finalCode + ').');
+              }
+            }
+            if (dupField === 'email' || dupField === 'both') {
+              if (typeof window.gemsSetFieldErrorById === 'function') {
+                window.gemsSetFieldErrorById(emId, 'Tài khoản đã tồn tại: Email này đã được đăng ký trước đó (Mã: ' + finalCode + ').');
+              }
+            }
+            if (typeof window.showCenterPopup === 'function') {
+              window.showCenterPopup({
+                type: 'duplicate',
+                title: 'Tài khoản đã tồn tại!',
+                message: resp.message || ('Thông tin này đã được đăng ký trước đó. Mỗi người chỉ được đăng ký 1 lần.'),
+                code: finalCode,
+                codeLabel: 'Mã dự thưởng đã cấp trước đó',
+                owner: regPayload.name,
+                subtext: 'Bạn không cần đăng ký lại. Vui lòng giữ nguyên mã dự thưởng này để tham gia quay số trên Zoom.',
+                buttonText: 'Đã hiểu'
+              });
+            } else {
+              showToast(resp.message || ('Tài khoản đã tồn tại! Mã dự thưởng: ' + finalCode), 'error');
+            }
+            return false;
           }
+
+          if (typeof window.gemsRecordSubmittedHashes === 'function') {
+            await window.gemsRecordSubmittedHashes(regPayload.phone, regPayload.email);
+          }
+
+          if (codeEl) codeEl.textContent = finalCode;
+          if (ownerEl) ownerEl.textContent = regPayload.ambLabel && regPayload.ambLabel !== 'Khách mời tham dự'
+            ? `${regPayload.name} · ${regPayload.ambLabel}`
+            : `${regPayload.name}`;
+          if (ticketEl) ticketEl.classList.remove('hidden');
 
           const existsIdx = yr.participants.findIndex(p => p.code === finalCode);
           const rec = {
@@ -2704,19 +2652,32 @@
             phone: regPayload.phone,
             email: regPayload.email || '',
             province: regPayload.province || '',
-            ambLabel: regPayload.ambLabel || '',
+            ambLabel: regPayload.ambLabel || 'Khách mời tham dự',
             wish: regPayload.wish || '',
             status: 'eligible'
           };
           if (existsIdx >= 0) yr.participants[existsIdx] = rec;
           else yr.participants.unshift(rec);
 
-          try { saveState(); } catch (e) {}
           try { renderAll(); } catch (e) {}
 
           if (typeof opts.onSuccess === 'function') opts.onSuccess(finalCode);
-          showToast('Đăng ký thành công! Mã dự thưởng của bạn là ' + finalCode, 'success');
-          if (ticketEl) ticketEl.scrollIntoView({ behavior: 'smooth', block: 'center' });
+          if (typeof window.showCenterPopup === 'function') {
+            window.showCenterPopup({
+              type: 'success',
+              title: 'Đăng ký thành công!',
+              message: 'Thông tin tham dự của bạn đã được cập nhật và gửi đi thành công.',
+              code: finalCode,
+              codeLabel: 'Mã dự thưởng của bạn',
+              owner: regPayload.ambLabel && regPayload.ambLabel !== 'Khách mời tham dự'
+                ? `${regPayload.name} · ${regPayload.ambLabel}`
+                : regPayload.name,
+              subtext: 'Vui lòng lưu lại mã này và có mặt trên Zoom đúng khung giờ quay số để xác nhận nhận giải.',
+              buttonText: 'Đã hiểu'
+            });
+          } else {
+            showToast('Đăng ký thành công! Mã dự thưởng của bạn là ' + finalCode, 'success');
+          }
           if (typeof syncLiveFromSheet === 'function') syncLiveFromSheet(true);
           return true;
         } catch (err) {
@@ -2732,12 +2693,12 @@
 
       document.getElementById('registerForm').addEventListener('submit', async (e) => {
         e.preventDefault();
-        const mode = document.getElementById('regAmbMode').value;
-        if (!mode) {
-          showToast('Vui lòng chọn Đại sứ mời hoặc Khách tự do trước khi đăng ký!', 'error');
-          document.getElementById('ambDropdownPanel')?.classList.remove('hidden');
-          document.getElementById('ambDropdownBtn')?.focus();
+        if (typeof window.gemsValidateRegForm === 'function' && !window.gemsValidateRegForm('main')) {
           return;
+        }
+        if (typeof window.gemsCheckDuplicateBeforeSubmit === 'function') {
+          const notDup = await window.gemsCheckDuplicateBeforeSubmit('main');
+          if (!notDup) return;
         }
         const name = document.getElementById('regName').value.trim().toUpperCase();
         const phone = document.getElementById('regPhone').value.trim();
@@ -2745,12 +2706,11 @@
           showToast('Vui lòng nhập đầy đủ Họ tên và Số điện thoại!', 'error');
           return;
         }
-        let ambLabel = document.getElementById('regAmbName').value;
-        if (mode === 'other') {
-          const ref = document.getElementById('regReferrer').value.trim();
-          const ch = document.getElementById('regSourceChannel').value;
-          ambLabel = ref ? `Khách tự do (Mời bởi: ${ref})` : `Khách tự do (${ch})`;
+        let ambLabel = (document.getElementById('regAmbName')?.value || '').trim();
+        if (!ambLabel && typeof window.gemsMatchAmbassadorLabelByName === 'function') {
+          ambLabel = window.gemsMatchAmbassadorLabelByName(name);
         }
+        if (!ambLabel) ambLabel = 'Khách mời tham dự';
 
         const regPayload = {
           action: 'register',
@@ -2764,16 +2724,13 @@
         };
 
         await window.gemsSubmitGuestRegistration(regPayload, {
+          formPrefix: 'main',
           submitBtn: document.querySelector('#registerForm button[type="submit"]'),
           onSuccess: () => {
             document.getElementById('registerForm').reset();
-            document.getElementById('regAmbMode').value = '';
-            const disp = document.getElementById('ambSelectedDisplay');
-            if (disp) {
-              disp.textContent = '-- Bấm để mở bảng danh sách 46 Đại sứ / Khách tự do --';
-              disp.className = 'text-sm font-semibold text-slate-500 truncate';
-            }
-            document.getElementById('freeGuestExtraBox')?.classList.add('hidden');
+            const cEl = document.getElementById('regAmbCode'); if (cEl) cEl.value = '';
+            const nEl = document.getElementById('regAmbName'); if (nEl) nEl.value = '';
+            const bEl = document.getElementById('regNameAmbBadge'); if (bEl) { bEl.textContent = ''; bEl.classList.add('hidden'); }
           }
         });
       });
@@ -2910,9 +2867,11 @@
       </div>
       <form id="popupReg3DForm" class="space-y-3.5">
         <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
-          <div>
+          <div class="relative">
             <label for="mRegName" class="block text-xs font-extrabold uppercase tracking-wider text-[#0369A1] mb-1">Họ và tên *</label>
-            <input id="mRegName" type="text" required placeholder="Nhập họ và tên của bạn..." class="input-3d-modal w-full px-3.5 py-2.5 text-sm font-bold text-[#0C4A6E]" />
+            <input id="mRegName" type="text" required autocomplete="off" placeholder="Gõ họ tên (tự động điền nếu là Đại sứ)..." class="input-3d-modal w-full px-3.5 py-2.5 text-sm font-bold text-[#0C4A6E]" />
+            <input type="hidden" id="mRegAmbLabel" value="" />
+            <div id="mRegNameAmbBadge" class="hidden mt-1 text-[11px] font-bold text-[#0284C7]"></div>
           </div>
           <div>
             <label for="mRegPhone" class="block text-xs font-extrabold uppercase tracking-wider text-[#0369A1] mb-1">Số điện thoại / Zalo *</label>
@@ -2933,10 +2892,7 @@
             </label>
           </div>
         </div>
-        <div>
-          <label for="mRegAmbassador" class="block text-xs font-extrabold uppercase tracking-wider text-[#0369A1] mb-1">Người giới thiệu / Đại sứ GEMS *</label>
-          <select id="mRegAmbassador" required class="input-3d-modal w-full px-3.5 py-2.5 text-sm font-bold text-[#0C4A6E]"></select>
-        </div>
+        <!-- v29: Đã bỏ chọn Đại sứ thủ công, tự động điền theo Họ và tên -->
         <div>
           <label for="mRegWish" class="block text-xs font-extrabold uppercase tracking-wider text-[#0369A1] mb-1">Lời chúc năm mới</label>
           <textarea id="mRegWish" rows="2" placeholder="Gửi lời chúc tốt đẹp đến cộng đồng GEMS - LIMES..." class="input-3d-modal w-full px-3.5 py-2 text-sm text-[#0C4A6E]"></textarea>
@@ -3226,20 +3182,27 @@
           if (e.target === lbModal) lbModal.classList.add('hidden');
         });
 
-        // Đồng bộ hoàn toàn Popup Form 3D -> Form đăng ký chính (không nhân bản logic!)
+        // Đồng bộ hoàn toàn Popup Form 3D -> Form đăng ký chính (v29: tự động điền Đại sứ + kiểm tra trùng SĐT & Email)
         document.getElementById('popupReg3DForm')?.addEventListener('submit', async (e) => {
           e.preventDefault();
+          if (typeof window.gemsValidateRegForm === 'function' && !window.gemsValidateRegForm('modal')) {
+            return;
+          }
+          if (typeof window.gemsCheckDuplicateBeforeSubmit === 'function') {
+            const notDup = await window.gemsCheckDuplicateBeforeSubmit('modal');
+            if (!notDup) return;
+          }
           const name = (document.getElementById('mRegName')?.value || '').trim().toUpperCase();
           const phone = (document.getElementById('mRegPhone')?.value || '').trim();
-          const ambLabel = (document.getElementById('mRegAmbassador')?.value || '').trim();
           if (!name || !phone) {
             if (typeof showToast === 'function') showToast('Vui lòng nhập đầy đủ Họ tên và Số điện thoại!', 'error');
             return;
           }
-          if (!ambLabel) {
-            if (typeof showToast === 'function') showToast('Vui lòng chọn Đại sứ mời hoặc Khách mời tự do!', 'error');
-            return;
+          let ambLabel = (document.getElementById('mRegAmbLabel')?.value || '').trim();
+          if (!ambLabel && typeof window.gemsMatchAmbassadorLabelByName === 'function') {
+            ambLabel = window.gemsMatchAmbassadorLabelByName(name);
           }
+          if (!ambLabel) ambLabel = 'Khách mời tham dự';
           const regPayload = {
             action: 'register',
             year: (typeof appState !== 'undefined' && appState.activeYear) ? appState.activeYear : String(new Date().getFullYear()),
@@ -3251,9 +3214,12 @@
             wish: (document.getElementById('mRegWish')?.value || '').trim()
           };
           const ok = await window.gemsSubmitGuestRegistration(regPayload, {
+            formPrefix: 'modal',
             submitBtn: document.querySelector('#popupReg3DForm button[type="submit"]'),
             onSuccess: () => {
               document.getElementById('popupReg3DForm')?.reset();
+              const hEl = document.getElementById('mRegAmbLabel'); if (hEl) hEl.value = '';
+              const bEl = document.getElementById('mRegNameAmbBadge'); if (bEl) { bEl.textContent = ''; bEl.classList.add('hidden'); }
             }
           });
           if (ok && regModal) {
@@ -3456,42 +3422,38 @@ window.addEventListener('DOMContentLoaded', function() {
     return d;
   };
 
-  const LOCAL_HASH_KEY = 'gems_local_reg_hashes_v24';
-  (function loadLocalRegHashes() {
-    try {
-      const saved = JSON.parse(localStorage.getItem(LOCAL_HASH_KEY) || '{}');
-      if (Array.isArray(saved.p)) saved.p.forEach(h => h && window.GEMS_PHONE_HASHES.add(String(h).toLowerCase()));
-      if (Array.isArray(saved.e)) saved.e.forEach(h => h && window.GEMS_EMAIL_HASHES.add(String(h).toLowerCase()));
-    } catch (e) {}
-  })();
+  // v29: Xóa cache hash cũ trong localStorage để luôn kiểm tra theo danh sách mới nhất từ Google Sheet
+  try { localStorage.removeItem('gems_local_reg_hashes_v24'); } catch (e) {}
+  window.__GEMS_LIVE_HASHES_LOADED = false;
 
   window.gemsRecordSubmittedHashes = async function(rawPhone, rawEmail) {
     try {
       const pKey = window.gemsNormalizePhoneKey(rawPhone);
       const eKey = String(rawEmail || '').trim().toLowerCase();
-      const saved = JSON.parse(localStorage.getItem(LOCAL_HASH_KEY) || '{"p":[],"e":[]}');
-      if (!Array.isArray(saved.p)) saved.p = [];
-      if (!Array.isArray(saved.e)) saved.e = [];
       if (pKey.length >= 7) {
         const ph = await gemsSha256(pKey);
-        if (ph) {
-          window.GEMS_PHONE_HASHES.add(ph);
-          if (!saved.p.includes(ph)) saved.p.push(ph);
-        }
+        if (ph) window.GEMS_PHONE_HASHES.add(ph);
       }
       if (eKey && EMAIL_RE.test(eKey)) {
         const eh = await gemsSha256(eKey);
-        if (eh) {
-          window.GEMS_EMAIL_HASHES.add(eh);
-          if (!saved.e.includes(eh)) saved.e.push(eh);
-        }
+        if (eh) window.GEMS_EMAIL_HASHES.add(eh);
       }
-      localStorage.setItem(LOCAL_HASH_KEY, JSON.stringify(saved));
     } catch (e) {}
   };
 
-  window.gemsIngestRegistryHashes = function(data) {
+  window.gemsIngestRegistryHashes = function(data, replaceExisting) {
     if (!data) return;
+    if (replaceExisting) {
+      window.__GEMS_LIVE_HASHES_LOADED = true;
+      if (Array.isArray(data.registeredPhoneHashes)) {
+        window.GEMS_PHONE_HASHES = new Set(data.registeredPhoneHashes.filter(Boolean).map(h => String(h).toLowerCase()));
+      }
+      if (Array.isArray(data.registeredEmailHashes)) {
+        window.GEMS_EMAIL_HASHES = new Set(data.registeredEmailHashes.filter(Boolean).map(h => String(h).toLowerCase()));
+      }
+      return;
+    }
+    if (window.__GEMS_LIVE_HASHES_LOADED) return;
     if (Array.isArray(data.registeredPhoneHashes)) {
       data.registeredPhoneHashes.forEach(h => { if (h) window.GEMS_PHONE_HASHES.add(String(h).toLowerCase()); });
     }
@@ -3500,14 +3462,29 @@ window.addEventListener('DOMContentLoaded', function() {
     }
   };
 
-  // Preload pre-built GitHub CDN snapshot immediately for instant 0ms anti-spam & list checks
-  (async function preloadGithubSnapshot() {
-    try {
-      const r = await fetch('../data/public_snapshot.json?v=' + Date.now(), { cache: 'no-store' });
-      if (!r.ok) return;
-      const snap = await r.json();
-      window.gemsIngestRegistryHashes(snap);
-    } catch (e) {}
+  // Tải sẵn tức thì danh sách đã đăng ký (song song: snapshot CDN 0ms + live registeredIndex mới nhất từ Google Sheet)
+  (function preloadRegisteredListsFast() {
+    fetch('../data/public_snapshot.json?v=' + Date.now(), { cache: 'no-store' })
+      .then(r => r.ok ? r.json() : null)
+      .then(snap => { if (snap) window.gemsIngestRegistryHashes(snap, false); })
+      .catch(() => {});
+
+    const api = (window.GEMS_YEP_API_URL || window.GEMS_API_URL || (window.GEMS_YEP_CONFIG && window.GEMS_YEP_CONFIG.API_URL) || '').trim();
+    if (api && api.startsWith('https://')) {
+      const yr = (typeof appState !== 'undefined' && appState.activeYear) ? appState.activeYear : String(new Date().getFullYear());
+      fetch(api + '?action=registeredIndex&year=' + encodeURIComponent(yr) + '&_t=' + Date.now(), { cache: 'no-store' })
+        .then(r => r.ok ? r.json() : null)
+        .then(d => {
+          if (d && d.status === 'ok') {
+            window.gemsIngestRegistryHashes(d, true);
+            if (typeof d.totalRegistrations === 'number') {
+              const pubEl = document.getElementById('pubStatTotal');
+              if (pubEl) pubEl.textContent = String(d.totalRegistrations);
+            }
+          }
+        })
+        .catch(() => {});
+    }
   })();
   const VN_PHONE_RE = /^(0[35789]\d{8}|84[35789]\d{8})$/;
 
@@ -3621,7 +3598,7 @@ window.addEventListener('DOMContentLoaded', function() {
       if (digits.length >= 7 && window.GEMS_PHONE_HASHES && window.GEMS_PHONE_HASHES.size > 0) {
         const h = await gemsSha256(digits);
         if (h && window.GEMS_PHONE_HASHES.has(h)) {
-          const msg = 'Số điện thoại này đã được đăng ký trước đó. Mỗi SĐT chỉ được đăng ký 1 lần để tránh spam!';
+          const msg = 'Tài khoản đã tồn tại! Số điện thoại này đã đăng ký tham dự trước đó.';
           input.dataset.dupPhoneError = msg;
           setFieldError(input, msg);
           return false;
@@ -3633,7 +3610,7 @@ window.addEventListener('DOMContentLoaded', function() {
       if (lower && EMAIL_RE.test(lower) && window.GEMS_EMAIL_HASHES && window.GEMS_EMAIL_HASHES.size > 0) {
         const h = await gemsSha256(lower);
         if (h && window.GEMS_EMAIL_HASHES.has(h)) {
-          const msg = 'Địa chỉ Gmail này đã được đăng ký trước đó. Mỗi Gmail chỉ được đăng ký 1 lần để tránh spam!';
+          const msg = 'Tài khoản đã tồn tại! Email này đã đăng ký tham dự trước đó.';
           input.dataset.dupEmailError = msg;
           setFieldError(input, msg);
           return false;
@@ -3667,9 +3644,25 @@ window.addEventListener('DOMContentLoaded', function() {
     const phoneEl = document.getElementById(prefix === 'main' ? 'regPhone' : 'mRegPhone');
     const emailEl = document.getElementById(prefix === 'main' ? 'regEmail' : 'mRegEmail');
     const okP = await checkDuplicateInstant(phoneEl, 'phone');
-    if (!okP && phoneEl) { phoneEl.focus(); return false; }
     const okE = await checkDuplicateInstant(emailEl, 'email');
-    if (!okE && emailEl) { emailEl.focus(); return false; }
+    if (!okP || !okE) {
+      const target = !okP ? phoneEl : emailEl;
+      if (target) target.focus();
+      const dupMsg = (!okP && !okE)
+        ? 'Số điện thoại và Email này đã tồn tại trong danh sách đăng ký. Mỗi người chỉ được đăng ký 1 lần!'
+        : (!okP
+          ? 'Số điện thoại này đã tồn tại trong danh sách đăng ký. Mỗi người chỉ được đăng ký 1 lần!'
+          : 'Email này đã tồn tại trong danh sách đăng ký. Mỗi người chỉ được đăng ký 1 lần!');
+      if (typeof window.showCenterPopup === 'function') {
+        window.showCenterPopup({
+          type: 'duplicate',
+          title: 'Tài khoản đã tồn tại!',
+          message: dupMsg,
+          buttonText: 'Đã hiểu'
+        });
+      }
+      return false;
+    }
     return true;
   };
 
@@ -3690,11 +3683,21 @@ window.addEventListener('DOMContentLoaded', function() {
         if (id === 'regEmail' || id === 'mRegEmail') { el.dataset.dupEmailError = ''; await checkDuplicateInstant(el, 'email'); }
         fn(el);
       });
+      let dupTimer = null;
       el.addEventListener('input', () => {
         el.dataset.dupPhoneError = '';
         el.dataset.dupEmailError = '';
         if (el.classList.contains('gems-input-invalid') || String(el.value || '').trim().length >= 3) {
           fn(el);
+        }
+        if (id === 'regPhone' || id === 'mRegPhone' || id === 'regEmail' || id === 'mRegEmail') {
+          clearTimeout(dupTimer);
+          dupTimer = setTimeout(async () => {
+            const kind = (id === 'regPhone' || id === 'mRegPhone') ? 'phone' : 'email';
+            const ok = await checkDuplicateInstant(el, kind);
+            if (!ok) return;
+            if (el.classList.contains('gems-input-invalid')) fn(el);
+          }, 60);
         }
       });
     });
@@ -3890,7 +3893,7 @@ window.addEventListener('DOMContentLoaded', function() {
     const api = (window.GEMS_YEP_API_URL || window.GEMS_API_URL || (window.GEMS_YEP_CONFIG && window.GEMS_YEP_CONFIG.API_URL) || '').trim();
     if (!api || !api.startsWith('https://')) { renderDkKmAll(); return; }
     try {
-      const res = await fetch(api + '?action=getVipGuests&year=' + encodeURIComponent(String(new Date().getFullYear())), { cache: 'no-store' });
+      const res = await fetch(api + '?action=getVipGuests&year=' + encodeURIComponent(String(new Date().getFullYear())) + '&_t=' + Date.now(), { cache: 'no-store' });
       const data = await res.json();
       if (data && data.eventConfig && data.eventConfig.publicSettings && typeof data.eventConfig.publicSettings.showGuestWall === 'boolean') {
         dkKmShowWall = data.eventConfig.publicSettings.showGuestWall;
@@ -3933,9 +3936,139 @@ window.addEventListener('DOMContentLoaded', function() {
     }, 320);
   }
 
+
+  // v29: Tự động gợi ý & điền Họ tên theo danh sách Đại sứ (bỏ bước chọn Đại sứ riêng)
+  function getLiveAmbList() {
+    if (Array.isArray(window.GEMS_ACTIVE_AMBASSADORS) && window.GEMS_ACTIVE_AMBASSADORS.length > 0) {
+      return window.GEMS_ACTIVE_AMBASSADORS;
+    }
+    if (typeof AMBASSADORS_MASTER !== 'undefined' && Array.isArray(AMBASSADORS_MASTER)) {
+      return AMBASSADORS_MASTER;
+    }
+    return [];
+  }
+
+  function formatAmbLabel(a) {
+    const grp = String(a.group || '').replace(/^Cụm\s*/i, 'Nhóm Tổng Đại Sứ ');
+    return `${a.code} · ${a.name}${grp ? ' (' + grp + ')' : ''}`;
+  }
+
+  window.gemsMatchAmbassadorLabelByName = function(rawName) {
+    const target = normVi(rawName);
+    if (!target) return '';
+    const found = getLiveAmbList().find(a => normVi(a.name) === target);
+    return found ? formatAmbLabel(found) : '';
+  };
+
+  function attachAmbassadorNameAutocomplete(inputId, mode) {
+    const inp = document.getElementById(inputId);
+    if (!inp || inp.dataset.ambAutoBound) return;
+    inp.dataset.ambAutoBound = '1';
+    const parent = inp.parentElement;
+    if (parent && getComputedStyle(parent).position === 'static') {
+      parent.style.position = 'relative';
+    }
+    const box = document.createElement('div');
+    box.className = 'hidden absolute left-0 right-0 top-full mt-1 max-h-60 overflow-y-auto bg-white border-2 border-sky-200 rounded-xl shadow-2xl z-[120] divide-y divide-sky-50';
+    parent.appendChild(box);
+
+    const badgeId = mode === 'modal' ? 'mRegNameAmbBadge' : 'regNameAmbBadge';
+    const provId = mode === 'modal' ? 'mRegProvince' : 'regProvince';
+
+    function applyAmbMatch(a) {
+      const label = formatAmbLabel(a);
+      inp.value = String(a.name || '').toUpperCase();
+      if (mode === 'modal') {
+        const h = document.getElementById('mRegAmbLabel');
+        if (h) h.value = label;
+      } else {
+        const cEl = document.getElementById('regAmbCode'); if (cEl) cEl.value = a.code || '';
+        const nEl = document.getElementById('regAmbName'); if (nEl) nEl.value = label;
+        const mEl = document.getElementById('regAmbMode'); if (mEl) mEl.value = 'amb';
+      }
+      const provEl = document.getElementById(provId);
+      if (provEl && !provEl.value.trim() && a.province) {
+        provEl.value = a.province;
+      }
+      const badge = document.getElementById(badgeId);
+      if (badge) {
+        badge.textContent = 'Đã nhận diện Đại sứ GEMS: ' + label;
+        badge.classList.remove('hidden');
+      }
+      validateNameInput(inp);
+    }
+
+    function clearAmbMatch() {
+      if (mode === 'modal') {
+        const h = document.getElementById('mRegAmbLabel');
+        if (h) h.value = '';
+      } else {
+        const cEl = document.getElementById('regAmbCode'); if (cEl) cEl.value = '';
+        const nEl = document.getElementById('regAmbName'); if (nEl) nEl.value = '';
+        const mEl = document.getElementById('regAmbMode'); if (mEl) mEl.value = 'auto';
+      }
+      const badge = document.getElementById(badgeId);
+      if (badge) {
+        badge.textContent = '';
+        badge.classList.add('hidden');
+      }
+    }
+
+    function renderAmbSuggestions(query) {
+      const q = normVi(query);
+      const list = getLiveAmbList();
+      const matched = list.filter(a => {
+        if (!q) return true;
+        return normVi((a.name || '') + ' ' + (a.code || '') + ' ' + (a.group || '')).includes(q);
+      });
+      if (matched.length === 0) {
+        box.classList.add('hidden');
+        return;
+      }
+      const headerHtml = '<div class="px-3 py-1.5 bg-sky-50 text-[10px] font-black uppercase tracking-wider text-[#0369A1]">Gợi ý tự động điền theo Danh sách Đại sứ GEMS</div>';
+      const itemsHtml = matched.slice(0, 20).map(a => {
+        const grp = String(a.group || '').replace(/^Cụm\s*/i, 'Nhóm Tổng Đại Sứ ');
+        return '<button type="button" data-amb-code="' + escHtml(a.code) + '" class="w-full text-left px-3.5 py-2.5 hover:bg-sky-50 transition flex items-center justify-between gap-2 cursor-pointer">' +
+          '<div>' +
+            '<p class="text-sm font-extrabold text-[#0C4A6E]">' + escHtml(a.name) + '</p>' +
+            '<p class="text-[11px] font-semibold text-slate-500">' + escHtml(a.code) + (grp ? ' · ' + escHtml(grp) : '') + '</p>' +
+          '</div>' +
+          '<span class="text-xs font-extrabold text-[#0284C7] shrink-0">Chọn</span>' +
+        '</button>';
+      }).join('');
+      box.innerHTML = headerHtml + itemsHtml;
+      box.querySelectorAll('button[data-amb-code]').forEach(btn => {
+        btn.addEventListener('mousedown', (ev) => {
+          ev.preventDefault();
+          const code = btn.getAttribute('data-amb-code');
+          const found = list.find(x => String(x.code) === String(code));
+          if (found) applyAmbMatch(found);
+          box.classList.add('hidden');
+        });
+      });
+      box.classList.remove('hidden');
+    }
+
+    inp.addEventListener('focus', () => renderAmbSuggestions(inp.value));
+    inp.addEventListener('input', () => {
+      const exact = getLiveAmbList().find(a => normVi(a.name) === normVi(inp.value));
+      if (exact) applyAmbMatch(exact);
+      else clearAmbMatch();
+      renderAmbSuggestions(inp.value);
+    });
+    inp.addEventListener('keydown', (ev) => {
+      if (ev.key === 'Escape') box.classList.add('hidden');
+    });
+    document.addEventListener('click', (ev) => {
+      if (ev.target !== inp && !box.contains(ev.target)) box.classList.add('hidden');
+    });
+  }
+
   window.addEventListener('DOMContentLoaded', () => {
     refreshGitHubImages();
     bindValidationInputs();
+    attachAmbassadorNameAutocomplete('regName', 'main');
+    attachAmbassadorNameAutocomplete('mRegName', 'modal');
     initDkKmBindings();
     preloadVipGuestsOnce();
     autoOpenInvitePopup();
@@ -4230,5 +4363,101 @@ window.addEventListener('DOMContentLoaded', function() {
   });
 })();
 </script>
+
+  <!-- POPUP THÔNG BÁO CHÍNH GIỮA MÀN HÌNH (v29) -->
+  <div id="gemsCenterNotifyModal" class="hidden fixed inset-0 z-[160] bg-[#041028]/78 backdrop-blur-sm flex items-center justify-center p-4" role="dialog" aria-modal="true">
+    <div id="gemsCenterNotifyCard" class="relative max-w-md w-full rounded-3xl bg-white border-2 border-[#0284C7] shadow-[0_24px_70px_rgba(3,105,161,0.45)] p-6 sm:p-7 text-center space-y-4">
+      <button type="button" id="btnCloseCenterNotifyX" aria-label="Đóng thông báo" class="absolute top-3.5 right-3.5 w-9 h-9 rounded-full bg-slate-100 hover:bg-rose-600 text-slate-600 hover:text-white font-black text-sm flex items-center justify-center transition cursor-pointer">X</button>
+      <div id="gemsCenterNotifyIcon" class="w-16 h-16 mx-auto rounded-full bg-emerald-50 border-2 border-emerald-400 text-emerald-600 flex items-center justify-center shadow-sm">
+        <svg xmlns="http://www.w3.org/2000/svg" class="w-9 h-9" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" /></svg>
+      </div>
+      <h3 id="gemsCenterNotifyTitle" class="text-xl font-black text-[#0369A1] text-center uppercase tracking-wide">Thông báo hệ thống</h3>
+      <p id="gemsCenterNotifyMsg" class="text-sm font-semibold text-slate-700 leading-relaxed text-center"></p>
+      <div id="gemsCenterNotifyCodeBox" class="hidden rounded-2xl bg-sky-50 border-2 border-[#0284C7] p-4 space-y-1">
+        <p id="gemsCenterNotifyCodeLabel" class="text-[11px] font-extrabold uppercase tracking-widest text-[#0284C7]">Mã dự thưởng của bạn</p>
+        <p id="gemsCenterNotifyCodeVal" class="text-3xl font-black tracking-widest text-[#0369A1]"></p>
+        <p id="gemsCenterNotifyCodeOwner" class="text-xs font-bold text-slate-700"></p>
+      </div>
+      <p id="gemsCenterNotifySub" class="hidden text-xs text-slate-500 leading-relaxed text-center"></p>
+      <div class="pt-1 flex items-center justify-center">
+        <button type="button" id="btnCloseCenterNotifyMain" class="btn-3d-ocean min-w-[180px] px-8 py-3 rounded-2xl text-sm font-black uppercase tracking-wide cursor-pointer">Đã hiểu</button>
+      </div>
+    </div>
+  </div>
+  <script id="gemsCenterNotifyScript">
+    (function() {
+      function closeCenterPopup() {
+        const m = document.getElementById('gemsCenterNotifyModal');
+        if (m) m.classList.add('hidden');
+      }
+      window.showCenterPopup = function(opts) {
+        opts = opts || {};
+        const modal = document.getElementById('gemsCenterNotifyModal');
+        const card = document.getElementById('gemsCenterNotifyCard');
+        const icon = document.getElementById('gemsCenterNotifyIcon');
+        const title = document.getElementById('gemsCenterNotifyTitle');
+        const msg = document.getElementById('gemsCenterNotifyMsg');
+        const codeBox = document.getElementById('gemsCenterNotifyCodeBox');
+        const codeLabel = document.getElementById('gemsCenterNotifyCodeLabel');
+        const codeVal = document.getElementById('gemsCenterNotifyCodeVal');
+        const codeOwner = document.getElementById('gemsCenterNotifyCodeOwner');
+        const sub = document.getElementById('gemsCenterNotifySub');
+        const btn = document.getElementById('btnCloseCenterNotifyMain');
+        if (!modal) return;
+
+        const type = opts.type || 'success';
+        if (type === 'error' || type === 'duplicate') {
+          card.className = 'relative max-w-md w-full rounded-3xl bg-white border-2 border-rose-500 shadow-[0_24px_70px_rgba(225,29,72,0.35)] p-6 sm:p-7 text-center space-y-4';
+          icon.className = 'w-16 h-16 mx-auto rounded-full bg-rose-50 border-2 border-rose-400 text-rose-600 flex items-center justify-center shadow-sm';
+          icon.innerHTML = '<svg xmlns="http://www.w3.org/2000/svg" class="w-9 h-9" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5"><path stroke-linecap="round" stroke-linejoin="round" d="M12 9v3.75m0 3.75h.008v.008H12v-.008zM10.29 3.86L1.82 18a2 2 0 001.71 3h16.94a2 2 0 001.71-3L13.71 3.86a2 2 0 00-3.42 0z" /></svg>';
+          title.className = 'text-xl font-black text-rose-600 text-center uppercase tracking-wide';
+        } else if (type === 'info') {
+          card.className = 'relative max-w-md w-full rounded-3xl bg-white border-2 border-[#0284C7] shadow-[0_24px_70px_rgba(3,105,161,0.35)] p-6 sm:p-7 text-center space-y-4';
+          icon.className = 'w-16 h-16 mx-auto rounded-full bg-sky-50 border-2 border-sky-400 text-[#0284C7] flex items-center justify-center shadow-sm';
+          icon.innerHTML = '<svg xmlns="http://www.w3.org/2000/svg" class="w-9 h-9" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5"><path stroke-linecap="round" stroke-linejoin="round" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" /></svg>';
+          title.className = 'text-xl font-black text-[#0369A1] text-center uppercase tracking-wide';
+        } else {
+          card.className = 'relative max-w-md w-full rounded-3xl bg-white border-2 border-emerald-500 shadow-[0_24px_70px_rgba(16,185,129,0.35)] p-6 sm:p-7 text-center space-y-4';
+          icon.className = 'w-16 h-16 mx-auto rounded-full bg-emerald-50 border-2 border-emerald-400 text-emerald-600 flex items-center justify-center shadow-sm';
+          icon.innerHTML = '<svg xmlns="http://www.w3.org/2000/svg" class="w-9 h-9" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" /></svg>';
+          title.className = 'text-xl font-black text-emerald-700 text-center uppercase tracking-wide';
+        }
+
+        title.textContent = opts.title || (type === 'success' ? 'Cập nhật thành công!' : 'Thông báo');
+        msg.textContent = opts.message || '';
+        msg.classList.toggle('hidden', !opts.message);
+
+        if (opts.code) {
+          codeBox.classList.remove('hidden');
+          codeLabel.textContent = opts.codeLabel || 'Mã dự thưởng của bạn';
+          codeVal.textContent = opts.code;
+          codeOwner.textContent = opts.owner || '';
+          codeOwner.classList.toggle('hidden', !opts.owner);
+        } else {
+          codeBox.classList.add('hidden');
+        }
+
+        if (opts.subtext) {
+          sub.textContent = opts.subtext;
+          sub.classList.remove('hidden');
+        } else {
+          sub.classList.add('hidden');
+        }
+
+        if (btn) btn.textContent = opts.buttonText || 'Đã hiểu';
+        modal.classList.remove('hidden');
+      };
+
+      document.getElementById('btnCloseCenterNotifyX')?.addEventListener('click', closeCenterPopup);
+      document.getElementById('btnCloseCenterNotifyMain')?.addEventListener('click', closeCenterPopup);
+      document.getElementById('gemsCenterNotifyModal')?.addEventListener('click', function(e) {
+        if (e.target === this) closeCenterPopup();
+      });
+      document.addEventListener('keydown', function(e) {
+        if (e.key === 'Escape') closeCenterPopup();
+      });
+    })();
+  </script>
+
 </body>
 </html>

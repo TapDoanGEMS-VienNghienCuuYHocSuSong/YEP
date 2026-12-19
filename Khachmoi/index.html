@@ -585,7 +585,7 @@
     async function loadLiveData() {
       // 1. Nạp tức thì từ snapshot tĩnh trên GitHub Pages (đồng bộ tự động từ Google Sheet)
       try {
-        const snapRes = await fetch('../data/public_snapshot.json?t=' + Date.now());
+        const snapRes = await fetch('../data/public_snapshot.json?t=' + Date.now(), { cache: 'no-store' });
         if (snapRes.ok) {
           const snap = await snapRes.json();
           applyRemotePayload(snap);
@@ -596,7 +596,7 @@
       const api = getApiUrl();
       if (api) {
         try {
-          const res = await fetch(api + '?action=publicSnapshot&year=' + encodeURIComponent(new Date().getFullYear()) + '&t=' + Date.now());
+          const res = await fetch(api + '?action=publicSnapshot&year=' + encodeURIComponent(new Date().getFullYear()) + '&_t=' + Date.now(), { cache: 'no-store' });
           if (res.ok) {
             const data = await res.json();
             applyRemotePayload(data);

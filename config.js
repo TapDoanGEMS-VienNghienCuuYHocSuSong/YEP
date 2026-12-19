@@ -1,12 +1,12 @@
 /**
- * CẤU HÌNH KẾT NỐI DUY NHẤT (ZERO-MAINTENANCE CMS v7.19 - ĐỒNG BỘ TỰ ĐỘNG TOÀN HỆ THỐNG)
+ * CẤU HÌNH KẾT NỐI DUY NHẤT (ZERO-MAINTENANCE CMS v7.20 - ĐỒNG BỘ TỰ ĐỘNG TOÀN HỆ THỐNG)
  * Tập Đoàn GEMS - Viện Nghiên Cứu Y Học Sự Sống
  */
-window.GEMS_YEP_API_URL = "https://script.google.com/macros/s/AKfycbx0KEvrZ4u5n9hXOSjcHbZ2z2VNL5mDgdXIQMa6_p43hQkAPxRl5szLW6t8Acewpp9NsQ/exec";
+window.GEMS_YEP_API_URL = "https://script.google.com/macros/s/AKfycbzCMAEDw9P80RGblvEdtFcST3nAAQvvcFl28_kMTEJ7y0zQUD-H17PMcV8b1SFCEnYKAQ/exec";
 window.GEMS_API_URL = window.GEMS_YEP_API_URL;
 window.GEMS_YEP_CONFIG = {
   API_URL: window.GEMS_YEP_API_URL,
-  WEB_VERSION: "v28"
+  WEB_VERSION: "v29"
 };
 
 /**
@@ -27,6 +27,11 @@ window.GEMS_YEP_CONFIG = {
       }
       if (prev !== stamp) {
         localStorage.setItem(VER_KEY, stamp);
+        try {
+          Object.keys(localStorage).forEach(function(k) {
+            if (/^gems_(yep_v|local_reg_hashes)/i.test(k)) localStorage.removeItem(k);
+          });
+        } catch (ce) {}
         // Tránh vòng lặp tải lại vô hạn trên cùng một phiên bản
         if (sessionStorage.getItem(RELOAD_GUARD_KEY) === stamp) return;
         sessionStorage.setItem(RELOAD_GUARD_KEY, stamp);
@@ -50,3 +55,9 @@ window.GEMS_YEP_CONFIG = {
       .catch(function() {});
   } catch (e) {}
 })();
+
+window.GEMS_FRESH_URL = function(url) {
+  if (!url) return url;
+  const sep = url.indexOf('?') === -1 ? '?' : '&';
+  return url + sep + '_t=' + Date.now();
+};

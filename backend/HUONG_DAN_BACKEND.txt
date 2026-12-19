@@ -1,1 +1,1 @@
-Ma nguon Apps Script moi nhat: Code_YEP_CMS_Master_v7_19.gs (duoc cung cap rieng trong thu muc 00_He_Thong_Quay_Thuong_Da_Nam).
+Ma nguon Apps Script moi nhat: Code_YEP_CMS_Master_v7_20.gs (duoc cung cap rieng trong thu muc 00_He_Thong_Quay_Thuong_Da_Nam).
