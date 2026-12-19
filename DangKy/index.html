@@ -4574,10 +4574,13 @@ window.addEventListener('DOMContentLoaded', function() {
       : parseEventWindow(yr ? yr.eventTime : '', typeof appState !== 'undefined' ? appState.activeYear : '2026');
 
     const now = Date.now();
-    const winnersPublic = Boolean(typeof appState !== 'undefined' && appState.publicSettings && appState.publicSettings.showWinners);
     const formClosedFlag = Boolean(yr && String(yr.formStatus || '').toUpperCase() === 'CLOSED');
     const timeEnded = now >= win.endMs;
-    const isCompletelyEnded = timeEnded || formClosedFlag || winnersPublic;
+    const winnersList = (yr && Array.isArray(yr.winners)) ? yr.winners : [];
+    const winnersPublic = Boolean(typeof appState !== 'undefined' && appState.publicSettings && appState.publicSettings.showWinners);
+    // Chỉ đóng cổng đăng ký khi: đã hết giờ sự kiện, BTC chủ động khóa (CLOSED), hoặc sự kiện đã bắt đầu và đã có người trúng thưởng công bố
+    const hasLiveWinnersPublished = (now >= win.startMs) && winnersPublic && winnersList.length > 0;
+    const isCompletelyEnded = timeEnded || formClosedFlag || hasLiveWinnersPublished;
 
     const lbl = document.getElementById('gemsCountdownLabel');
     const grid = document.getElementById('gemsCountdownGrid');

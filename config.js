@@ -1,12 +1,12 @@
 /**
- * CẤU HÌNH KẾT NỐI DUY NHẤT (ZERO-MAINTENANCE CMS v33 - TẮT TRIỆT ĐỂ TẢI LẠI TRANG TỰ ĐỘNG)
+ * CẤU HÌNH KẾT NỐI DUY NHẤT (ZERO-MAINTENANCE CMS v34 - TẮT TRIỆT ĐỂ TẢI LẠI TRANG TỰ ĐỘNG)
  * Tập Đoàn GEMS - Viện Nghiên Cứu Y Học Sự Sống
  */
-window.GEMS_YEP_API_URL = "https://script.google.com/macros/s/AKfycbwqVHnRBq2g45vaVJ0xu3OiYDVj267uWiOKJmeo7zsBi_XC5aVRTskfmKVL_jtJlWcHwA/exec";
+window.GEMS_YEP_API_URL = "https://script.google.com/macros/s/AKfycbwSEsxAcR2HFc0pbPs4wY-h8_m2v2dvMbd9Z6taExmSs9XfblCA1L-NbVnjYt8563NAfQ/exec";
 window.GEMS_API_URL = window.GEMS_YEP_API_URL;
 window.GEMS_YEP_CONFIG = {
   API_URL: window.GEMS_YEP_API_URL,
-  WEB_VERSION: "v33"
+  WEB_VERSION: "v34"
 };
 
 /**
