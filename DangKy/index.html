@@ -802,6 +802,35 @@
               <span id="pubZoomMetaWrap" class="inline-flex items-center gap-1.5"><i data-lucide="video" class="w-4 h-4 text-[#0284C7]"></i> <span id="pubZoomIdWrap">Zoom ID: <strong id="pubZoomId" class="text-[#0369A1]">924 0009 4334</strong></span><span id="pubZoomPassWrap"> · Pass: <strong id="pubZoomPass" class="text-[#0369A1]">777777</strong></span></span>
             </div>
           </div>
+          
+          <!-- Bộ đếm ngược thời gian thực diễn ra sự kiện (v31) -->
+          <div id="gemsLiveCountdownBox" class="w-full max-w-2xl mx-auto mt-1 rounded-2xl bg-gradient-to-r from-[#07193D] via-[#0B2D6B] to-[#0369A1] border-2 border-[#D4AF37] p-4 sm:p-5 text-white shadow-lg text-center space-y-3">
+            <p id="gemsCountdownLabel" class="text-[11px] sm:text-xs font-extrabold uppercase tracking-widest text-[#FCE8A6] text-center">
+              Đếm ngược tới giờ khai mạc chương trình
+            </p>
+            <div id="gemsCountdownGrid" class="grid grid-cols-4 gap-2 sm:gap-3 max-w-md mx-auto">
+              <div class="rounded-xl bg-white/10 border border-[#E3BE62]/50 py-2.5 px-1">
+                <p id="cdDays" class="text-2xl sm:text-3xl font-black text-[#FCE8A6] leading-none">00</p>
+                <p class="text-[10px] sm:text-xs font-bold text-sky-100 uppercase mt-1">Ngày</p>
+              </div>
+              <div class="rounded-xl bg-white/10 border border-[#E3BE62]/50 py-2.5 px-1">
+                <p id="cdHours" class="text-2xl sm:text-3xl font-black text-[#FCE8A6] leading-none">00</p>
+                <p class="text-[10px] sm:text-xs font-bold text-sky-100 uppercase mt-1">Giờ</p>
+              </div>
+              <div class="rounded-xl bg-white/10 border border-[#E3BE62]/50 py-2.5 px-1">
+                <p id="cdMins" class="text-2xl sm:text-3xl font-black text-[#FCE8A6] leading-none">00</p>
+                <p class="text-[10px] sm:text-xs font-bold text-sky-100 uppercase mt-1">Phút</p>
+              </div>
+              <div class="rounded-xl bg-white/10 border border-[#E3BE62]/50 py-2.5 px-1">
+                <p id="cdSecs" class="text-2xl sm:text-3xl font-black text-[#FCE8A6] leading-none">00</p>
+                <p class="text-[10px] sm:text-xs font-bold text-sky-100 uppercase mt-1">Giây</p>
+              </div>
+            </div>
+            <p id="gemsCountdownSub" class="text-xs font-semibold text-sky-100/95 text-center">
+              Cổng đăng ký sẽ tự động đóng khi chương trình quay thưởng kết thúc và công bố danh sách nhận thưởng chính thức.
+            </p>
+          </div>
+
           <div class="flex flex-wrap items-center justify-center gap-2.5 shrink-0 w-full">
             <a id="pubZoomLinkBtn" href="https://zoom.us/j/92400094334?pwd=MqIna6PXwD3B5akeGE2P7Q1g96VSn6.1" target="_blank" rel="noopener noreferrer" class="btn-3d-ocean inline-flex items-center gap-2 px-5 py-2.5 rounded-xl text-sm font-extrabold">
               <i data-lucide="external-link" class="w-4 h-4"></i> Vào phòng Zoom
@@ -902,6 +931,23 @@
             </div>
             <div class="w-10 h-10 rounded-xl bg-sky-50 border border-sky-200 flex items-center justify-center text-[#0284C7] shrink-0">
               <i data-lucide="ticket" class="w-5 h-5"></i>
+            </div>
+          </div>
+
+          
+          <!-- Thông báo tự động đóng cổng đăng ký khi kết thúc chương trình & công bố giải (v31) -->
+          <div id="regClosedBanner" class="hidden rounded-2xl bg-gradient-to-b from-sky-50 to-white border-2 border-[#0284C7] p-6 sm:p-8 text-center space-y-4 shadow-md">
+            <div class="w-16 h-16 mx-auto rounded-full bg-amber-50 border-2 border-[#D4AF37] text-amber-600 flex items-center justify-center shadow-sm">
+              <svg xmlns="http://www.w3.org/2000/svg" class="w-8 h-8" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2"><path stroke-linecap="round" stroke-linejoin="round" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"/></svg>
+            </div>
+            <h3 class="text-lg sm:text-xl font-black text-[#0369A1] uppercase text-center">Cổng Đăng Ký Đã Tự Động Đóng</h3>
+            <p class="text-sm font-semibold text-slate-600 leading-relaxed max-w-lg mx-auto text-center">
+              Chương trình quay thưởng đã hoàn toàn kết thúc và công bố danh sách trao giải chính thức. Xin chân thành cảm ơn Quý Khách mời và Quý Đại sứ đã đồng hành cùng Tập Đoàn GEMS - Viện Nghiên Cứu Y Học Sự Sống.
+            </p>
+            <div class="pt-1 flex items-center justify-center">
+              <button type="button" id="btnGoWinnersFromClosed" class="btn-3d-ocean px-8 py-3.5 rounded-2xl text-sm font-black uppercase tracking-wide cursor-pointer">
+                Xem Danh sách Nhận thưởng chính thức
+              </button>
             </div>
           </div>
 
@@ -1434,11 +1480,46 @@
     </section>
   </main>
 
-  <footer class="max-w-7xl mx-auto px-4 sm:px-6 pb-8 pt-2 text-center">
-    <div class="inline-flex flex-wrap items-center justify-center gap-3 bg-white/90 backdrop-blur-sm border border-sky-100 rounded-2xl px-5 py-2.5 text-xs text-slate-500 shadow-sm">
-      <span class="font-semibold text-[#0369A1]">© Tập Đoàn GEMS - Viện Nghiên Cứu Y Học Sự Sống</span>
-      <span class="text-slate-300">|</span>
-      <span class="text-slate-400 font-semibold">Cổng Khách Mời Chính Thức</span>
+  <footer class="max-w-7xl mx-auto px-4 sm:px-6 pb-10 pt-4 text-center space-y-4">
+    <div class="bg-white/95 backdrop-blur-sm border border-sky-100 rounded-3xl px-5 py-5 shadow-sm max-w-4xl mx-auto space-y-3.5 text-center">
+      <p class="text-xs font-extrabold uppercase tracking-widest text-[#0369A1] text-center">
+        Kết nối hệ sinh thái Tập Đoàn GEMS &amp; Viện Nghiên Cứu Y Học Sự Sống
+      </p>
+      <div class="flex flex-wrap items-center justify-center gap-2.5">
+        <a href="https://gemsgroup.com.vn" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl bg-sky-50 hover:bg-[#0284C7] text-[#0369A1] hover:text-white border border-sky-200 text-xs font-extrabold transition shadow-xs">
+          <img src="../assets/gems_logo.png" alt="Website GEMS" class="w-5 h-5 object-contain rounded-full bg-white p-0.5 shrink-0" />
+          <span>Website GEMS</span>
+        </a>
+        <a href="https://www.facebook.com/profile.php?id=61556885673411" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl bg-blue-50 hover:bg-[#1877F2] text-[#1877F2] hover:text-white border border-blue-200 text-xs font-extrabold transition shadow-xs">
+          <img src="../assets/social/icon_facebook.png" alt="Facebook GEMS" class="w-5 h-5 object-contain rounded-full bg-white p-0.5 shrink-0" />
+          <span>Facebook GEMS</span>
+        </a>
+        <a href="https://www.facebook.com/VienNghienCuuYHocSuSong" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl bg-blue-50 hover:bg-[#1877F2] text-[#1877F2] hover:text-white border border-blue-200 text-xs font-extrabold transition shadow-xs">
+          <img src="../assets/social/icon_facebook.png" alt="Facebook Viện LIMES" class="w-5 h-5 object-contain rounded-full bg-white p-0.5 shrink-0" />
+          <span>Facebook Viện LIMES</span>
+        </a>
+        <a href="https://www.youtube.com/@CongtyCoPhanTapDoanGEMS" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl bg-red-50 hover:bg-[#FF0000] text-[#DC2626] hover:text-white border border-red-200 text-xs font-extrabold transition shadow-xs">
+          <img src="../assets/social/icon_youtube.png" alt="YouTube GEMS" class="w-5 h-5 object-contain rounded-md bg-white p-0.5 shrink-0" />
+          <span>YouTube GEMS</span>
+        </a>
+        <a href="https://www.youtube.com/@VienYHocSuSongLIMES" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl bg-red-50 hover:bg-[#FF0000] text-[#DC2626] hover:text-white border border-red-200 text-xs font-extrabold transition shadow-xs">
+          <img src="../assets/social/icon_youtube.png" alt="YouTube Viện LIMES" class="w-5 h-5 object-contain rounded-md bg-white p-0.5 shrink-0" />
+          <span>YouTube Viện LIMES</span>
+        </a>
+        <a href="https://www.tiktok.com/@vienyhocsusong0972972817" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl bg-slate-100 hover:bg-slate-900 text-slate-800 hover:text-white border border-slate-200 text-xs font-extrabold transition shadow-xs">
+          <img src="../assets/social/icon_tiktok.png" alt="TikTok LIMES" class="w-5 h-5 object-contain rounded-full bg-white p-0.5 shrink-0" />
+          <span>TikTok LIMES</span>
+        </a>
+        <a href="https://zalo.me/yhocsusong0972972817" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl bg-sky-50 hover:bg-[#0068FF] text-[#0068FF] hover:text-white border border-sky-200 text-xs font-extrabold transition shadow-xs">
+          <img src="../assets/social/icon_zalo.png" alt="Zalo Hỗ trợ" class="w-5 h-5 object-contain rounded-md bg-white p-0.5 shrink-0" />
+          <span>Zalo Hỗ trợ</span>
+        </a>
+      </div>
+      <div class="pt-2 border-t border-sky-100 flex flex-wrap items-center justify-center gap-2 text-xs text-slate-500">
+        <span class="font-bold text-[#0369A1]">© Tập Đoàn GEMS - Viện Nghiên Cứu Y Học Sự Sống</span>
+        <span class="text-slate-300">|</span>
+        <span class="font-semibold text-slate-500">Hotline: 1900 8888 12</span>
+      </div>
     </div>
   </footer>
 
@@ -2346,6 +2427,9 @@
         if (data.eventConfig) {
           yr.eventTitle = data.eventConfig.eventTitle || yr.eventTitle;
           yr.eventTime = data.eventConfig.eventTime || yr.eventTime;
+          if (data.eventConfig.eventStartMs) yr.eventStartMs = data.eventConfig.eventStartMs;
+          if (data.eventConfig.eventEndMs) yr.eventEndMs = data.eventConfig.eventEndMs;
+          if (data.eventConfig.formStatus) yr.formStatus = data.eventConfig.formStatus;
           if (data.eventConfig.zoomId !== undefined) yr.zoomId = String(data.eventConfig.zoomId || '').trim();
           if (data.eventConfig.zoomPass !== undefined) yr.zoomPass = String(data.eventConfig.zoomPass || '').trim();
           if (data.eventConfig.zoomUrl !== undefined) yr.zoomUrl = String(data.eventConfig.zoomUrl || '').trim();
@@ -2676,6 +2760,17 @@
             return false;
           }
           const resp = await postToCmsApi(regPayload);
+          if (resp && resp.status === 'closed') {
+            if (typeof window.showCenterPopup === 'function') {
+              window.showCenterPopup({
+                type: 'info',
+                title: 'Cổng đăng ký đã đóng',
+                message: resp.message || 'Chương trình quay thưởng đã kết thúc và công bố danh sách nhận thưởng chính thức.',
+                buttonText: 'Đã hiểu'
+              });
+            }
+            return false;
+          }
           if (!resp || (resp.status !== 'ok' && resp.status !== 'duplicate') || !resp.code) {
             showToast((resp && resp.message) || 'Không thể kết nối Google Sheet để cấp mã lúc này. Vui lòng thử lại sau vài giây!', 'error');
             return false;
@@ -4427,6 +4522,138 @@ window.addEventListener('DOMContentLoaded', function() {
       });
     })();
   </script>
+
+
+<script id="gemsLiveCountdownRuntime">
+(function() {
+  function parseEventWindow(eventTimeStr, activeYear) {
+    const s = String(eventTimeStr || '').trim();
+    const dm = s.match(/(\d{1,2})[\/\-](\d{1,2})[\/\-](\d{4})/);
+    const tm = s.match(/(\d{1,2})\s*[hH:]\s*(\d{2})/);
+    let y = 2027, mo = 1, d = 3, hh = 19, mm = 30;
+    if (dm) {
+      d = parseInt(dm[1], 10);
+      mo = parseInt(dm[2], 10);
+      y = parseInt(dm[3], 10);
+    } else if (activeYear && /^\d{4}$/.test(String(activeYear))) {
+      y = parseInt(activeYear, 10) + 1;
+    }
+    if (tm) {
+      hh = parseInt(tm[1], 10);
+      mm = parseInt(tm[2], 10);
+    }
+    const startMs = Date.UTC(y, mo - 1, d, hh - 7, mm, 0);
+    const endMs = startMs + 2 * 60 * 60 * 1000;
+    return { startMs, endMs };
+  }
+
+  function pad2(n) { return String(Math.max(0, Math.floor(n))).padStart(2, '0'); }
+
+  function applyRegistrationClosedState(closed) {
+    window.GEMS_REGISTRATION_CLOSED = closed;
+    const form = document.getElementById('registerForm');
+    const closedBox = document.getElementById('regClosedBanner');
+    const inviteBtn = document.getElementById('btnOpen3DRegFromInvite');
+    const regModal = document.getElementById('reg3DModal');
+    if (form) form.classList.toggle('hidden', closed);
+    if (closedBox) closedBox.classList.toggle('hidden', !closed);
+    if (closed && regModal) regModal.classList.add('hidden');
+    if (inviteBtn) {
+      inviteBtn.textContent = closed ? 'Xem Danh sách Nhận thưởng' : 'Đăng ký tham dự';
+      inviteBtn.dataset.closedMode = closed ? '1' : '0';
+    }
+  }
+
+  let autoUnlockedWinnersOnce = false;
+  function tickCountdown() {
+    const box = document.getElementById('gemsLiveCountdownBox');
+    if (!box) return;
+    const yr = (typeof appState !== 'undefined' && appState.years) ? appState.years[appState.activeYear] : null;
+    const win = (yr && yr.eventStartMs && yr.eventEndMs)
+      ? { startMs: Number(yr.eventStartMs), endMs: Number(yr.eventEndMs) }
+      : parseEventWindow(yr ? yr.eventTime : '', typeof appState !== 'undefined' ? appState.activeYear : '2026');
+
+    const now = Date.now();
+    const winnersPublic = Boolean(typeof appState !== 'undefined' && appState.publicSettings && appState.publicSettings.showWinners);
+    const formClosedFlag = Boolean(yr && String(yr.formStatus || '').toUpperCase() === 'CLOSED');
+    const timeEnded = now >= win.endMs;
+    const isCompletelyEnded = timeEnded || formClosedFlag || winnersPublic;
+
+    const lbl = document.getElementById('gemsCountdownLabel');
+    const grid = document.getElementById('gemsCountdownGrid');
+    const sub = document.getElementById('gemsCountdownSub');
+    const elD = document.getElementById('cdDays');
+    const elH = document.getElementById('cdHours');
+    const elM = document.getElementById('cdMins');
+    const elS = document.getElementById('cdSecs');
+
+    if (isCompletelyEnded) {
+      if (lbl) lbl.textContent = 'CHƯƠNG TRÌNH QUAY THƯỞNG ĐÃ HOÀN TẤT · ĐÃ CÔNG BỐ DANH SÁCH NHẬN THƯỞNG';
+      if (grid) grid.classList.add('hidden');
+      if (sub) sub.textContent = 'Cổng đăng ký đã tự động đóng. Mời Quý khách xem Danh sách Nhận thưởng chính thức.';
+      applyRegistrationClosedState(true);
+      if (timeEnded && !autoUnlockedWinnersOnce && typeof appState !== 'undefined' && appState.publicSettings) {
+        autoUnlockedWinnersOnce = true;
+        if (!appState.publicSettings.showWinners) {
+          appState.publicSettings.showWinners = true;
+          if (typeof renderAll === 'function') renderAll();
+        }
+      }
+      return;
+    }
+
+    applyRegistrationClosedState(false);
+    if (grid) grid.classList.remove('hidden');
+
+    let diff = 0;
+    if (now < win.startMs) {
+      diff = win.startMs - now;
+      if (lbl) lbl.textContent = 'Đếm ngược tới giờ khai mạc chương trình';
+      if (sub) sub.textContent = 'Cổng đăng ký sẽ tự động đóng khi chương trình quay thưởng kết thúc và công bố danh sách nhận thưởng chính thức.';
+    } else {
+      diff = win.endMs - now;
+      if (lbl) lbl.textContent = 'CHƯƠNG TRÌNH ĐANG DIỄN RA TRỰC TUYẾN TRÊN ZOOM · THỜI GIAN CÒN LẠI';
+      if (sub) sub.textContent = 'Vui lòng vào phòng Zoom ngay để theo dõi 3 đợt quay số may mắn trực tiếp.';
+    }
+
+    const totalSec = Math.max(0, Math.floor(diff / 1000));
+    const days = Math.floor(totalSec / 86400);
+    const hours = Math.floor((totalSec % 86400) / 3600);
+    const mins = Math.floor((totalSec % 3600) / 60);
+    const secs = totalSec % 60;
+    if (elD) elD.textContent = pad2(days);
+    if (elH) elH.textContent = pad2(hours);
+    if (elM) elM.textContent = pad2(mins);
+    if (elS) elS.textContent = pad2(secs);
+  }
+
+  window.addEventListener('DOMContentLoaded', function() {
+    document.getElementById('btnGoWinnersFromClosed')?.addEventListener('click', function() {
+      if (typeof window.switchTab === 'function') {
+        window.switchTab('public-winners');
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      }
+    });
+    const invBtn = document.getElementById('btnOpen3DRegFromInvite');
+    if (invBtn) {
+      invBtn.addEventListener('click', function(ev) {
+        if (window.GEMS_REGISTRATION_CLOSED) {
+          ev.preventDefault();
+          ev.stopImmediatePropagation();
+          document.getElementById('invitationPopupModal')?.classList.add('hidden');
+          document.getElementById('reg3DModal')?.classList.add('hidden');
+          if (typeof window.switchTab === 'function') {
+            window.switchTab('public-winners');
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+          }
+        }
+      }, true);
+    }
+    tickCountdown();
+    setInterval(tickCountdown, 1000);
+  });
+})();
+</script>
 
 </body>
 </html>
