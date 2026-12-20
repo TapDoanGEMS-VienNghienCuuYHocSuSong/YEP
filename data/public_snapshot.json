@@ -1,7 +1,11 @@
 {
   "status": "ok",
-  "totalRegistrations": 180,
+  "totalRegistrations": 184,
   "registeredPhoneHashes": [
+    "c72800b5fc72affd8b7f616ad2f623aeaa391a0d4f1ced11d7362dcbc6e0974f",
+    "d4a4df3efcedeba95ff6a867ef1048f56a5ce9fe9a4db1f009f063b5ef8ea451",
+    "165b7f0f2b9a19f8065195a3492cd8d7acae20810ff174f15f0f99d22b8c0259",
+    "65e8c26104ae5d4cd0bb7fa2153372cd524f9fafca8ed218d06242cf98e8c387",
     "6b1969be46ca3827097a0a9514f64cd52eb75de3d3b91c2b6e4c0c988ce7b4d6",
     "f4ae1a3b56e4ed4a8f9cddae989f9be069eee024296c4fe99f68c62b3dee904f",
     "c7d7679b9b37ad2a3169578ae7542a48e05dc871460465a452d91f8246f59c9c",
@@ -180,6 +184,9 @@
     "5c14f767bb9cacd07f25c851d27b5b9d36ae335e84f0da9da1e00eda6361015d"
   ],
   "registeredEmailHashes": [
+    "ca69fff9ff3f99e5b5fbc94e9e4191284c70f02112a2ca2ed9283c13129a7f56",
+    "98a743c0ae78f36007696a95db90b90d8ab75a0d172bb63237fa6c61f6146d93",
+    "569604172d052d2306db3951108f9d79ce1ad86134f7c0ab111a0f5b81aa3c16",
     "54bc4c7bdc71e5e721fac20290c462fc61226df92209fd9bed245cc78853d622",
     "d17043ecd3d5e76ff334f3cdfbb2e1dfbb9ac1bdff541296ca38a9508597ec85",
     "0a1f48c0bf269f1c6b2c5bada59a3feddcb7dc550549594cbbe9c687a9fdde16",
@@ -585,7 +592,7 @@
   "systemVersion": "v7.22",
   "buildTimestamp": "1797687654337",
   "lastSyncedAt": "19/12/2026 20:40:54",
-  "generatedAt": "2026-12-20 04:48:03",
+  "generatedAt": "2026-12-20 07:18:17",
   "year": "2026",
   "eventConfig": {
     "eventTitle": "CHƯƠNG TRÌNH TỔNG KẾT NĂM 2026 – ĐÓN XUÂN ĐINH MÙI 2027",
@@ -684,12 +691,12 @@
       "fullCode": "03TSGEMS",
       "name": "RUBY TRẦN",
       "group": "Nhóm Tổng Đại Sứ 03",
-      "province": "Bắc Giang",
-      "roleTitle": "Đại Sứ GEMS",
+      "province": "Đắk Nông",
+      "roleTitle": "TỔNG ĐẠI SỨ",
       "activeYear": "2026",
       "status": "Đang hoạt động",
-      "photoUrl": "https://lh3.googleusercontent.com/d/1jtXg-5aOkNQq-pDFg9pOc1XDF44lPE_e=w800",
-      "updatedAt": "18/12/2026 18:39"
+      "photoUrl": "https://lh3.googleusercontent.com/d/1c12HlP0U9TJ5aZ-TGVuk9d21oCO1xJ0a=w800",
+      "updatedAt": "20/12/2026 06:45:14"
     },
     {
       "code": "0301DS",
