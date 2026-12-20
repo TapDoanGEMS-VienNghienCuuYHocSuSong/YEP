@@ -1,7 +1,27 @@
 {
   "status": "ok",
-  "totalRegistrations": 203,
+  "totalRegistrations": 225,
   "registeredPhoneHashes": [
+    "04c84505c75f5b86711a9e8bfa4a66f65f2145aaed9b3c40b38a79d0b489e864",
+    "3ddcfd209f3f94b14a52c1300b9723c14561deb972e1699346aee01751d45567",
+    "4863a1fd30ca9eae0a82ba7b51abdc64056c364d102366c25fcc1761bb656bbb",
+    "0ac2c962ff5e3da95aaf4ed112442ea0a25998342672cad64a5f90d169e6538f",
+    "152cfa44828864401b066da3982d9194066d9ecc1ca621d50141f272a0069335",
+    "4ac387f2d4f2ea63d917cdb19046418f074eeff0d4a5e950ab1b701790b9c614",
+    "beb0f803299b92985b3ef08eca0b01aaedb435c93ebc920373c064b0c8dce82d",
+    "7dab7324bcc9966205db69b2f56ec75e83d62de740bcb6dd6e3be63c495b7ca9",
+    "19329c57314f7604a444bcd3046d58d6a543fb27169e4543539b585f5ffabe80",
+    "780c6106c6a7366b64db06cb0faecd822294bcd13ff60039d44cc44c29e00184",
+    "0cf08e5b8a883df9413cd3b8c298f1b80079ea02cbe56e8f32981b849f894c3a",
+    "9f525e351db91a24d6e8bbd56679d341c66c3d1a341adcddef5e487f52bec761",
+    "cb37d16695e0bba75dbc078553543551ba6e245e841eeb1d3eaa6eb36359031d",
+    "d1ada5f71546dcba9bd8986054b0ab8c4cbafbda274f8f14bfbef95abd827687",
+    "22fbe17a348ca67b9aaf04b3d78f2cbad8b13613b8e3bd7bac19b5e9a4383934",
+    "fc5804ddfd86a9c2af8b094d19892e12081b7cf3fa4ec421aa79c99a8275cff5",
+    "a179f6e71b4d43eb58c00ca5cd54d1fd7669fd9ea587ccc6049aa034259a20d3",
+    "73b18c73e77fd4aeb29b816774b8317164d5aac3e697c8c916d5601c35a670a4",
+    "8a6a9b185271224eb69c36c1a83246da97f0210af96960d9036ceb8b741c494a",
+    "22b06f858172f8cd940291cf15c62532298795378df278e2ee0f8f1316eeffea",
     "e66cfc465ca5413c3e73f97985fbc51c201f6557a1af2a78aea45d0b049a6373",
     "543fa49aff87efe0dfdcb0f39f01e3e2c04b6c0087a6c5328c1a144f5ab190f0",
     "4685ada25bb7ffe4825052e2a5b31fa0d4744fb8ffb736b57ea0a03194e13d52",
@@ -201,6 +221,15 @@
     "5c14f767bb9cacd07f25c851d27b5b9d36ae335e84f0da9da1e00eda6361015d"
   ],
   "registeredEmailHashes": [
+    "c384363453df3058dc5960f2df9165cf464856a8f44c4fcc3a3cfd97e338c41d",
+    "5a20dda5e06ab8e1734e1708632035dac40604e65d93373b9552c393fdbb31a9",
+    "445344c909189efb26bd79f6c8d6f43cb62708066056fbc672bbfd7d140e1ddd",
+    "b605d093ed01000d13c0de078b365924f49269b65d61a5fde2eb237c98c08f5c",
+    "c539ec80aa0fa605d6d748cf773b1efaab08996244a62485f793f38f92772342",
+    "3f851c261dde9c2b6333be738148b7e6a139ec589953258fad0e2a224aed8a2a",
+    "5c8c0dd31b23c4ee9a8da903fa0fdcefde71c8ef8873abb8b2d69e15507a0624",
+    "a4edb3ddb831f417a9348112cd232ac7230a1c8573d074bd685807c6c546b911",
+    "558026da69c00e2e6f3434758497b274c9a7129746a8e86bacb710803129a74c",
     "eda2740f49158db0e59f229b1def9e20b676735793fe12a297c6a1c4400ae190",
     "4b7b5bf2aa0aacbc2347011405cc1462c0a114ea24c6115981657301fbfd1ed2",
     "db3851e557d4c3bbee736375dc4a6feb9e2e42cb0085b21acb83fbfea8dfeabb",
@@ -622,7 +651,7 @@
   "systemVersion": "v7.22",
   "buildTimestamp": "1797687654337",
   "lastSyncedAt": "19/12/2026 20:40:54",
-  "generatedAt": "2026-12-20 12:27:15",
+  "generatedAt": "2026-12-20 18:00:30",
   "year": "2026",
   "eventConfig": {
     "eventTitle": "CHƯƠNG TRÌNH TỔNG KẾT NĂM 2026 – ĐÓN XUÂN ĐINH MÙI 2027",
@@ -937,12 +966,12 @@
       "fullCode": "0325DSNGUYENHAIANH",
       "name": "NGUYỄN HẢI ANH",
       "group": "Nhóm Tổng Đại Sứ 03",
-      "province": "",
-      "roleTitle": "Đại Sứ GEMS",
+      "province": "Hà Nội",
+      "roleTitle": "Đại sứ",
       "activeYear": "2026",
       "status": "Đang hoạt động",
-      "photoUrl": "",
-      "updatedAt": "18/12/2026 18:18"
+      "photoUrl": "https://lh3.googleusercontent.com/d/1Q6WIVmp9HERm2AeSKCY51VEWm3hryboR=w800",
+      "updatedAt": "20/12/2026 14:44:32"
     },
     {
       "code": "0326DS",
@@ -1189,12 +1218,12 @@
       "fullCode": "0111DSNGUYENHUULIENHUONG",
       "name": "NGUYỄN HỮU LIÊN HƯƠNG",
       "group": "Nhóm Tổng Đại Sứ 01",
-      "province": "",
-      "roleTitle": "Đại Sứ GEMS",
+      "province": "TP. Hồ Chí Minh",
+      "roleTitle": "Đại Sứ",
       "activeYear": "2026",
       "status": "Đang hoạt động",
-      "photoUrl": "",
-      "updatedAt": "18/12/2026 18:18"
+      "photoUrl": "https://lh3.googleusercontent.com/d/1zOLBits92qU4xXei7Qk_GXK5AS99eqKH=w800",
+      "updatedAt": "20/12/2026 16:07:35"
     },
     {
       "code": "0112DS",
@@ -1261,12 +1290,12 @@
       "fullCode": "0120DSHUYNHTHIPHUONGMAI",
       "name": "HUỲNH THỊ PHƯƠNG MAI",
       "group": "Nhóm Tổng Đại Sứ 01",
-      "province": "",
-      "roleTitle": "Đại Sứ GEMS",
+      "province": "TP. Hồ Chí Minh",
+      "roleTitle": "Đại sứ",
       "activeYear": "2026",
       "status": "Đang hoạt động",
-      "photoUrl": "",
-      "updatedAt": "18/12/2026 18:18"
+      "photoUrl": "https://lh3.googleusercontent.com/d/1MCyCBHuMDG8G6Cg2-NmjeBezA80X3ygj=w800",
+      "updatedAt": "20/12/2026 15:15:59"
     }
   ],
   "ambassadorSchema": [
