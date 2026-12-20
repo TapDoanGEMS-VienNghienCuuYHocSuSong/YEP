@@ -1,7 +1,18 @@
 {
   "status": "ok",
-  "totalRegistrations": 225,
+  "totalRegistrations": 236,
   "registeredPhoneHashes": [
+    "f8c65118e864e89cd64b9c2398384cb20ee6b8f8680580bae9217950783cfcb7",
+    "9e426158b83967a63f130853135a5d7c8e6be6730ae85f3eb6946b7de0246d83",
+    "3169b8d42f5d8101d06c8f3049c5cbd8228b10ff1270d3a05288bb78d5b3f498",
+    "56044213a35a8e8e764547349c70b5a16e548619161c7084d3f1fe3d5a86c3a3",
+    "4922f4fac85a1992aa3a0a6539fc66d498a0795724069659e1d6e9dc7493bf82",
+    "746b6aa884a946051d495a855014e47b80cfa39e03eb6a4542c5f5e7fabaf1f4",
+    "4a35190853ae1a5df20633c21ee2df446d004e16dd79ff454158bc188e3faff2",
+    "b933f8053d08e3acfc5d35ff0ffcade31903dc5402c9dbb398dc5f81b897efa6",
+    "cbbb774b6d7d36079ab57b8896a511175aa986942510f510fce5f41eefb5c33c",
+    "7996cbb651d74e9ec23a8c0dd921dbe1a922892dd742eadeb4e0b5d7b95c659f",
+    "6877480e2f2714dda47409edf5cdbbac519fb4f739a9c3cfb76307821e2e6cc2",
     "04c84505c75f5b86711a9e8bfa4a66f65f2145aaed9b3c40b38a79d0b489e864",
     "3ddcfd209f3f94b14a52c1300b9723c14561deb972e1699346aee01751d45567",
     "4863a1fd30ca9eae0a82ba7b51abdc64056c364d102366c25fcc1761bb656bbb",
@@ -221,6 +232,17 @@
     "5c14f767bb9cacd07f25c851d27b5b9d36ae335e84f0da9da1e00eda6361015d"
   ],
   "registeredEmailHashes": [
+    "27dfade3e49d23b6f4dd10b0d0fec85b94214d60cd38bd17a5c0c6d9e30b648d",
+    "be8a939f70439b7657a7bfafb96fdd52c8c93bfb2fdd30e61e54bfbab5f6b80d",
+    "4f91baeadd5411327e203490766a32e52d75a944d603e8a2306386a3a50044ed",
+    "2dd4a6b9489d168fe05bf3159aecec0540a321858192a60cb0f00c8f1d2aa072",
+    "a02a998efec6d3dcc8d517605a7a7ccb2df2a405d77e67e10526a3a200fee94a",
+    "e4abf7f4804469aadf459dae8a251f3b08d34126b5e2d74e9b1cf719eb16a8dd",
+    "76f8c0a7845ec402b5991901281150494a1efa93501728f4285960b78474c5a7",
+    "4daa91d8f520a59f1abc4f7e72567d9971b44dc4582ff0f5ae7230329fb4bba2",
+    "8b107df2b8fa56ff7893cd3dc7b7fe3d2379662ca549faf8b175f9098dc86245",
+    "6cbc661fe641a1fc441d78ab0c88ea1dfbd2b5e643e361b8ac962698c547d608",
+    "c7e81335d964c411f13752fd78c667e3b0197e4140630da05db86a3ce6d1da87",
     "c384363453df3058dc5960f2df9165cf464856a8f44c4fcc3a3cfd97e338c41d",
     "5a20dda5e06ab8e1734e1708632035dac40604e65d93373b9552c393fdbb31a9",
     "445344c909189efb26bd79f6c8d6f43cb62708066056fbc672bbfd7d140e1ddd",
@@ -651,7 +673,7 @@
   "systemVersion": "v7.22",
   "buildTimestamp": "1797687654337",
   "lastSyncedAt": "19/12/2026 20:40:54",
-  "generatedAt": "2026-12-20 18:00:30",
+  "generatedAt": "2026-12-20 23:00:29",
   "year": "2026",
   "eventConfig": {
     "eventTitle": "CHƯƠNG TRÌNH TỔNG KẾT NĂM 2026 – ĐÓN XUÂN ĐINH MÙI 2027",
@@ -773,13 +795,13 @@
       "code": "0302DS",
       "fullCode": "0302DSTRANTHITHANH",
       "name": "TRẦN THỊ THANH",
-      "group": "Nhóm Tổng Đại Sứ 03",
-      "province": "",
-      "roleTitle": "Đại Sứ GEMS",
+      "group": "",
+      "province": "Hà Nội",
+      "roleTitle": "Đại sứ",
       "activeYear": "2026",
       "status": "Đang hoạt động",
-      "photoUrl": "",
-      "updatedAt": "18/12/2026 18:18"
+      "photoUrl": "https://lh3.googleusercontent.com/d/1XHk9GSyDz34Fd9jJ3MRM1VF1nZJo_Uz-=w800",
+      "updatedAt": "20/12/2026 21:36:32"
     },
     {
       "code": "0304DS",
@@ -810,12 +832,12 @@
       "fullCode": "0307DSNGUYENTHILINH",
       "name": "NGUYỄN THỊ LINH",
       "group": "Nhóm Tổng Đại Sứ 03",
-      "province": "",
+      "province": "Đồng Nai",
       "roleTitle": "Đại Sứ GEMS",
       "activeYear": "2026",
       "status": "Đang hoạt động",
-      "photoUrl": "",
-      "updatedAt": "18/12/2026 18:18"
+      "photoUrl": "https://lh3.googleusercontent.com/d/1dHCXdpptEXo50q9n-Sw8xcIKNl4tX3Pu=w800",
+      "updatedAt": "20/12/2026 21:43:00"
     },
     {
       "code": "0308DS",
@@ -862,8 +884,8 @@
       "roleTitle": "ĐẠI SỨ",
       "activeYear": "2026",
       "status": "Đang hoạt động",
-      "photoUrl": "https://lh3.googleusercontent.com/d/1fYhiNc_fEBfVFYnWX18iJD-zprk1Gck1=w800",
-      "updatedAt": "20/12/2026 10:14:14"
+      "photoUrl": "https://lh3.googleusercontent.com/d/1pKwtrJzgft8OQu8Lo_E6g4vq32nSrteD=w800",
+      "updatedAt": "20/12/2026 21:57:20"
     },
     {
       "code": "0317DS",
@@ -919,11 +941,11 @@
       "name": "TRẦN THỊ LIÊM",
       "group": "Nhóm Tổng Đại Sứ 03",
       "province": "Bắc Ninh",
-      "roleTitle": "Đại sứ",
+      "roleTitle": "Đại Sứ",
       "activeYear": "2026",
       "status": "Đang hoạt động",
-      "photoUrl": "https://lh3.googleusercontent.com/d/1pwQTpFwr7-V1U8Z5GEFTGkwgcpmq9SAv=w800",
-      "updatedAt": "20/12/2026 10:59:29"
+      "photoUrl": "https://lh3.googleusercontent.com/d/1guUSacbuFl15yaxb5IwAuxUeJeVFU3B_=w800",
+      "updatedAt": "20/12/2026 21:22:17"
     },
     {
       "code": "0322DS",
@@ -978,12 +1000,12 @@
       "fullCode": "0326DSNGUYENTHITHU",
       "name": "NGUYỄN THỊ THƯ",
       "group": "Nhóm Tổng Đại Sứ 03",
-      "province": "",
-      "roleTitle": "Đại Sứ GEMS",
+      "province": "Đà Nẵng",
+      "roleTitle": "Đại sứ",
       "activeYear": "2026",
       "status": "Đang hoạt động",
-      "photoUrl": "",
-      "updatedAt": "18/12/2026 18:18"
+      "photoUrl": "https://lh3.googleusercontent.com/d/1SMJ8bjtiLTvXKJsx6FvLvQbFei4sy85t=w800",
+      "updatedAt": "20/12/2026 21:38:43"
     },
     {
       "code": "0327DS",
@@ -1030,8 +1052,8 @@
       "roleTitle": "Đại Sứ",
       "activeYear": "2026",
       "status": "Đang hoạt động",
-      "photoUrl": "https://lh3.googleusercontent.com/d/15Nzf9-X9d_7AJeQMBNClpYutWHIjJE7j=w800",
-      "updatedAt": "20/12/2026 10:28:14"
+      "photoUrl": "https://lh3.googleusercontent.com/d/1_m7US6CNbjISMHtZJ941tUVupee0ELa5=w800",
+      "updatedAt": "20/12/2026 21:07:06"
     },
     {
       "code": "0331DS",
@@ -1110,12 +1132,12 @@
       "fullCode": "0208DSTRIEUKIMNGOC",
       "name": "TRIỆU KIM NGỌC",
       "group": "Nhóm Tổng Đại Sứ 02",
-      "province": "",
-      "roleTitle": "Đại Sứ GEMS",
+      "province": "Bà Rịa - Vũng Tàu",
+      "roleTitle": "Đại sứ",
       "activeYear": "2026",
       "status": "Đang hoạt động",
-      "photoUrl": "",
-      "updatedAt": "18/12/2026 18:18"
+      "photoUrl": "https://lh3.googleusercontent.com/d/1AvPUqbcAH1hIHhiLsxLhZOVUloaqj5Dg=w800",
+      "updatedAt": "20/12/2026 21:15:42"
     },
     {
       "code": "01TSGEMS",
@@ -1182,12 +1204,12 @@
       "fullCode": "0107DSNGUYENMINHHOANG",
       "name": "NGUYỄN MINH HOÀNG",
       "group": "Nhóm Tổng Đại Sứ 01",
-      "province": "",
-      "roleTitle": "Đại Sứ GEMS",
+      "province": "TP. Hồ Chí Minh",
+      "roleTitle": "Đại sứ",
       "activeYear": "2026",
       "status": "Đang hoạt động",
-      "photoUrl": "",
-      "updatedAt": "18/12/2026 18:18"
+      "photoUrl": "https://lh3.googleusercontent.com/d/1CD7wHZ442TNWEeR3TxpKMDQLg56oT-Vl=w800",
+      "updatedAt": "20/12/2026 18:46:39"
     },
     {
       "code": "0108DS",
@@ -1222,8 +1244,8 @@
       "roleTitle": "Đại Sứ",
       "activeYear": "2026",
       "status": "Đang hoạt động",
-      "photoUrl": "https://lh3.googleusercontent.com/d/1zOLBits92qU4xXei7Qk_GXK5AS99eqKH=w800",
-      "updatedAt": "20/12/2026 16:07:35"
+      "photoUrl": "https://lh3.googleusercontent.com/d/1Ad1afi3zvgSIKVhZmciZAJdmyArYYo-D=w800",
+      "updatedAt": "20/12/2026 21:06:44"
     },
     {
       "code": "0112DS",
@@ -1258,8 +1280,8 @@
       "roleTitle": "Đại Sứ",
       "activeYear": "2026",
       "status": "Đang hoạt động",
-      "photoUrl": "https://lh3.googleusercontent.com/d/1wIwvgar4gZmOt_eZt0tDwjn4q3xa8zhe=w800",
-      "updatedAt": "20/12/2026 10:38:49"
+      "photoUrl": "https://lh3.googleusercontent.com/d/1MmR6BncC9RkX19s8bZRTn3sVFeI1xjRr=w800",
+      "updatedAt": "20/12/2026 21:32:20"
     },
     {
       "code": "0118DS",
