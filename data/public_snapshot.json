@@ -1,7 +1,14 @@
 {
   "status": "ok",
-  "totalRegistrations": 243,
+  "totalRegistrations": 250,
   "registeredPhoneHashes": [
+    "09ced8f5472ffb80f424446340f311f6eed6fbf08bddf087e85fb821a58f573b",
+    "10cc8a151e863963435f70f1aaa4b88c4ea64cc024105c9eb9b923d933359f7e",
+    "3f5829bbfbbf092b4fc5023fb06ab235f88bca761e8378e8eea4d73a9fb7f4ea",
+    "65d13ffbc70953db5bf112551f2503897d4701b348ed1cbcde602bd96c3a7846",
+    "b056befaba570e4e012c80ad4fa8d7c5ddb48de28a773064b046e5647a4ec1e8",
+    "09522905a9337c0058747aec5ed320ac192b0ec7573c33e486caee46e41f7bd7",
+    "fa8431e567415d6d213a7f6653613314f089d8bc6c601f803f465f6377e6ee80",
     "b17ca3a6737c6cdc7d0426993a04187c1660942749cdcadeacdd1d0d997c9af0",
     "6b55c0f29ef6a7fe6e31bea9be80483fb6b72f2757f6fc2a5dbb7853b888edd0",
     "b8480123fcd4878eabb708084892423b8692c0556241af46d5959e6fa23b7799",
@@ -239,6 +246,11 @@
     "5c14f767bb9cacd07f25c851d27b5b9d36ae335e84f0da9da1e00eda6361015d"
   ],
   "registeredEmailHashes": [
+    "3b980bb7fb895f635a5e0707c1ea9f37a99807eebe25846f39f743fe6efc2526",
+    "4847ad7e0cf3292cce5795132da0fb0bf80a388da0dc635b5fced32473aa0ac9",
+    "3be1d478ba22f1b2d9fd782849c21afac90a0ecb817338a1d9a93b27ab19e7f8",
+    "ca7f04d33308e7222ded3a295f2882430f09e45c90ed779ee12bb9ac71896859",
+    "5bdf4a0b60afcd2795a03e847604ad4bfc4403800cff4e5734803ee745a3bedc",
     "138905d2be95368ed90959dcf799e4afe777295d4485c4f33417d91089ccbf71",
     "60cfe3a5a4faebd055b4a87d91b2b81400cc6615ed85a03f27234c665e2248c2",
     "9368a026108b05fbc78f6c3e85e32d327555b7c8357b4a04bdfed086712b1727",
@@ -685,7 +697,7 @@
   "systemVersion": "v7.22",
   "buildTimestamp": "1797687654337",
   "lastSyncedAt": "19/12/2026 20:40:54",
-  "generatedAt": "2026-12-21 08:51:27",
+  "generatedAt": "2026-12-21 15:08:43",
   "year": "2026",
   "eventConfig": {
     "eventTitle": "CHƯƠNG TRÌNH TỔNG KẾT NĂM 2026 – ĐÓN XUÂN ĐINH MÙI 2027",
@@ -940,12 +952,12 @@
       "fullCode": "0320DSBUITHIMUI",
       "name": "BÙI THỊ MÙI",
       "group": "Nhóm Tổng Đại Sứ 03",
-      "province": "",
-      "roleTitle": "Đại Sứ GEMS",
+      "province": "Hà Nội",
+      "roleTitle": "Đại sứ",
       "activeYear": "2026",
       "status": "Đang hoạt động",
-      "photoUrl": "",
-      "updatedAt": "18/12/2026 18:18"
+      "photoUrl": "https://lh3.googleusercontent.com/d/1gUg6zrRdY0h3iNn708vZ1JWUD9-qkHbA=w800",
+      "updatedAt": "21/12/2026 13:31:47"
     },
     {
       "code": "0321DS",
@@ -964,12 +976,12 @@
       "fullCode": "0322DSTRANTHICHINH",
       "name": "TRẦN THỊ CHINH",
       "group": "Nhóm Tổng Đại Sứ 03",
-      "province": "",
-      "roleTitle": "Đại Sứ GEMS",
+      "province": "Bắc Ninh",
+      "roleTitle": "Đại sứ",
       "activeYear": "2026",
       "status": "Đang hoạt động",
-      "photoUrl": "",
-      "updatedAt": "18/12/2026 18:18"
+      "photoUrl": "https://lh3.googleusercontent.com/d/1XFXDZpyirPH8rEq-U7iKfTarL9boU_Gl=w800",
+      "updatedAt": "21/12/2026 13:55:28"
     },
     {
       "code": "0323DS",
@@ -1036,12 +1048,12 @@
       "fullCode": "0328DSHUYNHTHICHAUPHU",
       "name": "HUỲNH THỊ CHÂU PHÚ",
       "group": "Nhóm Tổng Đại Sứ 03",
-      "province": "",
-      "roleTitle": "Đại Sứ GEMS",
+      "province": "Khánh Hòa",
+      "roleTitle": "Đại sứ",
       "activeYear": "2026",
       "status": "Đang hoạt động",
-      "photoUrl": "",
-      "updatedAt": "18/12/2026 18:18"
+      "photoUrl": "https://lh3.googleusercontent.com/d/1DeR0tH5BOa82enAtrOfOuOeY72aOQx0y=w800",
+      "updatedAt": "21/12/2026 14:04:19"
     },
     {
       "code": "0329DS",
@@ -1300,12 +1312,12 @@
       "fullCode": "0118DSNGOTHIMAI",
       "name": "NGÔ THỊ MÃI",
       "group": "Nhóm Tổng Đại Sứ 01",
-      "province": "",
-      "roleTitle": "Đại Sứ GEMS",
+      "province": "TP. Hồ Chí Minh",
+      "roleTitle": "Đại sứ",
       "activeYear": "2026",
       "status": "Đang hoạt động",
-      "photoUrl": "",
-      "updatedAt": "18/12/2026 18:18"
+      "photoUrl": "https://lh3.googleusercontent.com/d/1hmwPvHU4gWI34riRVd15h933X3j5tkaV=w800",
+      "updatedAt": "21/12/2026 14:29:07"
     },
     {
       "code": "0119DS",
