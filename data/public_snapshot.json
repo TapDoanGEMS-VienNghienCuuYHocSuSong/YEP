@@ -1,7 +1,14 @@
 {
   "status": "ok",
-  "totalRegistrations": 250,
+  "totalRegistrations": 257,
   "registeredPhoneHashes": [
+    "97315d668f5a5f752b827dac2f4fd4b4f272010924a34b1ed5352dc668626ed2",
+    "3e9b3035b5f8e1fbc170c7a88f463eb164d938a15dae9905835fbcf3b0fc8239",
+    "406b8bef0b5c64c87409d2c80ff924af43c49844bbf872fbe1627fed13ff84e7",
+    "d4d2a0898de645e2eacb0c6dff35084d0c625bc86ce1f573e1855e0e19c89e5e",
+    "d6a1fa20fabace0fed5841563362c2cb394b1e6198a968a725fcdad80089dc9b",
+    "182778b37972ba5ecdd3ae35d5bab4af128262edce196c036ddd1c4e058104b6",
+    "3d7e0fe20b9e99d1ecac2e99d395e7340f99480322754eb8810fb968c7783278",
     "09ced8f5472ffb80f424446340f311f6eed6fbf08bddf087e85fb821a58f573b",
     "10cc8a151e863963435f70f1aaa4b88c4ea64cc024105c9eb9b923d933359f7e",
     "3f5829bbfbbf092b4fc5023fb06ab235f88bca761e8378e8eea4d73a9fb7f4ea",
@@ -246,6 +253,11 @@
     "5c14f767bb9cacd07f25c851d27b5b9d36ae335e84f0da9da1e00eda6361015d"
   ],
   "registeredEmailHashes": [
+    "023845dbc71d6e4f53523fd9fe51399dee48ad493980ffbda1cde8c691291fc0",
+    "50794988565a05b19336517581e440b28651429fbf054c1c49d7f3cdc4a63aaf",
+    "d42cca0d7ee0dbf35ef9e3a7fe4fc870cd71b7a45554e8066af702a317f097c7",
+    "a0eeafe175d0cd6cb69ed06968d46df3d0aa64654cf5ad25c9e21868ac13e2ac",
+    "a07c5df7222e3e74d53deddcb445cce9741c371d7ca094083d303121588e70a2",
     "3b980bb7fb895f635a5e0707c1ea9f37a99807eebe25846f39f743fe6efc2526",
     "4847ad7e0cf3292cce5795132da0fb0bf80a388da0dc635b5fced32473aa0ac9",
     "3be1d478ba22f1b2d9fd782849c21afac90a0ecb817338a1d9a93b27ab19e7f8",
@@ -697,7 +709,7 @@
   "systemVersion": "v7.22",
   "buildTimestamp": "1797687654337",
   "lastSyncedAt": "19/12/2026 20:40:54",
-  "generatedAt": "2026-12-21 15:08:43",
+  "generatedAt": "2026-12-22 00:53:02",
   "year": "2026",
   "eventConfig": {
     "eventTitle": "CHƯƠNG TRÌNH TỔNG KẾT NĂM 2026 – ĐÓN XUÂN ĐINH MÙI 2027",
@@ -808,12 +820,12 @@
       "fullCode": "0301DSVUTHIHOA",
       "name": "VŨ THỊ HOA",
       "group": "Nhóm Tổng Đại Sứ 03",
-      "province": "",
-      "roleTitle": "Đại Sứ GEMS",
+      "province": "Hà Nội",
+      "roleTitle": "Đại sứ",
       "activeYear": "2026",
       "status": "Đang hoạt động",
-      "photoUrl": "",
-      "updatedAt": "18/12/2026 18:18"
+      "photoUrl": "https://lh3.googleusercontent.com/d/1NPXgt_KAxvrjfEgPOBcdzqWqlRuBBg4x=w800",
+      "updatedAt": "21/12/2026 19:32:01"
     },
     {
       "code": "0302DS",
@@ -844,12 +856,12 @@
       "fullCode": "0305DSNGUYENTHITHANH",
       "name": "NGUYỄN THỊ THẢNH",
       "group": "Nhóm Tổng Đại Sứ 03",
-      "province": "",
-      "roleTitle": "Đại Sứ GEMS",
+      "province": "Bà Rịa - Vũng Tàu",
+      "roleTitle": "Đại Sứ",
       "activeYear": "2026",
       "status": "Đang hoạt động",
-      "photoUrl": "",
-      "updatedAt": "18/12/2026 18:18"
+      "photoUrl": "https://lh3.googleusercontent.com/d/1qymJhRJC4ib9OiGTlFH0v7NFSk7_WUvj=w800",
+      "updatedAt": "21/12/2026 15:33:37"
     },
     {
       "code": "0307DS",
@@ -1060,12 +1072,12 @@
       "fullCode": "0329DSLENGOCDIEMCHAU",
       "name": "LÊ NGỌC DIỄM CHÂU",
       "group": "Nhóm Tổng Đại Sứ 03",
-      "province": "",
-      "roleTitle": "Đại Sứ GEMS",
+      "province": "TP. Hồ Chí Minh",
+      "roleTitle": "ĐẠI SỨ",
       "activeYear": "2026",
       "status": "Đang hoạt động",
-      "photoUrl": "",
-      "updatedAt": "18/12/2026 18:18"
+      "photoUrl": "https://lh3.googleusercontent.com/d/1pMXOuiG1qzcNuYl-kl7O14JPDgqrmXzm=w800",
+      "updatedAt": "21/12/2026 20:09:26"
     },
     {
       "code": "0330DS",
@@ -1180,12 +1192,12 @@
       "fullCode": "0101DSHOANGTHANHHUE",
       "name": "HOÀNG THANH HUỆ",
       "group": "Nhóm Tổng Đại Sứ 01",
-      "province": "",
-      "roleTitle": "Đại Sứ GEMS",
+      "province": "TP. Hồ Chí Minh",
+      "roleTitle": "Đại sứ",
       "activeYear": "2026",
       "status": "Đang hoạt động",
-      "photoUrl": "",
-      "updatedAt": "18/12/2026 18:18"
+      "photoUrl": "https://lh3.googleusercontent.com/d/1zHFf-6sj8X5bqCW9yH0DKoEWUv7LZNXI=w800",
+      "updatedAt": "21/12/2026 16:02:31"
     },
     {
       "code": "0104DS",
@@ -1286,14 +1298,14 @@
     {
       "code": "0114DS",
       "fullCode": "0114DSDINHTHITHUYVAN",
-      "name": "ĐINH THỊ THÚY VÂN",
-      "group": "Nhóm Tổng Đại Sứ 01",
-      "province": "",
-      "roleTitle": "Đại Sứ GEMS",
+      "name": "ĐINH THỊ THÙY VÂN",
+      "group": "",
+      "province": "TP. Hồ Chí Minh",
+      "roleTitle": "Đại Sứ",
       "activeYear": "2026",
       "status": "Đang hoạt động",
-      "photoUrl": "",
-      "updatedAt": "18/12/2026 18:18"
+      "photoUrl": "https://lh3.googleusercontent.com/d/1Pjg7IG_IXF0KwHZYzy9-4eF1vgcoenVg=w800",
+      "updatedAt": "21/12/2026 21:43:43"
     },
     {
       "code": "0116DS",
@@ -1311,13 +1323,13 @@
       "code": "0118DS",
       "fullCode": "0118DSNGOTHIMAI",
       "name": "NGÔ THỊ MÃI",
-      "group": "Nhóm Tổng Đại Sứ 01",
+      "group": "Nhóm Tổng Đại Sứ 010118",
       "province": "TP. Hồ Chí Minh",
-      "roleTitle": "Đại sứ",
+      "roleTitle": "Đại Sứ",
       "activeYear": "2026",
       "status": "Đang hoạt động",
-      "photoUrl": "https://lh3.googleusercontent.com/d/1hmwPvHU4gWI34riRVd15h933X3j5tkaV=w800",
-      "updatedAt": "21/12/2026 14:29:07"
+      "photoUrl": "https://lh3.googleusercontent.com/d/1OHg48pXZD3-udS6cEhD5IR9qmTEQmVkE=w800",
+      "updatedAt": "21/12/2026 15:23:22"
     },
     {
       "code": "0119DS",
