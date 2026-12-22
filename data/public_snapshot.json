@@ -1,7 +1,8 @@
 {
   "status": "ok",
-  "totalRegistrations": 257,
+  "totalRegistrations": 258,
   "registeredPhoneHashes": [
+    "c80eefcdc3bbbd5cfeffcd5bd80bf4d190c28272773c7356e06a47188c1090b7",
     "97315d668f5a5f752b827dac2f4fd4b4f272010924a34b1ed5352dc668626ed2",
     "3e9b3035b5f8e1fbc170c7a88f463eb164d938a15dae9905835fbcf3b0fc8239",
     "406b8bef0b5c64c87409d2c80ff924af43c49844bbf872fbe1627fed13ff84e7",
@@ -709,7 +710,7 @@
   "systemVersion": "v7.22",
   "buildTimestamp": "1797687654337",
   "lastSyncedAt": "19/12/2026 20:40:54",
-  "generatedAt": "2026-12-22 06:55:52",
+  "generatedAt": "2026-12-22 12:03:32",
   "year": "2026",
   "eventConfig": {
     "eventTitle": "CHƯƠNG TRÌNH TỔNG KẾT NĂM 2026 – ĐÓN XUÂN ĐINH MÙI 2027",
@@ -809,11 +810,11 @@
       "name": "RUBY TRẦN",
       "group": "Nhóm Tổng Đại Sứ 03",
       "province": "Đắk Nông",
-      "roleTitle": "TỔNG ĐẠI SỨ",
+      "roleTitle": "Phó Tổng Giám Đốc",
       "activeYear": "2026",
       "status": "Đang hoạt động",
-      "photoUrl": "https://lh3.googleusercontent.com/d/1c12HlP0U9TJ5aZ-TGVuk9d21oCO1xJ0a=w800",
-      "updatedAt": "20/12/2026 06:45:14"
+      "photoUrl": "https://lh3.googleusercontent.com/d/1sXHL5VOlnnE9Krr8YD8AKh764t-oCPMZ=w800",
+      "updatedAt": "22/12/2026 10:32:13"
     },
     {
       "code": "0301DS",
@@ -904,12 +905,12 @@
       "fullCode": "0310DSLETHIMYLE",
       "name": "LÊ THỊ MỸ LỆ",
       "group": "Nhóm Tổng Đại Sứ 03",
-      "province": "",
-      "roleTitle": "Đại Sứ GEMS",
+      "province": "TP. Hồ Chí Minh",
+      "roleTitle": "Tổng Đại Sứ",
       "activeYear": "2026",
       "status": "Đang hoạt động",
-      "photoUrl": "",
-      "updatedAt": "18/12/2026 18:18"
+      "photoUrl": "https://lh3.googleusercontent.com/d/184jM80aGMdiW_JSrehFBo4PACjjPtKw1=w800",
+      "updatedAt": "22/12/2026 10:34:00"
     },
     {
       "code": "0311DS",
@@ -940,12 +941,12 @@
       "fullCode": "0318DSLEHOANGNAM",
       "name": "LÊ HOÀNG NAM",
       "group": "Nhóm Tổng Đại Sứ 03",
-      "province": "",
-      "roleTitle": "Đại Sứ GEMS",
+      "province": "TP. Hồ Chí Minh",
+      "roleTitle": "Đại Sứ",
       "activeYear": "2026",
       "status": "Đang hoạt động",
-      "photoUrl": "",
-      "updatedAt": "18/12/2026 18:18"
+      "photoUrl": "https://lh3.googleusercontent.com/d/1UZvu3aWBvJffZUxm3Qj-B4GwXt4ZodsU=w800",
+      "updatedAt": "22/12/2026 10:27:40"
     },
     {
       "code": "0319DS",
@@ -1108,24 +1109,24 @@
       "fullCode": "02TSGEMS",
       "name": "YẾN TRẦN",
       "group": "Nhóm Tổng Đại Sứ 02",
-      "province": "",
-      "roleTitle": "Đại Sứ GEMS",
+      "province": "TP. Hồ Chí Minh",
+      "roleTitle": "Cổ đông sáng lập",
       "activeYear": "2026",
       "status": "Đang hoạt động",
-      "photoUrl": "",
-      "updatedAt": "18/12/2026 18:18"
+      "photoUrl": "https://lh3.googleusercontent.com/d/1Q-9XltP-7RsSDxAPachtIjPCu5jPBNNp=w800",
+      "updatedAt": "22/12/2026 12:00:10"
     },
     {
       "code": "0201TS",
       "fullCode": "0201TSTHAINHANSAM",
       "name": "THÁI NHÂN SÂM",
       "group": "Nhóm Tổng Đại Sứ 02",
-      "province": "",
-      "roleTitle": "Đại Sứ GEMS",
+      "province": "Hà Tĩnh",
+      "roleTitle": "Thiên sứ",
       "activeYear": "2026",
       "status": "Đang hoạt động",
-      "photoUrl": "",
-      "updatedAt": "18/12/2026 18:18"
+      "photoUrl": "https://lh3.googleusercontent.com/d/1cHDEJQa5XhhYsxKYeqoYNpHeL3LaDOFS=w800",
+      "updatedAt": "22/12/2026 09:59:34"
     },
     {
       "code": "0202DS",
@@ -1180,12 +1181,12 @@
       "fullCode": "01TSGEMS",
       "name": "LÊ THỊ BÍCH PHƯƠNG",
       "group": "Nhóm Tổng Đại Sứ 01",
-      "province": "",
-      "roleTitle": "Đại Sứ GEMS",
+      "province": "TP. Hồ Chí Minh",
+      "roleTitle": "Tổng Sứ",
       "activeYear": "2026",
       "status": "Đang hoạt động",
-      "photoUrl": "",
-      "updatedAt": "18/12/2026 18:18"
+      "photoUrl": "https://lh3.googleusercontent.com/d/1me6bdabZvmT9QyPgrTPavAn1hB3yx933=w800",
+      "updatedAt": "22/12/2026 09:48:53"
     },
     {
       "code": "0101DS",
@@ -1228,12 +1229,12 @@
       "fullCode": "0106DSTRANTHAILENA ( LÊ THIỆN)",
       "name": "TRẦN THÁI LÊ NA",
       "group": "Nhóm Tổng Đại Sứ 01",
-      "province": "",
-      "roleTitle": "Đại Sứ GEMS",
+      "province": "TP. Hồ Chí Minh",
+      "roleTitle": "ĐẠI SỨ",
       "activeYear": "2026",
       "status": "Đang hoạt động",
-      "photoUrl": "",
-      "updatedAt": "18/12/2026 18:18"
+      "photoUrl": "https://lh3.googleusercontent.com/d/1fllSOXh4s1LkXoTUdVj8BtA_9ksO43gq=w800",
+      "updatedAt": "22/12/2026 10:00:05"
     },
     {
       "code": "0107DS",
