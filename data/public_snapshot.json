@@ -1,7 +1,10 @@
 {
   "status": "ok",
-  "totalRegistrations": 301,
+  "totalRegistrations": 304,
   "registeredPhoneHashes": [
+    "543b4c39c0e7f26d7bc9648c2e11b47245218abe4a221d14b8c7cbfcab415807",
+    "c3d74161d0e932bfa4d363429614dc47c99e88a421b63209ff211be83fe4a1f1",
+    "9ee01e42cc639aa34167f3f531094515bb5ef4115c121fcdeb498adc2801d366",
     "36e9b58968fa5539036728b84655c71f11424e0e65894055c8aa6347bdbd06b7",
     "73828240e7654f5d27dc6a5acd97e0155dc7ec0da595fd9960bc7f57f7b1b05c",
     "b1c690913a3f5f65b467ab96f096595c842a4b195817be1bcc295bb3f7fb5070",
@@ -296,6 +299,8 @@
     "5c14f767bb9cacd07f25c851d27b5b9d36ae335e84f0da9da1e00eda6361015d"
   ],
   "registeredEmailHashes": [
+    "30798f5ec58b3343ef5118d5fea48e9d2b13e16d0f7cd7c2b07a03e5228620ba",
+    "ebd9a96cb9ef492ee20108221cb1bae1345e299d139810d1afff6c11f5c185f0",
     "645472329151f26f1a8ce6d504cf9fe778110f54db945ebecafe81f378f0592b",
     "3347c067a22f336502dcc479e426db4b4b0aad6df82c2b1f2f2a4943027efda4",
     "d82b641fc239aa508f68dd1f1a5a11fa83080b633dc413549e6e88962afaf8c8",
@@ -779,7 +784,7 @@
   "systemVersion": "v7.22",
   "buildTimestamp": "1797687654337",
   "lastSyncedAt": "19/12/2026 20:40:54",
-  "generatedAt": "2026-12-23 18:51:51",
+  "generatedAt": "2026-12-24 01:27:57",
   "year": "2026",
   "eventConfig": {
     "eventTitle": "CHƯƠNG TRÌNH TỔNG KẾT NĂM 2026 – ĐÓN XUÂN ĐINH MÙI 2027",
@@ -1047,11 +1052,11 @@
       "name": "TRẦN THỊ LIÊM",
       "group": "Nhóm Tổng Đại Sứ 03",
       "province": "Bắc Ninh",
-      "roleTitle": "Đại Sứ",
+      "roleTitle": "Đại sứ",
       "activeYear": "2026",
       "status": "Đang hoạt động",
-      "photoUrl": "https://lh3.googleusercontent.com/d/1guUSacbuFl15yaxb5IwAuxUeJeVFU3B_=w800",
-      "updatedAt": "20/12/2026 21:22:17"
+      "photoUrl": "https://lh3.googleusercontent.com/d/1LuI9O-jH8gDs-a_GWwbWtAeauvG1J77A=w800",
+      "updatedAt": "23/12/2026 20:27:27"
     },
     {
       "code": "0322DS",
@@ -1424,6 +1429,18 @@
       "status": "Đang hoạt động",
       "photoUrl": "https://lh3.googleusercontent.com/d/1MCyCBHuMDG8G6Cg2-NmjeBezA80X3ygj=w800",
       "updatedAt": "20/12/2026 15:15:59"
+    },
+    {
+      "code": "0315DS",
+      "fullCode": "0315DSLENGOCDIEMCHAU",
+      "name": "LÊ NGỌC DIỄM CHÂU",
+      "group": "Nhóm Tổng Đại Sứ 03",
+      "province": "TP. Hồ Chí Minh",
+      "roleTitle": "ĐẠI SỨ",
+      "activeYear": "2026",
+      "status": "Đang hoạt động",
+      "photoUrl": "https://lh3.googleusercontent.com/d/1pMXOuiG1qzcNuYl-kl7O14JPDgqrmXzm=w800",
+      "updatedAt": "21/12/2026 20:09:26"
     }
   ],
   "ambassadorSchema": [
