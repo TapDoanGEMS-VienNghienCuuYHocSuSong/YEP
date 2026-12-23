@@ -1,7 +1,12 @@
 {
   "status": "ok",
-  "totalRegistrations": 284,
+  "totalRegistrations": 289,
   "registeredPhoneHashes": [
+    "bef29f1b3a3f9b509a1f335214b6ef7c8a28dea4a4315a5683e0b77bfcf0a7c9",
+    "490806b8e7fcd6425bcb140fe752fe5e6dfa6d72f8ca91d08be9b84ecc82bb66",
+    "b016efe1490c41c77965c134f1ca7e5aebbe4881e7a88647fc8f316b2015ceab",
+    "4dca16e1102c0b150fc23a6ed54d2c22385fd9a23964cabd578a75ecf0e91973",
+    "bc4007ac3d9597c9d8e5f094c78d7eccac03047f6aea7b891f6ccbda9001fcba",
     "df43c44d30cf1d852cdc98bc73a501805f6b6f7a44c22eede318fb7011a70403",
     "29dca7195ee4e8dd5c1bc9a5dc95eb5cda61bb231e9c476d643de5fe464702ed",
     "6312188b6f42d028718b8e25b91e11f176ba55dbcb68da8cbad9ebf76f11e172",
@@ -158,7 +163,6 @@
     "893e808b4fa08d29f1a67c958c262684cd87dd87ca41e67d0c7efe0bf14ba15b",
     "445eaa29ac4b596e0def023eaeca00a6196df6055268c5529f72dadb4aa5f401",
     "5ca31e451842e303bea232f677bccd9f1ecf859ed69a4fbf9faa43298e50cf04",
-    "bef29f1b3a3f9b509a1f335214b6ef7c8a28dea4a4315a5683e0b77bfcf0a7c9",
     "33cb05ca256ba6da397b4fbdf1746f8ae2bf532115058a5d10fc8be5604b4f2a",
     "2567144df70e44337ae7b962da24ff420cd82555a22d7a99c427881021b48cd2",
     "29209e3e87a2b2b02bbaf9a3c1c18995f8d6150e9a7d783ad01cf872c5067808",
@@ -280,6 +284,9 @@
     "5c14f767bb9cacd07f25c851d27b5b9d36ae335e84f0da9da1e00eda6361015d"
   ],
   "registeredEmailHashes": [
+    "001e645f10cb747ee6b1559c48d3607a7d4c0c2c2dc79d4e649967af47abe1b2",
+    "b107b1216ba54ed9b8ed6bdde065356cbd0fbad70661e10b7150b0edb4135bec",
+    "893b4364c117959a0b90b11eab2806747db03c437b4b7a3c81d9c00374db159f",
     "031e22305b7d601a0d880cfd2d75cc5ff861db3b242ebb1c95363730ef49e885",
     "c4391eda60945c01587a5774a5aee65f70745757983a940e98387f705a15e648",
     "64f8bbb32608ea91a4bc7f81ebf4106ec413ec8c20e687a34aef2a1626dab59a",
@@ -754,7 +761,7 @@
   "systemVersion": "v7.22",
   "buildTimestamp": "1797687654337",
   "lastSyncedAt": "19/12/2026 20:40:54",
-  "generatedAt": "2026-12-23 06:57:30",
+  "generatedAt": "2026-12-23 11:44:29",
   "year": "2026",
   "eventConfig": {
     "eventTitle": "CHƯƠNG TRÌNH TỔNG KẾT NĂM 2026 – ĐÓN XUÂN ĐINH MÙI 2027",
