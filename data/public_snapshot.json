@@ -1,7 +1,10 @@
 {
   "status": "ok",
-  "totalRegistrations": 305,
+  "totalRegistrations": 308,
   "registeredPhoneHashes": [
+    "574f054422bf087fb7025491e23831f30cf3dca00593435d84f8c499a5001b88",
+    "e4646bb1e9c31b6c41565ba1e689945990f65964ecd4ae4d14e0d30f03198571",
+    "31e9b84afa32d55299a82f48f51b13214d0e8508402791349ab940049e35b159",
     "a5f0a9465cfd87c8832d8176418831fb63e2140a05977a3904845242710bec1c",
     "543b4c39c0e7f26d7bc9648c2e11b47245218abe4a221d14b8c7cbfcab415807",
     "c3d74161d0e932bfa4d363429614dc47c99e88a421b63209ff211be83fe4a1f1",
@@ -300,6 +303,8 @@
     "5c14f767bb9cacd07f25c851d27b5b9d36ae335e84f0da9da1e00eda6361015d"
   ],
   "registeredEmailHashes": [
+    "064722fdb61af07c995f82611ecc40b7106fef0c4357b373b6f64ccc1bd04753",
+    "9b53c07fbe82131d8060dd1d278e20a6766c806cdf7cb55de5f3c29b7a734b14",
     "846b354233e996c905aa730309728e11e9a97357e597b02cd522019605b3b172",
     "30798f5ec58b3343ef5118d5fea48e9d2b13e16d0f7cd7c2b07a03e5228620ba",
     "ebd9a96cb9ef492ee20108221cb1bae1345e299d139810d1afff6c11f5c185f0",
@@ -786,7 +791,7 @@
   "systemVersion": "v7.22",
   "buildTimestamp": "1797687654337",
   "lastSyncedAt": "19/12/2026 20:40:54",
-  "generatedAt": "2026-12-24 06:22:53",
+  "generatedAt": "2026-12-24 10:33:01",
   "year": "2026",
   "eventConfig": {
     "eventTitle": "CHƯƠNG TRÌNH TỔNG KẾT NĂM 2026 – ĐÓN XUÂN ĐINH MÙI 2027",
@@ -1153,8 +1158,8 @@
       "roleTitle": "ĐẠI SỨ",
       "activeYear": "2026",
       "status": "Đang hoạt động",
-      "photoUrl": "https://lh3.googleusercontent.com/d/1pMXOuiG1qzcNuYl-kl7O14JPDgqrmXzm=w800",
-      "updatedAt": "21/12/2026 20:09:26"
+      "photoUrl": "https://lh3.googleusercontent.com/d/19hs16HjedqvuwWQTShrV6Tajb6-cbuCF=w800",
+      "updatedAt": "24/12/2026 09:34:22"
     },
     {
       "code": "0330DS",
@@ -1173,12 +1178,12 @@
       "fullCode": "0331DSNGUYENANHKIET",
       "name": "NGUYỄN ANH KIỆT",
       "group": "Nhóm Tổng Đại Sứ 03",
-      "province": "",
-      "roleTitle": "Đại Sứ GEMS",
+      "province": "TP. Hồ Chí Minh",
+      "roleTitle": "Đại sứ",
       "activeYear": "2026",
       "status": "Đang hoạt động",
-      "photoUrl": "",
-      "updatedAt": "18/12/2026 18:18"
+      "photoUrl": "https://lh3.googleusercontent.com/d/14hy-qrWYvUSoVhQ_aTGuRVaYPhjrdM4c=w800",
+      "updatedAt": "24/12/2026 07:29:37"
     },
     {
       "code": "02TSGEMS",
@@ -1209,7 +1214,7 @@
       "fullCode": "0202DSLEMINHTHONG",
       "name": "LÊ MINH THÔNG",
       "group": "Nhóm Tổng Đại Sứ 02",
-      "province": "",
+      "province": "Nghê An",
       "roleTitle": "Đại Sứ GEMS",
       "activeYear": "2026",
       "status": "Đang hoạt động",
@@ -1221,7 +1226,7 @@
       "fullCode": "0205DSDOTHITHAOLY",
       "name": "ĐỖ THỊ THẢO LY",
       "group": "Nhóm Tổng Đại Sứ 02",
-      "province": "",
+      "province": "Hà Nội",
       "roleTitle": "Đại Sứ GEMS",
       "activeYear": "2026",
       "status": "Đang hoạt động",
@@ -1233,7 +1238,7 @@
       "fullCode": "0207DSLEVANKHUONG",
       "name": "LÊ VĂN KHƯƠNG",
       "group": "Nhóm Tổng Đại Sứ 02",
-      "province": "",
+      "province": "Hà Nội",
       "roleTitle": "Đại Sứ GEMS",
       "activeYear": "2026",
       "status": "Đang hoạt động",
@@ -1365,7 +1370,7 @@
       "fullCode": "0112DSNHATHOANG",
       "name": "NHẬT HOÀNG",
       "group": "Nhóm Tổng Đại Sứ 01",
-      "province": "",
+      "province": "TP. Hồ Chí Minh",
       "roleTitle": "Đại Sứ GEMS",
       "activeYear": "2026",
       "status": "Đang hoạt động",
@@ -1381,8 +1386,8 @@
       "roleTitle": "Đại Sứ",
       "activeYear": "2026",
       "status": "Đang hoạt động",
-      "photoUrl": "https://lh3.googleusercontent.com/d/1Pjg7IG_IXF0KwHZYzy9-4eF1vgcoenVg=w800",
-      "updatedAt": "21/12/2026 21:43:43"
+      "photoUrl": "https://lh3.googleusercontent.com/d/1D94yWn2Bo9C5PJ49ZmDvfTaYiHqdxcSg=w800",
+      "updatedAt": "24/12/2026 06:43:16"
     },
     {
       "code": "0116DS",
@@ -1413,7 +1418,7 @@
       "fullCode": "0119DSTATHIHIEN",
       "name": "TẠ THỊ HIÊN",
       "group": "Nhóm Tổng Đại Sứ 01",
-      "province": "",
+      "province": "Hà Nội",
       "roleTitle": "Đại Sứ GEMS",
       "activeYear": "2026",
       "status": "Đang hoạt động",
