@@ -1,7 +1,9 @@
 {
   "status": "ok",
-  "totalRegistrations": 310,
+  "totalRegistrations": 312,
   "registeredPhoneHashes": [
+    "e8817e604d5c670384b7eb2e772cba3ce6f5117009f1392d7f15003c86e11c8b",
+    "941993fa9ee8d54ee42905fffa9ee46c8c2f97b4d0b80b2e09859702c1599fab",
     "eb19ac92025af30a5ce9b2f9d4c689b2debc851bf4429306d8b22f49dd878685",
     "4a44dd450f16b93a9ef3a068c1a2c9b54db5540711d074a0162a0b9d7e0ba234",
     "574f054422bf087fb7025491e23831f30cf3dca00593435d84f8c499a5001b88",
@@ -305,6 +307,7 @@
     "5c14f767bb9cacd07f25c851d27b5b9d36ae335e84f0da9da1e00eda6361015d"
   ],
   "registeredEmailHashes": [
+    "de8c90e6e32ed86bc0325089102d2e1294697b53de37fea068a9fd057a34bd88",
     "f71c0c67847ec8b2ee3121c5f19f8a0d52b1f29db8aa8c16cf2229456dd2e9a0",
     "16a062ff483a1c1a637a9099d1383c0e6174cb4c735d29539f934aaa4e1b0728",
     "064722fdb61af07c995f82611ecc40b7106fef0c4357b373b6f64ccc1bd04753",
@@ -795,7 +798,7 @@
   "systemVersion": "v7.22",
   "buildTimestamp": "1797687654337",
   "lastSyncedAt": "19/12/2026 20:40:54",
-  "generatedAt": "2026-12-24 17:55:22",
+  "generatedAt": "2026-12-25 00:29:50",
   "year": "2026",
   "eventConfig": {
     "eventTitle": "CHƯƠNG TRÌNH TỔNG KẾT NĂM 2026 – ĐÓN XUÂN ĐINH MÙI 2027",
@@ -1110,7 +1113,7 @@
       "fullCode": "0325DSNGUYENHAIANH",
       "name": "NGUYỄN HẢI ANH",
       "group": "Nhóm Tổng Đại Sứ 03",
-      "province": "Hà Nội",
+      "province": "Quảng Ninh",
       "roleTitle": "Đại sứ",
       "activeYear": "2026",
       "status": "Đang hoạt động",
@@ -1122,7 +1125,7 @@
       "fullCode": "0326DSNGUYENTHITHU",
       "name": "NGUYỄN THỊ THƯ",
       "group": "Nhóm Tổng Đại Sứ 03",
-      "province": "Đà Nẵng",
+      "province": "Quảng Nam",
       "roleTitle": "Đại sứ",
       "activeYear": "2026",
       "status": "Đang hoạt động",
