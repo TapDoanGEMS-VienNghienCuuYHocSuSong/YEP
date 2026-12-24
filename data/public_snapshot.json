@@ -1,7 +1,9 @@
 {
   "status": "ok",
-  "totalRegistrations": 308,
+  "totalRegistrations": 310,
   "registeredPhoneHashes": [
+    "eb19ac92025af30a5ce9b2f9d4c689b2debc851bf4429306d8b22f49dd878685",
+    "4a44dd450f16b93a9ef3a068c1a2c9b54db5540711d074a0162a0b9d7e0ba234",
     "574f054422bf087fb7025491e23831f30cf3dca00593435d84f8c499a5001b88",
     "e4646bb1e9c31b6c41565ba1e689945990f65964ecd4ae4d14e0d30f03198571",
     "31e9b84afa32d55299a82f48f51b13214d0e8508402791349ab940049e35b159",
@@ -303,6 +305,8 @@
     "5c14f767bb9cacd07f25c851d27b5b9d36ae335e84f0da9da1e00eda6361015d"
   ],
   "registeredEmailHashes": [
+    "f71c0c67847ec8b2ee3121c5f19f8a0d52b1f29db8aa8c16cf2229456dd2e9a0",
+    "16a062ff483a1c1a637a9099d1383c0e6174cb4c735d29539f934aaa4e1b0728",
     "064722fdb61af07c995f82611ecc40b7106fef0c4357b373b6f64ccc1bd04753",
     "9b53c07fbe82131d8060dd1d278e20a6766c806cdf7cb55de5f3c29b7a734b14",
     "846b354233e996c905aa730309728e11e9a97357e597b02cd522019605b3b172",
@@ -791,7 +795,7 @@
   "systemVersion": "v7.22",
   "buildTimestamp": "1797687654337",
   "lastSyncedAt": "19/12/2026 20:40:54",
-  "generatedAt": "2026-12-24 10:33:01",
+  "generatedAt": "2026-12-24 17:55:22",
   "year": "2026",
   "eventConfig": {
     "eventTitle": "CHƯƠNG TRÌNH TỔNG KẾT NĂM 2026 – ĐÓN XUÂN ĐINH MÙI 2027",
@@ -1014,8 +1018,8 @@
       "roleTitle": "Đại sứ",
       "activeYear": "2026",
       "status": "Đang hoạt động",
-      "photoUrl": "https://lh3.googleusercontent.com/d/1EyAkAm0plHsl2uRjbltZTM4bXCqp8xxm=w800",
-      "updatedAt": "20/12/2026 07:23:13"
+      "photoUrl": "https://lh3.googleusercontent.com/d/1H7QEa9ryOzT2YuKGCH8o47M8N2vIhlhE=w800",
+      "updatedAt": "24/12/2026 15:52:07"
     },
     {
       "code": "0318DS",
@@ -1214,7 +1218,7 @@
       "fullCode": "0202DSLEMINHTHONG",
       "name": "LÊ MINH THÔNG",
       "group": "Nhóm Tổng Đại Sứ 02",
-      "province": "Nghê An",
+      "province": "Nghệ An",
       "roleTitle": "Đại Sứ GEMS",
       "activeYear": "2026",
       "status": "Đang hoạt động",
@@ -1278,8 +1282,8 @@
       "roleTitle": "Đại sứ",
       "activeYear": "2026",
       "status": "Đang hoạt động",
-      "photoUrl": "https://lh3.googleusercontent.com/d/1zHFf-6sj8X5bqCW9yH0DKoEWUv7LZNXI=w800",
-      "updatedAt": "21/12/2026 16:02:31"
+      "photoUrl": "https://lh3.googleusercontent.com/d/17yHgx6hGh8YqiN8bs_Ev6xp2urcXwexj=w800",
+      "updatedAt": "24/12/2026 14:24:18"
     },
     {
       "code": "0104DS",
@@ -1355,7 +1359,7 @@
     },
     {
       "code": "0111DS",
-      "fullCode": "0111DSNGUYENHUULIENHUONG",
+      "fullCode": "HÀ NỘI",
       "name": "NGUYỄN HỮU LIÊN HƯƠNG",
       "group": "Nhóm Tổng Đại Sứ 01",
       "province": "TP. Hồ Chí Minh",
