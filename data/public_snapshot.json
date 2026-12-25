@@ -1,7 +1,10 @@
 {
   "status": "ok",
-  "totalRegistrations": 314,
+  "totalRegistrations": 317,
   "registeredPhoneHashes": [
+    "9de80fadb9268878eb32c122ca3d6e92b3a56d0757119f2180683a074e314482",
+    "67e4e6841ec7e78c6ec7da71608c82598fe0c5001130f18b6bdca8f32a2db6f1",
+    "a9b5ac1be0e9a99f20ac24bbf8fd66a68d2940216027a7f515ebae75c4fbd2e8",
     "000ffc2dcd407e348f85b85d59acd04fc221efa68f3789f1f3368656ecb1a1e7",
     "7a8678e823ccce46561b396b6884154e218f781c45dbef9a32c46da35519de2e",
     "e8817e604d5c670384b7eb2e772cba3ce6f5117009f1392d7f15003c86e11c8b",
@@ -309,6 +312,9 @@
     "5c14f767bb9cacd07f25c851d27b5b9d36ae335e84f0da9da1e00eda6361015d"
   ],
   "registeredEmailHashes": [
+    "04b384965f1308bbf98d2ad09d73f721019afae4e324c367f49271862ac739bc",
+    "19fbf09d77187bb86787fd64cd04b6f38958641d218c7121278b5c0bd35c7d01",
+    "949852815449414ca5b225a1ded5665bd28729a0c5d3b2d0427b04a58c8afdd9",
     "06e4036a700f6b5e25cb2145288bb63d8130ed9bf7f5bf1d0ef06a3eba33bb3c",
     "de8c90e6e32ed86bc0325089102d2e1294697b53de37fea068a9fd057a34bd88",
     "f71c0c67847ec8b2ee3121c5f19f8a0d52b1f29db8aa8c16cf2229456dd2e9a0",
@@ -801,7 +807,7 @@
   "systemVersion": "v7.22",
   "buildTimestamp": "1797687654337",
   "lastSyncedAt": "19/12/2026 20:40:54",
-  "generatedAt": "2026-12-25 09:30:44",
+  "generatedAt": "2026-12-25 16:29:56",
   "year": "2026",
   "eventConfig": {
     "eventTitle": "CHƯƠNG TRÌNH TỔNG KẾT NĂM 2026 – ĐÓN XUÂN ĐINH MÙI 2027",
@@ -1259,13 +1265,13 @@
       "code": "0208DS",
       "fullCode": "0208DSTRIEUKIMNGOC",
       "name": "TRIỆU KIM NGỌC",
-      "group": "2",
+      "group": "",
       "province": "Bà Rịa - Vũng Tàu",
       "roleTitle": "Đại sứ",
       "activeYear": "2026",
       "status": "Đang hoạt động",
-      "photoUrl": "https://lh3.googleusercontent.com/d/1T7WwXg42gXhUaRnirwQQ71qxF_tGy_Cd=w800",
-      "updatedAt": "25/12/2026 07:12:53"
+      "photoUrl": "https://lh3.googleusercontent.com/d/1luc2bUJ5nbxxljoxx6DE5sSS8Y8ogL0G=w800",
+      "updatedAt": "25/12/2026 11:37:16"
     },
     {
       "code": "01TSGEMS",
