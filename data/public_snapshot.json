@@ -1,7 +1,12 @@
 {
   "status": "ok",
-  "totalRegistrations": 317,
+  "totalRegistrations": 322,
   "registeredPhoneHashes": [
+    "d29a192ea4ab339cba83b8c45b16b8887d01af9d7eb0cff05a4650a184c65add",
+    "662c7fff1fe4769b559ce559e6dae843d23de31c84aeca7ba0de7c719ffba79c",
+    "bcde0f7eb19391d8ae82f61363940a2a0c872393e055d03162405e4a7e47ed2a",
+    "440dcb203be26d32ba2741b0baba1c1eacebb84d83a42df143a49e086eff2fc2",
+    "c0db4884719e2048e805b923535c4007d2f7506718145c41f8544e1c7a612948",
     "9de80fadb9268878eb32c122ca3d6e92b3a56d0757119f2180683a074e314482",
     "67e4e6841ec7e78c6ec7da71608c82598fe0c5001130f18b6bdca8f32a2db6f1",
     "a9b5ac1be0e9a99f20ac24bbf8fd66a68d2940216027a7f515ebae75c4fbd2e8",
@@ -312,6 +317,8 @@
     "5c14f767bb9cacd07f25c851d27b5b9d36ae335e84f0da9da1e00eda6361015d"
   ],
   "registeredEmailHashes": [
+    "c67ad9e536ca76cd238b690553ba72a785178dc2cc3dba83ba8e13d60b427281",
+    "925b97fb2adfed514266abd47b84685f61cd2acad1655adf9bf70ee7ec82a3dc",
     "04b384965f1308bbf98d2ad09d73f721019afae4e324c367f49271862ac739bc",
     "19fbf09d77187bb86787fd64cd04b6f38958641d218c7121278b5c0bd35c7d01",
     "949852815449414ca5b225a1ded5665bd28729a0c5d3b2d0427b04a58c8afdd9",
@@ -807,7 +814,7 @@
   "systemVersion": "v7.22",
   "buildTimestamp": "1797687654337",
   "lastSyncedAt": "19/12/2026 20:40:54",
-  "generatedAt": "2026-12-25 16:29:56",
+  "generatedAt": "2026-12-25 23:45:51",
   "year": "2026",
   "eventConfig": {
     "eventTitle": "CHƯƠNG TRÌNH TỔNG KẾT NĂM 2026 – ĐÓN XUÂN ĐINH MÙI 2027",
@@ -1384,9 +1391,9 @@
     {
       "code": "0112DS",
       "fullCode": "0112DSNHATHOANG",
-      "name": "NHẬT HOÀNG",
+      "name": "NGUYỄN THỊ NHẬT HOÀNG",
       "group": "Nhóm Tổng Đại Sứ 01",
-      "province": "TP. Hồ Chí Minh",
+      "province": "Bình Dương",
       "roleTitle": "Đại Sứ GEMS",
       "activeYear": "2026",
       "status": "Đang hoạt động",
