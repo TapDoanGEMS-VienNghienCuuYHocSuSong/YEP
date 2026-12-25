@@ -1,7 +1,9 @@
 {
   "status": "ok",
-  "totalRegistrations": 312,
+  "totalRegistrations": 314,
   "registeredPhoneHashes": [
+    "000ffc2dcd407e348f85b85d59acd04fc221efa68f3789f1f3368656ecb1a1e7",
+    "7a8678e823ccce46561b396b6884154e218f781c45dbef9a32c46da35519de2e",
     "e8817e604d5c670384b7eb2e772cba3ce6f5117009f1392d7f15003c86e11c8b",
     "941993fa9ee8d54ee42905fffa9ee46c8c2f97b4d0b80b2e09859702c1599fab",
     "eb19ac92025af30a5ce9b2f9d4c689b2debc851bf4429306d8b22f49dd878685",
@@ -307,6 +309,7 @@
     "5c14f767bb9cacd07f25c851d27b5b9d36ae335e84f0da9da1e00eda6361015d"
   ],
   "registeredEmailHashes": [
+    "06e4036a700f6b5e25cb2145288bb63d8130ed9bf7f5bf1d0ef06a3eba33bb3c",
     "de8c90e6e32ed86bc0325089102d2e1294697b53de37fea068a9fd057a34bd88",
     "f71c0c67847ec8b2ee3121c5f19f8a0d52b1f29db8aa8c16cf2229456dd2e9a0",
     "16a062ff483a1c1a637a9099d1383c0e6174cb4c735d29539f934aaa4e1b0728",
@@ -798,7 +801,7 @@
   "systemVersion": "v7.22",
   "buildTimestamp": "1797687654337",
   "lastSyncedAt": "19/12/2026 20:40:54",
-  "generatedAt": "2026-12-25 05:08:15",
+  "generatedAt": "2026-12-25 09:30:44",
   "year": "2026",
   "eventConfig": {
     "eventTitle": "CHƯƠNG TRÌNH TỔNG KẾT NĂM 2026 – ĐÓN XUÂN ĐINH MÙI 2027",
@@ -1256,13 +1259,13 @@
       "code": "0208DS",
       "fullCode": "0208DSTRIEUKIMNGOC",
       "name": "TRIỆU KIM NGỌC",
-      "group": "Nhóm Tổng Đại Sứ 02",
+      "group": "2",
       "province": "Bà Rịa - Vũng Tàu",
       "roleTitle": "Đại sứ",
       "activeYear": "2026",
       "status": "Đang hoạt động",
-      "photoUrl": "https://lh3.googleusercontent.com/d/1AvPUqbcAH1hIHhiLsxLhZOVUloaqj5Dg=w800",
-      "updatedAt": "20/12/2026 21:15:42"
+      "photoUrl": "https://lh3.googleusercontent.com/d/1T7WwXg42gXhUaRnirwQQ71qxF_tGy_Cd=w800",
+      "updatedAt": "25/12/2026 07:12:53"
     },
     {
       "code": "01TSGEMS",
