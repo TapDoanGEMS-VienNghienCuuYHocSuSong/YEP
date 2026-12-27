@@ -1,7 +1,13 @@
 {
   "status": "ok",
-  "totalRegistrations": 371,
+  "totalRegistrations": 377,
   "registeredPhoneHashes": [
+    "d97d1b328fae049dbe401c5256da4caf5707e6183ed5824c59221e57bb03109e",
+    "0dd43a90d2066e489d61c6c90c652f33902c6bbdcd631228fa0a6b49d38c422e",
+    "fc7cbe2ace9df68374e74709d5bdf21d027035c99ddbb643df47db8829729a7b",
+    "1ff152d18733f7070b663e6eaaa42752891a81d430bf59135b7e5cc255de80fd",
+    "09708b390d876d63da0bb5b86de0eda0cccbf8a294492f6d5a1bfbb8ffa91270",
+    "85c8e78ce2653e40a2f30d88b4a66359a90fb33822635da5e66dd5415a48d7d8",
     "04a24114fd4b2ba3f8fe0f65d3139411ee4372b7bc025810d17c0ecfe4e7755c",
     "885c673718e807026571012c524536d2b6a9ccb1a6714e9b1d173b9f49da05ce",
     "d2c5afd9e6912bb5203382c495df08322308d973ae8424a92c8384b3c3defa9d",
@@ -363,6 +369,9 @@
     "5c14f767bb9cacd07f25c851d27b5b9d36ae335e84f0da9da1e00eda6361015d"
   ],
   "registeredEmailHashes": [
+    "7c975a069dd6c5dca34fd7512fe9e5638db977fcad0c9ffcdf3473a164a01a47",
+    "4f5de2f6b9583fd772c0f9db3a176b300c6fcb986d52d05ce5ba6149766374b2",
+    "6b2886cd2a19e563bf2ffdf8181d0747e17d68acd04b003425f074838eda2ce4",
     "f9c3d1fe0499dd0bfa514daefa4d8f961d5cef7fcf725fd629089db720268eb5",
     "cd81804aa73fd9eada2b5649d475a06e1cf35937a0705ab7da33f6f394b2c004",
     "43e3d19d876e6255f8faced2437463cb6ae4f7992f7541bf8def9fa76ddef950",
@@ -897,7 +906,7 @@
   "systemVersion": "v7.22",
   "buildTimestamp": "1797687654337",
   "lastSyncedAt": "19/12/2026 20:40:54",
-  "generatedAt": "2026-12-27 05:48:12",
+  "generatedAt": "2026-12-27 09:08:46",
   "year": "2026",
   "eventConfig": {
     "eventTitle": "CHƯƠNG TRÌNH TỔNG KẾT NĂM 2026 – ĐÓN XUÂN ĐINH MÙI 2027",
