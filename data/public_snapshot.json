@@ -1,7 +1,17 @@
 {
   "status": "ok",
-  "totalRegistrations": 391,
+  "totalRegistrations": 401,
   "registeredPhoneHashes": [
+    "f8c3347a4f128448e342e6d0f0edaefec31123ada046562ea000b25daf342b10",
+    "546f888ce7cbd446aed702891067c071a129adc6ee38ac4eacf4a1b3fc0eec58",
+    "86dc1a1a1fecedd6dab3ed152b28529248044d616c1a3ff84aa462f3e089cbbd",
+    "cbf1f1c875d18dd122d98a442a44126cf86e1f453b5f85b994782b83e673482b",
+    "0af00e5bf69b082ac3f540656c75f3dcf5a5f69d03e95bf071c3a5baf1cc9ff3",
+    "d1ada5f71546dcba9bd8986054b0ab8c4cbafbda274f8f14bfbef95abd827687",
+    "16bb424e0ddb157498fffde394a242e1b1faa806d74eb68af2d58e53f31a8321",
+    "f60f56c762a9bb92b3c8c1dab7c87739c7c03f0d8ffc1eb0eee72e2f47506fd1",
+    "5d4d514534e2e73000585ed020e46b95188f0089948f6127d7f4f5b5e1141389",
+    "cfe721ccedf6d7c8b5728969a82ba72c1839630166157396863f2339d8e58665",
     "50bbb7fbc022d7cbbece049920aff59cf0495601c3b7947b27ae4b65010142d4",
     "e712c4191eb45c66a489d5b5ef97507163df0183b80691fb7de0577343dac03b",
     "36bdeabae4ad6f36f44936244fed4baaf26de24761f6f5193247d9a315de5eee",
@@ -178,7 +188,6 @@
     "0cf08e5b8a883df9413cd3b8c298f1b80079ea02cbe56e8f32981b849f894c3a",
     "9f525e351db91a24d6e8bbd56679d341c66c3d1a341adcddef5e487f52bec761",
     "cb37d16695e0bba75dbc078553543551ba6e245e841eeb1d3eaa6eb36359031d",
-    "d1ada5f71546dcba9bd8986054b0ab8c4cbafbda274f8f14bfbef95abd827687",
     "22fbe17a348ca67b9aaf04b3d78f2cbad8b13613b8e3bd7bac19b5e9a4383934",
     "fc5804ddfd86a9c2af8b094d19892e12081b7cf3fa4ec421aa79c99a8275cff5",
     "a179f6e71b4d43eb58c00ca5cd54d1fd7669fd9ea587ccc6049aa034259a20d3",
@@ -367,9 +376,7 @@
     "4eba4173ef4a6b73b5c9642c907e312f5c49b70f68fd573b159eec213237eaf0",
     "520d121c11a392ba6d6ad52215830cddd76db65c9dc19e7d4b38a92e66bdf376",
     "4edf6112740e66b874f6f10e82da1c4a5400884da41c867ba722e36aec834b83",
-    "cbf1f1c875d18dd122d98a442a44126cf86e1f453b5f85b994782b83e673482b",
     "a75c8de8ca6c6cca1b3b1eb1a372d43336b4f18afb61aa818440ea284ac53a32",
-    "f60f56c762a9bb92b3c8c1dab7c87739c7c03f0d8ffc1eb0eee72e2f47506fd1",
     "e0f3d5804401ca6c350f72665fcca7fce5f058e1c3255c5fa10ae7ad4f7ec1da",
     "1d2a20c1521a602af158a4e55228f5aaac9f1299b9941c10c7746487e8737deb",
     "33e38f55de89c82bb53a75715b5a4e845e44ebf5adaf8771e6e2b4cbf8ff4f48",
@@ -381,6 +388,10 @@
     "5c14f767bb9cacd07f25c851d27b5b9d36ae335e84f0da9da1e00eda6361015d"
   ],
   "registeredEmailHashes": [
+    "70a1d6bb009e48c5a6193177086daa41d4a7ed11ba32c7d405479758efdc38a3",
+    "6798eb644b221b2009c113d344de2ec0daaf8e79f23dc26b0647739c81874b57",
+    "dadf10573aacaf1650ead150c4657df7812c197fa922346f647e0e38e73a8682",
+    "d1954d5088717383fbd5cd57e719492bc1edd33afb89890bf736d40772285f39",
     "ce2de915e5db56dce3d1ce51974cccbdc529ceeae55fe8a6a5c1207894c1803f",
     "c7bda504c170ffef77716451c7d9b583b888c7607b95bb2d5afbef1ae663c871",
     "4c9c537a76e3b4254e096e4b06524122cf5124adcddb23b0dcb60bd767539923",
@@ -920,13 +931,34 @@
       "name": "Thầy Thích Diệu Quang",
       "title": "Trụ trì Chùa Quán Thế Âm Thế Trạch Hà Nội",
       "status": "Đang hiển thị"
+    },
+    {
+      "year": "2026",
+      "order": 1,
+      "name": "Ths. Vũ Thị Thảo",
+      "title": "Hiệu trưởng Trường Cao Đẳng Y Dược Cộng Đồng",
+      "status": "Đang hiển thị"
+    },
+    {
+      "year": "2026",
+      "order": 2,
+      "name": "Đại tá - Bác Sĩ TTND Quách Văn Mích",
+      "title": "Nguyên Giám Đốc Viện Y Học Hàng Không",
+      "status": "Đang hiển thị"
+    },
+    {
+      "year": "2026",
+      "order": 3,
+      "name": "Trung tá - Nhạc sĩ Nguyễn Hoàng Trung",
+      "title": "Đoàn Văn công Qk2 - Hội viên Hội Nhạc sĩ Việt Nam - Phó Chủ tịch APPA Quảng Ninh (Hội Bảo vệ quyền của Nghệ sĩ biểu diễn Âm nhạc Việt Nam)",
+      "status": "Đang hiển thị"
     }
   ],
   "snapshotVersion": "v7.23",
   "systemVersion": "v7.23",
-  "buildTimestamp": "1797687654337",
-  "lastSyncedAt": "19/12/2026 20:40:54",
-  "generatedAt": "2026-12-27 20:30:23",
+  "buildTimestamp": "1798378354205",
+  "lastSyncedAt": "27/12/2026 20:32:34",
+  "generatedAt": "2026-12-27 22:41:31",
   "year": "2026",
   "eventConfig": {
     "eventTitle": "CHƯƠNG TRÌNH TỔNG KẾT NĂM 2026 – ĐÓN XUÂN ĐINH MÙI 2027",
@@ -1372,7 +1404,7 @@
       "code": "0208DS",
       "fullCode": "0208DSTRIEUKIMNGOC",
       "name": "TRIỆU KIM NGỌC",
-      "group": "",
+      "group": "Nhóm Tổng Đại Sứ 02",
       "province": "Bà Rịa - Vũng Tàu",
       "roleTitle": "Đại sứ",
       "activeYear": "2026",
@@ -1478,7 +1510,7 @@
     },
     {
       "code": "0111DS",
-      "fullCode": "HÀ NỘI",
+      "fullCode": "0111DSNGUYENHUULIENHUONG",
       "name": "NGUYỄN HỮU LIÊN HƯƠNG",
       "group": "Nhóm Tổng Đại Sứ 01",
       "province": "TP. Hồ Chí Minh",
