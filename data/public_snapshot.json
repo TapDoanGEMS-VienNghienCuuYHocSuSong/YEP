@@ -1,7 +1,12 @@
 {
   "status": "ok",
-  "totalRegistrations": 406,
+  "totalRegistrations": 411,
   "registeredPhoneHashes": [
+    "d91acfc1d7a1e24475e860ae09b56e023eb443c27b087946665d42d68174248f",
+    "09be7968b0ff83c98dc7c042a848ca6cc4fb32fb3ae8a2b23cda340da086b368",
+    "7b6d7f751fe93baf98a6fed4c1b389bb7b36c81110051b61771d14afd524c086",
+    "aa96bb63efba73b3225178c50f4ec4b46a26a7ab20eddb3efb49234821ee3303",
+    "f4351f4b57487bc1dd4c6656d0123ea7cc47882f29c852bb94cfd89666dde21a",
     "da01b087cadd09c4be345b7574d04ba22cdd419b164b4690e689ccfc596f2ac6",
     "d78487deb501713f33cd7ad773ac4d4338b656f4541e681d7c4ffdd77f318c08",
     "0a2d978a8c82c86d5048cbc87cf17af061c5388b17668317667b37299fd606fd",
@@ -255,7 +260,6 @@
     "3f80806c5397035ac9975e48a09581313ed25cded6e0251a475011dc4fb70213",
     "da9e466e0a328a6b77ccaf7ba68f7a2442adea2074d7a69a66c5165e0f400158",
     "93ca277b69dba00dc1f09e856c7c61c8280cee8a77a58ba43090d1e1e3985662",
-    "09be7968b0ff83c98dc7c042a848ca6cc4fb32fb3ae8a2b23cda340da086b368",
     "655b6397da59317455245467d7a0f9f538919d6dddb74b901b5c347a4763e467",
     "d0ab8a2263ac7d40515a402afa12f293d7252e03274cb57438fbaee4907386eb",
     "8f6a4234181cc122b493d183370fb8f7a1eea79e65edacdc8c39de2351c6e21e",
@@ -393,6 +397,9 @@
     "5c14f767bb9cacd07f25c851d27b5b9d36ae335e84f0da9da1e00eda6361015d"
   ],
   "registeredEmailHashes": [
+    "bff5e898c4e0898f4fb7990236747892d4b5ab58a660872958ea35ac9583ef43",
+    "69cba1d79350188ac489abbbe495a59ce0efa4c82aa76becd45b8476deb8fa39",
+    "932d1caa233f5b0cfae434b5eb9f35e42f41e96800ae832fc4bc3b8823b7b540",
     "10f8ff7f90736a320c52e5dd72dcc97b1bd1079353d6b7d30adfec71b5c63716",
     "53490124a963e230218a9ddfbedf97440662d92d1d7ae3a9fcf1d22e7a3cf361",
     "7c0811a87a7f1f197570132a5762d5137de5e7b715dc7f3bf007793e9157cfd6",
@@ -961,13 +968,27 @@
       "name": "Trung tá - Nhạc sĩ Nguyễn Hoàng Trung",
       "title": "Đoàn Văn công Qk2 - Hội viên Hội Nhạc sĩ Việt Nam - Phó Chủ tịch APPA Quảng Ninh (Hội Bảo vệ quyền của Nghệ sĩ biểu diễn Âm nhạc Việt Nam)",
       "status": "Đang hiển thị"
+    },
+    {
+      "year": "2026",
+      "order": 4,
+      "name": "GSTS BS ĐẠI TÁ HỒ BÁ DO",
+      "title": "PCT Hội YHCT Việt Nam; PVT Viện Đông y Việt Nam; CT kiêm VT Viện Nghiên cứu CSSK chủ động; PVT Viện Thực phẩm chức năng; GVCC Học viện Quân y Việt Nam.",
+      "status": "Đang hiển thị"
+    },
+    {
+      "year": "2026",
+      "order": 5,
+      "name": "Nhà Báo CHU LOAN",
+      "title": "TBT Báo GD-SKTW Hội CSSK CĐ Việt Nam",
+      "status": "Đang hiển thị"
     }
   ],
   "snapshotVersion": "v7.23",
   "systemVersion": "v7.23",
-  "buildTimestamp": "1798378354205",
-  "lastSyncedAt": "27/12/2026 20:32:34",
-  "generatedAt": "2026-12-28 10:58:36",
+  "buildTimestamp": "1798437376070",
+  "lastSyncedAt": "28/12/2026 12:55:58",
+  "generatedAt": "2026-12-28 19:50:45",
   "year": "2026",
   "eventConfig": {
     "eventTitle": "CHƯƠNG TRÌNH TỔNG KẾT NĂM 2026 – ĐÓN XUÂN ĐINH MÙI 2027",
