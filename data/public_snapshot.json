@@ -1,7 +1,10 @@
 {
   "status": "ok",
-  "totalRegistrations": 411,
+  "totalRegistrations": 414,
   "registeredPhoneHashes": [
+    "53a3a29d52aa9fcebc5b43657686152ae12ef3fb35a73461eaa4a30c5855d365",
+    "db1a1a9bcfa2da083e15f045b69c5c35db239b034b4734ad854862dcc84c05c3",
+    "54b8ede831e8fa57de8417ebeed7af5a012824cf583fe5a9bb899f8af213bafe",
     "d91acfc1d7a1e24475e860ae09b56e023eb443c27b087946665d42d68174248f",
     "09be7968b0ff83c98dc7c042a848ca6cc4fb32fb3ae8a2b23cda340da086b368",
     "7b6d7f751fe93baf98a6fed4c1b389bb7b36c81110051b61771d14afd524c086",
@@ -397,6 +400,8 @@
     "5c14f767bb9cacd07f25c851d27b5b9d36ae335e84f0da9da1e00eda6361015d"
   ],
   "registeredEmailHashes": [
+    "2ba4ec3356f9aadcf5740a7976ebe2cc68a39756a8bf3507cbb5bd1feec196dd",
+    "d0a1bb6357180064d0fb172244a0f365c834e23c30b687bcdb6d3367eb769c21",
     "bff5e898c4e0898f4fb7990236747892d4b5ab58a660872958ea35ac9583ef43",
     "69cba1d79350188ac489abbbe495a59ce0efa4c82aa76becd45b8476deb8fa39",
     "932d1caa233f5b0cfae434b5eb9f35e42f41e96800ae832fc4bc3b8823b7b540",
@@ -988,7 +993,7 @@
   "systemVersion": "v7.23",
   "buildTimestamp": "1798437376070",
   "lastSyncedAt": "28/12/2026 12:55:58",
-  "generatedAt": "2026-12-28 19:50:45",
+  "generatedAt": "2026-12-29 06:07:50",
   "year": "2026",
   "eventConfig": {
     "eventTitle": "CHƯƠNG TRÌNH TỔNG KẾT NĂM 2026 – ĐÓN XUÂN ĐINH MÙI 2027",
