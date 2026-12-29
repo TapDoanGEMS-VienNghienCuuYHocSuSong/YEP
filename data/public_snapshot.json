@@ -1,7 +1,13 @@
 {
   "status": "ok",
-  "totalRegistrations": 414,
+  "totalRegistrations": 420,
   "registeredPhoneHashes": [
+    "ce699eaaa11e21f8507bf9777f01e3c3ef0e8c730087a1af786b4742683d878a",
+    "ce4ef87bb39d2c5fd21fa84d9428e736a6b6e22e0cfc17ce2b00a836612cf61b",
+    "d8d98ff3fb16e8516233b86a142c0d51d183960c14c637406f055bd6afcff8eb",
+    "ea9d6a9cbbb4d3b03972303776c6f7eff13c1f983ed33924ede24d6ec6d2919c",
+    "04a24114fd4b2ba3f8fe0f65d3139411ee4372b7bc025810d17c0ecfe4e7755c",
+    "736163c8249be3d1dea7af88dd9d166ce257346dfa0b7df1578c2db81949c27d",
     "53a3a29d52aa9fcebc5b43657686152ae12ef3fb35a73461eaa4a30c5855d365",
     "db1a1a9bcfa2da083e15f045b69c5c35db239b034b4734ad854862dcc84c05c3",
     "54b8ede831e8fa57de8417ebeed7af5a012824cf583fe5a9bb899f8af213bafe",
@@ -44,7 +50,6 @@
     "1ff152d18733f7070b663e6eaaa42752891a81d430bf59135b7e5cc255de80fd",
     "09708b390d876d63da0bb5b86de0eda0cccbf8a294492f6d5a1bfbb8ffa91270",
     "85c8e78ce2653e40a2f30d88b4a66359a90fb33822635da5e66dd5415a48d7d8",
-    "04a24114fd4b2ba3f8fe0f65d3139411ee4372b7bc025810d17c0ecfe4e7755c",
     "885c673718e807026571012c524536d2b6a9ccb1a6714e9b1d173b9f49da05ce",
     "d2c5afd9e6912bb5203382c495df08322308d973ae8424a92c8384b3c3defa9d",
     "f00a549af0bffe39fd2da587b3d9501dc4bbe9802b3da85c475b65b5cad4da1c",
@@ -400,6 +405,7 @@
     "5c14f767bb9cacd07f25c851d27b5b9d36ae335e84f0da9da1e00eda6361015d"
   ],
   "registeredEmailHashes": [
+    "4b96d9f2df76221ea470063a5f2e22a02a1e885b28ece6f00fb22444ce5a620a",
     "2ba4ec3356f9aadcf5740a7976ebe2cc68a39756a8bf3507cbb5bd1feec196dd",
     "d0a1bb6357180064d0fb172244a0f365c834e23c30b687bcdb6d3367eb769c21",
     "bff5e898c4e0898f4fb7990236747892d4b5ab58a660872958ea35ac9583ef43",
@@ -987,13 +993,20 @@
       "name": "Nhà Báo CHU LOAN",
       "title": "TBT Báo GD-SKTW Hội CSSK CĐ Việt Nam",
       "status": "Đang hiển thị"
+    },
+    {
+      "year": "2026",
+      "order": 6,
+      "name": "Ông TRẦN ĐÌNH ĐÍCH",
+      "title": "Nguyên TBT Tập Chí Da Cam Việt Nam",
+      "status": "Đang hiển thị"
     }
   ],
   "snapshotVersion": "v7.23",
   "systemVersion": "v7.23",
   "buildTimestamp": "1798437376070",
   "lastSyncedAt": "28/12/2026 12:55:58",
-  "generatedAt": "2026-12-29 06:07:50",
+  "generatedAt": "2026-12-29 11:38:22",
   "year": "2026",
   "eventConfig": {
     "eventTitle": "CHƯƠNG TRÌNH TỔNG KẾT NĂM 2026 – ĐÓN XUÂN ĐINH MÙI 2027",
