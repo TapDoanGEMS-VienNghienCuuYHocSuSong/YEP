@@ -568,12 +568,13 @@
     let tickAudioBuffer = null;
     let bulbPhase = 0;
 
-    // 4 file âm thanh chuyên nghiệp trong assets/sfx/
+    // 4 file âm thanh chuyên nghiệp trong assets/sfx/ (kèm ?v= ép trình duyệt tải bản mới)
+    const SFX_VER = '20261231_td1';
     const SFX_PATHS = {
-      bgm: '../assets/sfx/wheel_bgm.mp3',
-      tick: '../assets/sfx/wheel_tick.mp3',
-      applause: '../assets/sfx/wheel_applause.mp3',
-      winFanfare: '../assets/sfx/wheel_win_fanfare_applause.mp3'
+      bgm: `../assets/sfx/wheel_bgm.mp3?v=${SFX_VER}`,
+      tick: `../assets/sfx/wheel_tick.mp3?v=${SFX_VER}`,
+      applause: `../assets/sfx/wheel_applause.mp3?v=${SFX_VER}`,
+      winFanfare: `../assets/sfx/wheel_win_fanfare_applause.mp3?v=${SFX_VER}`
     };
 
     const bgmAudio = new Audio(SFX_PATHS.bgm);
