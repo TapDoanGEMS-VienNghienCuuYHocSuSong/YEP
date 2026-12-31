@@ -1,9 +1,15 @@
 {
   "status": "ok",
-  "totalRegistrations": 494,
+  "totalRegistrations": 500,
   "registeredPhoneHashes": [
-    "95c3987e65ce8a0a4a6343f7c8908869e3ad9266bff5263959381a0e4f0ba84d",
-    "15b383b8cae99a3025b187d41117b503c20af5cf1c5b21ff7cfb0d3777151144",
+    "279902ac783e25389060f004b159f2a6ef7d1e8b506c5846fc3412dd9fc5ade3",
+    "5b72ef969509b1db2e0b9421082c5c3df78b69858d989b7d7cb5aee4ec700471",
+    "8c5d3257211d288441aae7ad155252edb97091ee85c573e66e8ddaae6cac4ba7",
+    "2f0c4b16942847eba362897b208b0f4c559fff1313e093fc1c9a1be3aa21d263",
+    "7e339b67ddb6e2dcaa0b0777600a332f32cbfcf99b25094cc58c59e2a5d39682",
+    "2cb56ade9d948d2e889196b9697bb16ddf0ae3250fb79b33718fbf4f2f482959",
+    "dcbfa7f5e9dedb4b8352643a11f6a8238079c9b0bef4133a76b51f35ad16353f",
+    "df7835bf71f9fd95a4fbe62224a0300e61f2391d0fc4cbe531380d377e671021",
     "a7ae4a3a4e00a00a27bcb18d16e73396b1b149fc5e97e2e3be444bbc548e930b",
     "259697d4bed03d28939c38f69d742e7ec694f070ed9f76598e605ddd117d5b21",
     "7f0bc87dca744587ebeb36acb4f47d65aed913206a67fca0f8fb83470dd6256f",
@@ -498,6 +504,8 @@
     "e1be7f0249e194c452eabd236229ce285916cd47d64c953ac9098506ab78f178"
   ],
   "registeredEmailHashes": [
+    "3bf614b1e31271711300bd51febc7bd75748f2caa6e57013571a54f358668b61",
+    "89b9847046ee407717d1971306c7a80d32bff55936300abc8ad2f18d73203c23",
     "a29af39e6ea2e2e3f40c39565739a1015480c51c191f911fabb329b7a7726712",
     "9a86691def0bc372f92966f7ee9a2cfcb37c8ee3916d2f5104f7e0711e3c4ef5",
     "037a3f2c21f9a4fd4661aff3385cefc18b2debb7845855b0defdb25dd37f61eb",
@@ -1162,7 +1170,7 @@
   "systemVersion": "v7.23",
   "buildTimestamp": "1798437376070",
   "lastSyncedAt": "28/12/2026 12:55:58",
-  "generatedAt": "2026-12-31 09:55:41",
+  "generatedAt": "2026-12-31 17:00:37",
   "year": "2026",
   "eventConfig": {
     "eventTitle": "CHƯƠNG TRÌNH TỔNG KẾT NĂM 2026 – ĐÓN XUÂN ĐINH MÙI 2027",
@@ -1857,5 +1865,36 @@
       "winners": []
     }
   ],
-  "publicWinners": []
+  "publicWinners": [
+    {
+      "time": "31/12/2026 14:43:57",
+      "prizeId": "p1",
+      "prizeName": "1 TDS + 2 điện phân (1 bộ)",
+      "batch": "Đợt 1 (19:45)",
+      "code": "GEMS26-0346",
+      "name": "HỒ THỊ TĂNG",
+      "phone": "039****411",
+      "ambLabel": "0311DS · NGUYỄN THỊ YẾN (Nhóm Tổng Đại Sứ 03)"
+    },
+    {
+      "time": "31/12/2026 14:12:03",
+      "prizeId": "p1",
+      "prizeName": "1 TDS + 2 điện phân (1 bộ)",
+      "batch": "Đợt 1 (19:45)",
+      "code": "GEMS26-0461",
+      "name": "NGUYỄN HOÀNH BẮC",
+      "phone": "093****060",
+      "ambLabel": "0315DS · LÊ NGỌC DIỄM CHÂU (Nhóm Tổng Đại Sứ 03)"
+    },
+    {
+      "time": "31/12/2026 14:06:01",
+      "prizeId": "p1",
+      "prizeName": "1 TDS + 2 điện phân (1 bộ)",
+      "batch": "Đợt 1 (19:45)",
+      "code": "GEMS26-0260",
+      "name": "BÙI THI TUYẾT",
+      "phone": "082****286",
+      "ambLabel": "0310DS · LÊ THỊ MỸ LỆ (Nhóm Tổng Đại Sứ 03)"
+    }
+  ]
 }
