@@ -1,7 +1,10 @@
 {
   "status": "ok",
-  "totalRegistrations": 2,
+  "totalRegistrations": 5,
   "registeredPhoneHashes": [
+    "4dd0c474a7b4cda8769a64cca26172ee242050a7548d0ba1d87c6ba74f734e4b",
+    "61ff91c2887f734863d68b1149b8a328dcb28ddfd5193af8afbb16d551190dd7",
+    "dab8ab99384a51813eadffaba5e2df1b2142cc552df4bd677bd937d99aa4f536",
     "66cd4e08d8ba77a4ff1c1586d0dabceddf1644017912bd03ca6a79d1bddd64f9",
     "8d022ff33f28df1bab02e4aa0d53eadaea558eaa38ec58f142ecaeccef274dee"
   ],
@@ -343,7 +346,7 @@
   "systemVersion": "v7.23",
   "buildTimestamp": "1798437376070",
   "lastSyncedAt": "28/12/2026 12:55:58",
-  "generatedAt": "2027-01-01 05:58:29",
+  "generatedAt": "2027-01-01 10:33:18",
   "year": "2027",
   "eventConfig": {
     "eventTitle": "CHƯƠNG TRÌNH TỔNG KẾT NĂM 2027 – ĐÓN XUÂN MẬU THÂN 2028",
