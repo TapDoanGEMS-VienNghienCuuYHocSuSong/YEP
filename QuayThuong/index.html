@@ -526,7 +526,7 @@
   </div>
 
   <script>
-    const REAL_YEAR = String(new Date().getFullYear());
+    const REAL_YEAR = window.GEMS_GET_ACTIVE_YEP_YEAR ? window.GEMS_GET_ACTIVE_YEP_YEAR() : String(new Date().getFullYear());
     const STORAGE_KEY = 'gems_yep_3d_rbac_v2';
     const SPIN_DURATION_MS = 30000; // 30 giây hồi hộp chuyên nghiệp (khớp nhịp hiệu ứng bản 15s cũ)
     const WHEEL_SEGMENTS = 24; // 24 ô sang trọng đồng bộ, không in tên tránh gây hiểu lầm

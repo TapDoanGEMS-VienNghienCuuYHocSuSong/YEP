@@ -6,7 +6,75 @@ window.GEMS_YEP_API_URL = "https://script.google.com/macros/s/AKfycbx7AAKfXubvCI
 window.GEMS_API_URL = window.GEMS_YEP_API_URL;
 window.GEMS_YEP_CONFIG = {
   API_URL: window.GEMS_YEP_API_URL,
-  WEB_VERSION: "v35"
+  WEB_VERSION: "v36",
+  // Để trống ("") để tự động tính theo mùa YEP giờ Việt Nam (tháng 1 vẫn giữ năm YEP trước đó để không nhảy năm sớm).
+  // Có thể điền cố định (ví dụ "2026") nếu muốn khóa cứng năm sự kiện.
+  ACTIVE_YEAR: ""
+};
+
+/**
+ * Xác định năm sự kiện YEP đang hoạt động theo giờ Việt Nam (Asia/Ho_Chi_Minh).
+ * Chương trình Tổng kết năm Y (YEP) thường diễn ra cuối tháng 12 năm Y hoặc đầu tháng 1 năm Y+1,
+ * nên trong suốt tháng 1 vẫn giữ năm sự kiện là (năm dương lịch - 1).
+ */
+window.GEMS_GET_ACTIVE_YEP_YEAR = function(dateObj) {
+  try {
+    const forced = window.GEMS_YEP_CONFIG && String(window.GEMS_YEP_CONFIG.ACTIVE_YEAR || "").trim();
+    if (/^\d{4}$/.test(forced)) return forced;
+  } catch (e) {}
+  const now = dateObj instanceof Date ? dateObj : new Date();
+  let y = now.getFullYear();
+  let m = now.getMonth() + 1;
+  try {
+    const parts = new Intl.DateTimeFormat("en-CA", {
+      timeZone: "Asia/Ho_Chi_Minh",
+      year: "numeric",
+      month: "2-digit"
+    }).formatToParts(now);
+    const yPart = parts.find(function(p) { return p.type === "year"; });
+    const mPart = parts.find(function(p) { return p.type === "month"; });
+    if (yPart && mPart) {
+      y = Number(yPart.value);
+      m = Number(mPart.value);
+    }
+  } catch (e) {}
+  return String(m === 1 ? (y - 1) : y);
+};
+
+/**
+ * Định dạng đồng hồ thời gian thực theo múi giờ Việt Nam (GMT+7).
+ */
+window.GEMS_FORMAT_VN_CLOCK = function(dateObj) {
+  const now = dateObj instanceof Date ? dateObj : new Date();
+  try {
+    const parts = new Intl.DateTimeFormat("vi-VN", {
+      timeZone: "Asia/Ho_Chi_Minh",
+      hourCycle: "h23",
+      year: "numeric",
+      month: "2-digit",
+      day: "2-digit",
+      hour: "2-digit",
+      minute: "2-digit"
+    }).formatToParts(now);
+    const get = function(t) {
+      const found = parts.find(function(p) { return p.type === t; });
+      return found ? found.value : "";
+    };
+    let hh = get("hour").padStart(2, "0");
+    if (hh === "24") hh = "00";
+    const mm = get("minute").padStart(2, "0");
+    const dd = get("day").padStart(2, "0");
+    const mo = get("month").padStart(2, "0");
+    const yy = get("year");
+    return "Giờ thực tế: " + hh + ":" + mm + " · " + dd + "/" + mo + "/" + yy;
+  } catch (e) {
+    const d = String(now.getDate()).padStart(2, "0");
+    const m = String(now.getMonth() + 1).padStart(2, "0");
+    const y = now.getFullYear();
+    const hh = String(now.getHours()).padStart(2, "0");
+    const mm = String(now.getMinutes()).padStart(2, "0");
+    return "Giờ thực tế: " + hh + ":" + mm + " · " + d + "/" + m + "/" + y;
+  }
 };
 
 /**

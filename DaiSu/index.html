@@ -206,7 +206,7 @@
   </footer>
 
   <script>
-    const REAL_YEAR = String(new Date().getFullYear());
+    const REAL_YEAR = window.GEMS_GET_ACTIVE_YEP_YEAR ? window.GEMS_GET_ACTIVE_YEP_YEAR() : String(new Date().getFullYear());
     const PROVINCE_GROUPS_63 = [
       {
         label: 'Miền Bắc',

@@ -466,7 +466,7 @@
     }
 
     function getAvailableYears() {
-      const curY = String(new Date().getFullYear());
+      const curY = window.GEMS_GET_ACTIVE_YEP_YEAR ? window.GEMS_GET_ACTIVE_YEP_YEAR() : String(new Date().getFullYear());
       const set = new Set([curY, '2025']);
       allVipGuests.forEach(g => { if (g.year) set.add(String(g.year)); });
       return Array.from(set).sort((a, b) => Number(b) - Number(a));
@@ -631,10 +631,11 @@
       } catch (e) {}
 
       // 2. Đồng bộ trực tiếp thời gian thực từ Google Sheet API (thêm/xóa là hiện ngay không cần chờ!)
+      const activeYepYear = window.GEMS_GET_ACTIVE_YEP_YEAR ? window.GEMS_GET_ACTIVE_YEP_YEAR() : String(new Date().getFullYear());
       const api = getApiUrl();
       if (api) {
         try {
-          const res = await fetch(api + '?action=publicSnapshot&year=' + encodeURIComponent(new Date().getFullYear()) + '&_t=' + Date.now(), { cache: 'no-store' });
+          const res = await fetch(api + '?action=publicSnapshot&year=' + encodeURIComponent(activeYepYear) + '&_t=' + Date.now(), { cache: 'no-store' });
           if (res.ok) {
             const data = await res.json();
             applyRemotePayload(data);
@@ -647,7 +648,7 @@
       if (qYear) {
         activeYear = qYear;
       } else {
-        const curY = String(new Date().getFullYear());
+        const curY = activeYepYear;
         const hasCur = allVipGuests.some(g => String(g.year) === curY);
         activeYear = hasCur ? curY : '2025';
       }

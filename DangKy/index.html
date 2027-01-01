@@ -2522,7 +2522,8 @@
 
     function updateHeroZodiacStage() {
       const isArchiveTheme = (appState.activeTab === 'archive' && selectedArchiveYear);
-      const curY = isArchiveTheme ? (Number(selectedArchiveYear) || 2025) : (Number(appState.activeYear) || new Date().getFullYear());
+      const defaultY = Number(window.GEMS_GET_ACTIVE_YEP_YEAR ? window.GEMS_GET_ACTIVE_YEP_YEAR() : new Date().getFullYear());
+      const curY = isArchiveTheme ? (Number(selectedArchiveYear) || 2025) : (Number(appState.activeYear) || defaultY);
       const nextY = curY + 1;
       const info = getCanChiInfo(nextY);
 
@@ -2556,6 +2557,10 @@
       const clockEl = document.getElementById('heroLiveClock');
       function tickClock() {
         if (!clockEl) return;
+        if (window.GEMS_FORMAT_VN_CLOCK) {
+          clockEl.textContent = window.GEMS_FORMAT_VN_CLOCK();
+          return;
+        }
         const now = new Date();
         const d = String(now.getDate()).padStart(2, '0');
         const m = String(now.getMonth() + 1).padStart(2, '0');
@@ -2635,7 +2640,7 @@
       if (logoutBtn) {
         logoutBtn.addEventListener('click', () => {
           appState.role = 'guest';
-          const realY = String(new Date().getFullYear());
+          const realY = window.GEMS_GET_ACTIVE_YEP_YEAR ? window.GEMS_GET_ACTIVE_YEP_YEAR() : String(new Date().getFullYear());
           appState.activeYear = realY;
           const yrSel = document.getElementById('yearSelect');
           if (yrSel && Array.from(yrSel.options).some(o => o.value === realY)) yrSel.value = realY;
@@ -3011,19 +3016,20 @@
 
     window.addEventListener('DOMContentLoaded', () => {
       loadState();
-      const realYearStr = String(new Date().getFullYear());
+      const realYearStr = window.GEMS_GET_ACTIVE_YEP_YEAR ? window.GEMS_GET_ACTIVE_YEP_YEAR() : String(new Date().getFullYear());
       const yrSel = document.getElementById('yearSelect');
       if (Array.from(yrSel.options).some(o => o.value === realYearStr)) {
         appState.activeYear = realYearStr;
       }
       yrSel.value = appState.activeYear;
       document.getElementById('btnSyncRealTimeYear').addEventListener('click', () => {
-        const nowY = String(new Date().getFullYear());
+        const nowY = window.GEMS_GET_ACTIVE_YEP_YEAR ? window.GEMS_GET_ACTIVE_YEP_YEAR() : String(new Date().getFullYear());
         appState.activeYear = nowY;
         if (Array.from(yrSel.options).some(o => o.value === nowY)) yrSel.value = nowY;
         saveState();
         renderAll();
-        showToast('Đã đồng bộ theo năm thời gian thực: ' + nowY, 'success');
+        syncLiveFromSheet(true);
+        showToast('Đã đồng bộ theo năm sự kiện hiện hành: ' + nowY, 'success');
       });
       renderAmbassadorTable('');
       bindEvents();
@@ -4087,7 +4093,8 @@ window.addEventListener('DOMContentLoaded', function() {
     const api = (window.GEMS_YEP_API_URL || window.GEMS_API_URL || (window.GEMS_YEP_CONFIG && window.GEMS_YEP_CONFIG.API_URL) || '').trim();
     if (!api || !api.startsWith('https://')) { renderDkKmAll(); return; }
     try {
-      const res = await fetch(api + '?action=getVipGuests&year=' + encodeURIComponent(String(new Date().getFullYear())) + '&_t=' + Date.now(), { cache: 'no-store' });
+      const vipYear = window.GEMS_GET_ACTIVE_YEP_YEAR ? window.GEMS_GET_ACTIVE_YEP_YEAR() : String(new Date().getFullYear());
+      const res = await fetch(api + '?action=getVipGuests&year=' + encodeURIComponent(vipYear) + '&_t=' + Date.now(), { cache: 'no-store' });
       const data = await res.json();
       if (data && data.eventConfig && data.eventConfig.publicSettings && typeof data.eventConfig.publicSettings.showGuestWall === 'boolean') {
         dkKmShowWall = data.eventConfig.publicSettings.showGuestWall;
